@@ -1,31 +1,10 @@
-<h1><img width="80" src="fastlane/metadata/android/en-US/images/icon.png" alt="" align="absmiddle"> Scratchpad Launcher</h1>
+# brudnopis
 
-**A minimal Android home screen that's also a piece of paper.**
+Prywatny, minimalistyczny launcher na Androida z notatką zawsze widoczną na ekranie głównym.
 
-Unlock your phone and you're already in your notes. No app to open, no widget to tap, no account.
+To **zmodyfikowany, nieoficjalny fork** [Scratchpad Launchera](https://github.com/mstcgalis/scratchpad-launcher) (Daniel Gális), który sam jest forkiem [Olaunchera](https://github.com/tanujnotes/Olauncher) (tanujnotes). Nie jest powiązany z ich autorami ani przez nich wspierany. Szczegóły: [Pochodzenie i podziękowania](#pochodzenie-i-podziękowania).
 
-<a href="https://github.com/mstcgalis/scratchpad-launcher/releases/latest"><img src="https://raw.githubusercontent.com/NeoApplications/Neo-Backup/034b226cea5c1b30eb4f6a6f313e4dadcbb0ece4/badge_github.png" alt="Get it on GitHub" height="70"></a>
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/{%22id%22:%22app.scratchpad.launcher%22,%22url%22:%22https://github.com/mstcgalis/scratchpad-launcher%22,%22author%22:%22mstcgalis%22,%22name%22:%22Scratchpad%20Launcher%22}"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/b1c8ac6f2ab08497189721a788a5763e28ff64cd/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="70"></a>
-<a href="https://f-droid.org/packages/app.scratchpad.launcher/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="70"></a>
-
-<img src="https://img.shields.io/badge/Requires-Android%207.0%2B%20(API%2024)-3DDC84?logo=android&logoColor=white" alt="Requires Android 7.0+ (API 24)">
-<img src="https://img.shields.io/github/v/release/mstcgalis/scratchpad-launcher?label=Latest&color=555" alt="Latest release">
-<img src="https://img.shields.io/badge/License-GPLv3-blue" alt="License: GPLv3">
-
-The top half is a plain text box that's always there: write something down without opening an app, and it's still there after a reboot. The bottom half is a small, fixed list of apps. Nothing else.
-
-> You've done it. I've been testing out launchers for ages but this mashup has been the most game changing configuration. Absolutely blown away by how intuitive the note pad is.
->
-> — Jade, a user
-
-> Love this launcher.
->
-> — [debdutdeb](https://github.com/mstcgalis/scratchpad-launcher/issues/26), on GitHub
-
-<p align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01.png" alt="Scratchpad Launcher home screen" width="260">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02.png" alt="Scratchpad with markdown headings, bold text and tickable checkboxes above the app list" width="260">
-</p>
+Poniższy opis funkcji pochodzi ze Scratchpad Launchera (po angielsku) i odpowiada stanowi, od którego zaczął się fork.
 
 ## Why
 
@@ -71,23 +50,24 @@ No accounts, no analytics, no ads, and no network calls except links you tap you
 
 The optional accessibility service is used only for double-tap-to-lock. It's off by default and collects nothing.
 
-## Support the project
-
-If Scratchpad Launcher is useful to you, **[give it a star ⭐](https://github.com/mstcgalis/scratchpad-launcher/stargazers)**. Once the repo has 35 stars it can be listed in [Obtainium's app directory](https://apps.obtainium.imranr.dev), making it easier for others to find.
-
-Feedback, ideas and bug reports are welcome in [Issues](https://github.com/mstcgalis/scratchpad-launcher/issues) or by email at [daniel@dgalis.sk](mailto:daniel@dgalis.sk).
-
 ## Development
 
-Single Gradle module, built with [`just`](https://github.com/casey/just): `just build`, `just test`, `just lint`, `just run` (install on a connected device), `just release VERSION`.
+Single Gradle module, built with [`just`](https://github.com/casey/just): `just build`, `just test`, `just lint`, `just run` (install on a connected device).
 
 ## Backup and restore
 
 - **One-off file**: **Settings → Back up** saves everything to a file of your choosing (default `scratchpad-launcher-backup.json`): every note page, home apps and their renames, hidden apps, drawer renames and all settings. **Restore** loads such a file (up to 1 MB) after asking you to confirm, replacing all of it. A plain text file replaces just the first page, unless it has `# Page 2` … `# Page 5` headings (a copy of `scratchpad.md`), which restore every page. The sync folder is not included, since its permission is tied to the device.
 - **Continuous**: **Settings → Sync folder** keeps every note page in one `scratchpad.md` in a folder, updated when you leave the launcher, and picks up edits made from outside (Syncthing, Obsidian, etc.) within a few seconds. Page 1 comes first; each further page starts with a `# Page 2`, `# Page 3`, … line, which you can also use to type on that page from a computer. Deleting or renaming such a line moves its text into the page above. Changes are merged page by page: if both sides changed the same page, the phone's text stays and the new lines from the file are added below it. Clearing a page clears it on both sides. Long-press to stop syncing.
 
-## License
+## Pochodzenie i podziękowania
 
-[GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.en.html), inherited from [Olauncher](https://github.com/tanujnotes/Olauncher) by [tanujnotes](https://github.com/tanujnotes). This fork builds on Olauncher v6.7.19.
+- [Olauncher](https://github.com/tanujnotes/Olauncher), autor [tanujnotes](https://github.com/tanujnotes): podstawa launchera (Scratchpad bazuje na wersji 6.7.19).
+- [Scratchpad Launcher](https://github.com/mstcgalis/scratchpad-launcher), autor Daniel Gális: notatka na ekranie głównym i wszystko, co wokół niej powstało.
 
-Bundled clock fonts (Space Grotesk, Fraunces, Fredoka, Caveat) are © their respective Project Authors and licensed under the [SIL Open Font License 1.1](https://openfontlicense.org).
+Dziękuję obu autorom. brudnopis jest zmodyfikowaną wersją Scratchpad Launchera 2026.12.3, od commita [`8e50298`](https://github.com/mstcgalis/scratchpad-launcher/commit/8e502984c6bcf032cf05fb8b5e6fe8217b0edac4) z 23.12.2026. Zmiany od 25.12.2026 są w historii gita, po tagu `baseline`.
+
+## Licencja
+
+[GNU GPLv3](LICENSE), tak jak Olauncher i Scratchpad Launcher.
+
+Fonty zegara (Space Grotesk, Fraunces, Fredoka, Caveat) należą do ich autorów i są na licencji [SIL Open Font License 1.1](https://openfontlicense.org). Źródła grafik: [docs/zrodla-grafik.md](docs/zrodla-grafik.md).
