@@ -21,29 +21,40 @@ import app.olauncher.helper.LinkSpan
 class MarkdownEditText @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
-    defStyleAttr: Int = android.R.attr.editTextStyle,
+    defStyleAttr: Int = android.R.attr.editTextStyle
 ) : AppCompatEditText(context, attrs, defStyleAttr) {
 
     /** Pinch-to-zoom callback: cumulative scale since the pinch began, and whether the pinch ended. */
     var onPinch: ((scale: Float, done: Boolean) -> Unit)? = null
     private var pinch = 1f
     private var pinching = false
+
     /** The touch went down on a checkbox or link: its long-press must not open settings (or select text). */
     private var downOnTapTarget = false
+
     /** The touch moved past the slop while not editing: it's a scroll, not a tap. */
     private var dragged = false
     private var downX = 0f
     private var downY = 0f
     private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
-    private val scaleDetector = ScaleGestureDetector(context, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
-        override fun onScaleBegin(detector: ScaleGestureDetector): Boolean { pinch = 1f; return true }
-        override fun onScale(detector: ScaleGestureDetector): Boolean {
-            pinch *= detector.scaleFactor
-            onPinch?.invoke(pinch, false)
-            return true
-        }
-        override fun onScaleEnd(detector: ScaleGestureDetector) { onPinch?.invoke(pinch, true) }
-    })
+    private val scaleDetector =
+        ScaleGestureDetector(
+            context,
+            object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+                override fun onScaleBegin(detector: ScaleGestureDetector): Boolean {
+                    pinch = 1f
+                    return true
+                }
+                override fun onScale(detector: ScaleGestureDetector): Boolean {
+                    pinch *= detector.scaleFactor
+                    onPinch?.invoke(pinch, false)
+                    return true
+                }
+                override fun onScaleEnd(detector: ScaleGestureDetector) {
+                    onPinch?.invoke(pinch, true)
+                }
+            }
+        )
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
         if (onPinch != null) {
@@ -91,7 +102,11 @@ class MarkdownEditText @JvmOverloads constructor(
             // cursor; place it where the tap landed in the layout the user actually saw.
             val offset = layout?.let { offsetForTouch(it, event.x, event.y) }
             val handled = super.onTouchEvent(event)
-            if (offset != null && isFocused && selectionStart == selectionEnd) setSelection(offset.coerceIn(0, length()))
+            if (offset != null && isFocused &&
+                selectionStart == selectionEnd
+            ) {
+                setSelection(offset.coerceIn(0, length()))
+            }
             return handled
         }
         return super.onTouchEvent(event)
@@ -113,7 +128,11 @@ class MarkdownEditText @JvmOverloads constructor(
         val currentLayout = layout ?: return null
         val x = event.x - totalPaddingLeft + scrollX
         val line = currentLayout.getLineForVertical((event.y - totalPaddingTop + scrollY).toInt())
-        return editable.getSpans(currentLayout.getLineStart(line), currentLayout.getLineEnd(line), CheckboxSpan::class.java).firstOrNull {
+        return editable.getSpans(
+            currentLayout.getLineStart(line),
+            currentLayout.getLineEnd(line),
+            CheckboxSpan::class.java
+        ).firstOrNull {
             val start = currentLayout.getPrimaryHorizontal(editable.getSpanStart(it))
             val end = currentLayout.getPrimaryHorizontal(editable.getSpanEnd(it))
             val slack = (end - start) / 2
@@ -136,7 +155,8 @@ class MarkdownEditText @JvmOverloads constructor(
                 // Pasted text can carry a crafted link: never reach our own (unexported) activities, and drop
                 // any flags (URI permission grants etc.) the URI asked for.
                 val intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME).apply {
-                    selector = null; flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                    selector = null
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK
                     // Drop any data the URI carried: a bare `intent://#Intent;…` link parses with an empty one,
                     // and an intent with data never matches a data-less MAIN/LAUNCHER filter. The package the
                     // URI names is what scopes the launch.
@@ -161,7 +181,11 @@ class MarkdownEditText @JvmOverloads constructor(
         }
     }
 
-    private fun offsetForTouch(currentLayout: android.text.Layout, touchX: Float, touchY: Float): Int {
+    private fun offsetForTouch(
+        currentLayout: android.text.Layout,
+        touchX: Float,
+        touchY: Float
+    ): Int {
         val x = (touchX - totalPaddingLeft + scrollX).toInt()
         val y = (touchY - totalPaddingTop + scrollY).toInt()
         val line = currentLayout.getLineForVertical(y)

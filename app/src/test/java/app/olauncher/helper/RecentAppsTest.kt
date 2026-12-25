@@ -11,10 +11,16 @@ class RecentAppsTest {
         assertEquals(listOf("a", "d", "b", "c"), RecentApps.pick(events, emptySet(), 4) { it })
 
     @Test
-    fun skipsExcludedAndUnlaunchable() =
-        assertEquals(listOf("b", "c", "e"), RecentApps.pick(events, setOf("a"), 4) { it.takeIf { it != "d" } })
+    fun skipsExcludedAndUnlaunchable() = assertEquals(
+        listOf("b", "c", "e"),
+        RecentApps.pick(events, setOf("a"), 4) {
+            it.takeIf {
+                it !=
+                    "d"
+            }
+        }
+    )
 
     @Test
-    fun respectsLimit() =
-        assertEquals(listOf("a"), RecentApps.pick(events, emptySet(), 1) { it })
+    fun respectsLimit() = assertEquals(listOf("a"), RecentApps.pick(events, emptySet(), 1) { it })
 }

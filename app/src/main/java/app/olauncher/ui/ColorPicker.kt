@@ -24,7 +24,7 @@ fun showColorPicker(
     title: Int = R.string.scratchpad_accent,
     previewText: Int = R.string.scratchpad_accent_preview,
     underline: Boolean = true,
-    onPick: (Int) -> Unit,
+    onPick: (Int) -> Unit
 ) {
     val hsv = FloatArray(3).also { Color.colorToHSV(initial, it) }
     val dp = context.resources.displayMetrics.density
@@ -42,19 +42,40 @@ fun showColorPicker(
         isSingleLine = true
         gravity = Gravity.CENTER
     }
-    val bars = List(3) { SeekBar(context).apply { setPadding((16 * dp).toInt(), (12 * dp).toInt(), (16 * dp).toInt(), (12 * dp).toInt()) } }
+    val bars =
+        List(3) {
+            SeekBar(context).apply {
+                setPadding(
+                    (16 * dp).toInt(),
+                    (12 * dp).toInt(),
+                    (
+                        16 *
+                            dp
+                        ).toInt(),
+                    (12 * dp).toInt()
+                )
+            }
+        }
     val (hue, sat, value) = bars
-    hue.max = 360; sat.max = 100; value.max = 100
+    hue.max = 360
+    sat.max = 100
+    value.max = 100
     hue.progressDrawable = GradientDrawable(
         GradientDrawable.Orientation.LEFT_RIGHT,
-        IntArray(7) { Color.HSVToColor(floatArrayOf(it * 60f, 1f, 1f)) },
-    ).apply { cornerRadius = 4 * dp; setSize(0, (8 * dp).toInt()) }
+        IntArray(7) { Color.HSVToColor(floatArrayOf(it * 60f, 1f, 1f)) }
+    ).apply {
+        cornerRadius = 4 * dp
+        setSize(0, (8 * dp).toInt())
+    }
 
     fun color() = Color.HSVToColor(hsv)
     fun refresh(fromHex: Boolean = false) {
         syncing = true
         preview.setTextColor(color())
-        hue.progress = hsv[0].toInt(); sat.progress = (hsv[1] * 100).toInt(); value.progress = (hsv[2] * 100).toInt()
+        hue.progress = hsv[0].toInt()
+        sat.progress = (hsv[1] * 100).toInt()
+        value.progress =
+            (hsv[2] * 100).toInt()
         if (!fromHex) hex.setText(String.format("#%06X", color() and 0xFFFFFF))
         syncing = false
     }

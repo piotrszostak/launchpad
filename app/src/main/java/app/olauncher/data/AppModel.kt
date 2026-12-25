@@ -16,7 +16,7 @@ sealed class AppModel : Comparable<AppModel> {
         override val appPackage: String,
         val activityClassName: String?,
         override val isNew: Boolean = false,
-        override val user: UserHandle,
+        override val user: UserHandle
     ) : AppModel()
 
     data class PinnedShortcut(
@@ -25,12 +25,12 @@ sealed class AppModel : Comparable<AppModel> {
         override val appPackage: String,
         val shortcutId: String,
         override val isNew: Boolean = false,
-        override val user: UserHandle,
+        override val user: UserHandle
     ) : AppModel()
 
     data class PrivateSpaceHeader(
         val isLocked: Boolean = true,
-        override val user: UserHandle = android.os.Process.myUserHandle(),
+        override val user: UserHandle = android.os.Process.myUserHandle()
     ) : AppModel() {
         override val appLabel: String = ""
         override val key: CollationKey? = null

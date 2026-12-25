@@ -12,7 +12,7 @@ import kotlin.math.min
 class FittingTextClock @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
-    defStyleAttr: Int = android.R.attr.textViewStyle,
+    defStyleAttr: Int = android.R.attr.textViewStyle
 ) : TextClock(context, attrs, defStyleAttr) {
     private var preferredSizePx = textSize
     private val sizingPaint = TextPaint()
@@ -32,11 +32,19 @@ class FittingTextClock @JvmOverloads constructor(
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         var fittedSize = preferredSizePx
         if (MeasureSpec.getMode(widthMeasureSpec) != MeasureSpec.UNSPECIFIED) {
-            val width = (MeasureSpec.getSize(widthMeasureSpec) - compoundPaddingLeft - compoundPaddingRight - 2).coerceAtLeast(1)
+            val width = (
+                MeasureSpec.getSize(widthMeasureSpec) - compoundPaddingLeft -
+                    compoundPaddingRight -
+                    2
+                ).coerceAtLeast(1)
             sizingPaint.set(paint)
             sizingPaint.textSize = preferredSizePx
             val textWidth = Layout.getDesiredWidth(text, sizingPaint)
-            if (textWidth > 0) fittedSize = min(preferredSizePx, preferredSizePx * width / textWidth)
+            if (textWidth >
+                0
+            ) {
+                fittedSize = min(preferredSizePx, preferredSizePx * width / textWidth)
+            }
         }
         if (textSize != fittedSize) super.setTextSize(TypedValue.COMPLEX_UNIT_PX, fittedSize)
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)

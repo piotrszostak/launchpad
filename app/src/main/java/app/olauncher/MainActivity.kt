@@ -34,10 +34,10 @@ import app.olauncher.helper.isTablet
 import app.olauncher.helper.resetLauncherViaFakeActivity
 import app.olauncher.helper.showLauncherSelector
 import app.olauncher.helper.showToast
+import java.util.Calendar
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.util.Calendar
 
 class MainActivity : AppCompatActivity() {
 
@@ -174,10 +174,11 @@ class MainActivity : AppCompatActivity() {
             openLauncherChooser(it)
         }
         viewModel.resetLauncherLiveData.observe(this) {
-            if (isDefaultLauncher() || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q)
+            if (isDefaultLauncher() || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
                 resetLauncherViaFakeActivity()
-            else
+            } else {
                 showLauncherSelector(Constants.REQUEST_CODE_LAUNCHER_SELECTOR)
+            }
         }
         viewModel.checkForMessages.observe(this) {
             checkForMessages()
@@ -185,13 +186,21 @@ class MainActivity : AppCompatActivity() {
         viewModel.showDialog.observe(this) {
             when (it) {
                 Constants.Dialog.ABOUT -> {
-                    showMessageDialog(R.string.app_name, R.string.welcome_to_olauncher_settings, R.string.okay) {
+                    showMessageDialog(
+                        R.string.app_name,
+                        R.string.welcome_to_olauncher_settings,
+                        R.string.okay
+                    ) {
                         binding.messageLayout.visibility = View.GONE
                     }
                 }
 
                 Constants.Dialog.HIDDEN -> {
-                    showMessageDialog(R.string.hidden_apps, R.string.hidden_apps_message, R.string.okay) {
+                    showMessageDialog(
+                        R.string.hidden_apps,
+                        R.string.hidden_apps_message,
+                        R.string.okay
+                    ) {
                     }
                 }
 
@@ -201,16 +210,24 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 Constants.Dialog.DIGITAL_WELLBEING -> {
-                    showMessageDialog(R.string.screen_time, R.string.app_usage_message, R.string.permission) {
+                    showMessageDialog(
+                        R.string.screen_time,
+                        R.string.app_usage_message,
+                        R.string.permission
+                    ) {
                         startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
                     }
                 }
-
             }
         }
     }
 
-    private fun showMessageDialog(title: Int, message: Int, action: Int, clickListener: () -> Unit) {
+    private fun showMessageDialog(
+        title: Int,
+        message: Int,
+        action: Int,
+        clickListener: () -> Unit
+    ) {
         binding.tvTitle.text = getString(title)
         binding.tvMessage.text = getString(message)
         binding.tvAction.text = getString(action)
@@ -222,8 +239,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun checkForMessages() {
-        if (prefs.firstOpenTime == 0L)
+        if (prefs.firstOpenTime == 0L) {
             prefs.firstOpenTime = System.currentTimeMillis()
+        }
 
         val calendar = Calendar.getInstance()
         val dayOfYear = calendar.get(Calendar.DAY_OF_YEAR)
@@ -239,8 +257,9 @@ class MainActivity : AppCompatActivity() {
 
         when (prefs.userState) {
             Constants.UserState.START -> {
-                if (prefs.firstOpenTime.hasBeenMinutes(10))
+                if (prefs.firstOpenTime.hasBeenMinutes(10)) {
                     prefs.userState = Constants.UserState.REVIEW
+                }
             }
 
             else -> Unit
@@ -249,8 +268,9 @@ class MainActivity : AppCompatActivity() {
 
     @SuppressLint("SourceLockedOrientationActivity")
     private fun setupOrientation() {
-        if (isTablet(this) || Build.VERSION.SDK_INT == Build.VERSION_CODES.O)
+        if (isTablet(this) || Build.VERSION.SDK_INT == Build.VERSION_CODES.O) {
             return
+        }
         // In Android 8.0, windowIsTranslucent cannot be used with screenOrientation=portrait
         requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
     }
@@ -258,8 +278,9 @@ class MainActivity : AppCompatActivity() {
     private fun backToHomeScreen() {
         if (viewModel.isPrivateSpaceToggling || viewModel.isPickingDocument) return
         binding.messageLayout.visibility = View.GONE
-        if (navController.currentDestination?.id != R.id.mainFragment)
+        if (navController.currentDestination?.id != R.id.mainFragment) {
             navController.popBackStack(R.id.mainFragment, false)
+        }
     }
 
     private fun openLauncherChooser(resetFailed: Boolean) {
@@ -274,18 +295,26 @@ class MainActivity : AppCompatActivity() {
             prefs.launcherRestartTimestamp = System.currentTimeMillis()
             cacheDir.deleteRecursively()
             recreate()
-        } else
+        } else {
             checkTheme()
+        }
     }
 
     private fun checkTheme() {
         timerJob?.cancel()
         timerJob = lifecycleScope.launch {
             delay(200)
-            if ((prefs.appTheme == AppCompatDelegate.MODE_NIGHT_YES && getColorFromAttr(R.attr.primaryColor) != getColor(R.color.white))
-                || (prefs.appTheme == AppCompatDelegate.MODE_NIGHT_NO && getColorFromAttr(R.attr.primaryColor) != getColor(R.color.black))
-            )
+            if ((
+                    prefs.appTheme == AppCompatDelegate.MODE_NIGHT_YES &&
+                        getColorFromAttr(R.attr.primaryColor) != getColor(R.color.white)
+                    ) ||
+                (
+                    prefs.appTheme == AppCompatDelegate.MODE_NIGHT_NO &&
+                        getColorFromAttr(R.attr.primaryColor) != getColor(R.color.black)
+                    )
+            ) {
                 restartLauncherOrCheckTheme(true)
+            }
         }
     }
 
@@ -304,13 +333,15 @@ class MainActivity : AppCompatActivity() {
         super.onActivityResult(requestCode, resultCode, data)
         when (requestCode) {
             Constants.REQUEST_CODE_ENABLE_ADMIN -> {
-                if (resultCode == Activity.RESULT_OK)
+                if (resultCode == Activity.RESULT_OK) {
                     prefs.lockModeOn = true
+                }
             }
 
             Constants.REQUEST_CODE_LAUNCHER_SELECTOR -> {
-                if (resultCode == Activity.RESULT_OK)
+                if (resultCode == Activity.RESULT_OK) {
                     resetLauncherViaFakeActivity()
+                }
             }
         }
     }

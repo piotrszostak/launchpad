@@ -43,15 +43,28 @@ object Backup {
             val entry = entries.getJSONArray(key)
             when (val type = entry.getString(0)) {
                 "b" -> entry.getBoolean(1)
+
                 "i" -> entry.getInt(1)
+
                 "l" -> entry.getLong(1)
+
                 "f" -> entry.getDouble(1).toFloat()
+
                 "s" -> entry.getString(1)
-                "set" -> entry.getJSONArray(1).let { a -> (0 until a.length()).map { a.getString(it) }.toSet() }
+
+                "set" -> entry.getJSONArray(1).let { a ->
+                    (0 until a.length()).map { a.getString(it) }.toSet()
+                }
+
                 else -> error("Unknown setting type $type")
             }
         }
-        val pages = root.optJSONArray("pages")?.let { a -> (0 until a.length()).map { a.getString(it) } }
-        return Data(settings, pages?.takeIf { it.isNotEmpty() } ?: listOf(root.getString("scratchpad")))
+        val pages = root.optJSONArray("pages")?.let { a ->
+            (0 until a.length()).map { a.getString(it) }
+        }
+        return Data(
+            settings,
+            pages?.takeIf { it.isNotEmpty() } ?: listOf(root.getString("scratchpad"))
+        )
     }
 }

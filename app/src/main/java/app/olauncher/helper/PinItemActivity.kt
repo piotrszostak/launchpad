@@ -12,7 +12,7 @@ class PinItemActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        
+
         // Set window to be transparent
         window.setBackgroundDrawable(null)
 

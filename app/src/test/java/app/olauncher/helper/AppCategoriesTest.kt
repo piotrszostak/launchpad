@@ -19,6 +19,9 @@ class AppCategoriesTest {
     }
 
     @Test fun allIsDistinctInOrder() {
-        assertEquals(listOf("📷", "🎵"), AppCategories.all(listOf("📷 Camera", "Maps", "🎵 Spotify", "📷 Photos")))
+        assertEquals(
+            listOf("📷", "🎵"),
+            AppCategories.all(listOf("📷 Camera", "Maps", "🎵 Spotify", "📷 Photos"))
+        )
     }
 }

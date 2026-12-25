@@ -66,7 +66,10 @@ class MarkdownMatcherTest {
         assertEquals(1, matches.inline(InlineStyle.BOLD).size)
         val italics = matches.inline(InlineStyle.ITALIC)
         assertEquals(1, italics.size)
-        assertEquals("italic", "**bold** and *italic*".substring(italics[0].content.start, italics[0].content.end))
+        assertEquals(
+            "italic",
+            "**bold** and *italic*".substring(italics[0].content.start, italics[0].content.end)
+        )
     }
 
     @Test
@@ -122,12 +125,17 @@ class MarkdownMatcherTest {
     @Test
     fun `indented dash retains its nesting before the bullet marker`() {
         val matches = MarkdownMatcher.findMatches("  - nested bullet")
-        assertEquals(TextRange(2, 4), matches.filterIsInstance<MarkdownMatch.Bullet>().single().markerRange)
+        assertEquals(
+            TextRange(2, 4),
+            matches.filterIsInstance<MarkdownMatch.Bullet>().single().markerRange
+        )
     }
 
     @Test
     fun `html u tag matches underline markers and content`() {
-        val u = MarkdownMatcher.findMatches("an <u>under</u> line").inline(InlineStyle.UNDERLINE).single()
+        val u = MarkdownMatcher.findMatches(
+            "an <u>under</u> line"
+        ).inline(InlineStyle.UNDERLINE).single()
         assertEquals(TextRange(3, 6), u.openMarker)
         assertEquals(TextRange(6, 11), u.content)
         assertEquals(TextRange(11, 15), u.closeMarker)
@@ -143,11 +151,17 @@ class MarkdownMatcherTest {
     fun `underline action toggles u tags`() {
         val on = MarkdownFormatter.edit("word", 0, 4, MarkdownAction.UNDERLINE)
         assertEquals("<u>word</u>", on.replacement)
-        val off = MarkdownFormatter.edit("<u>word</u>", on.selectionStart, on.selectionEnd, MarkdownAction.UNDERLINE)
+        val off = MarkdownFormatter.edit(
+            "<u>word</u>",
+            on.selectionStart,
+            on.selectionEnd,
+            MarkdownAction.UNDERLINE
+        )
         assertEquals(MarkdownEdit(0, 11, "word", 0, 4), off)
     }
 
-    private fun MarkdownMatch.Inline.text(source: String) = source.substring(content.start, content.end)
+    private fun MarkdownMatch.Inline.text(source: String) =
+        source.substring(content.start, content.end)
 
     @Test
     fun `underscores italicise and bold only outside words`() {
@@ -170,41 +184,67 @@ class MarkdownMatcherTest {
     fun `code spans and escapes are literal`() {
         val matches = MarkdownMatcher.findMatches("`*not* __bold__` \\*plain\\*")
         assertEquals(1, matches.filterIsInstance<MarkdownMatch.Inline>().size)
-        assertEquals(listOf(TextRange(17, 18), TextRange(24, 25)), matches.filterIsInstance<MarkdownMatch.Escape>().map { it.markerRange })
+        assertEquals(
+            listOf(TextRange(17, 18), TextRange(24, 25)),
+            matches.filterIsInstance<MarkdownMatch.Escape>().map {
+                it.markerRange
+            }
+        )
     }
 
     @Test
     fun `emphasis nests inside bold`() {
         val source = "**a *b* c**"
-        assertEquals("b", MarkdownMatcher.findMatches(source).inline(InlineStyle.ITALIC).single().text(source))
+        assertEquals(
+            "b",
+            MarkdownMatcher.findMatches(source).inline(InlineStyle.ITALIC).single().text(source)
+        )
     }
 
     @Test
     fun `markdown link hides url and keeps styled text`() {
-        val link = MarkdownMatcher.findMatches("see [**docs**](https://x.org/a_b_c)").filterIsInstance<MarkdownMatch.Link>().single()
+        val link = MarkdownMatcher.findMatches(
+            "see [**docs**](https://x.org/a_b_c)"
+        ).filterIsInstance<MarkdownMatch.Link>().single()
         assertEquals("https://x.org/a_b_c", link.url)
         assertEquals(TextRange(4, 5), link.openMarker)
         assertEquals(TextRange(5, 13), link.content)
         assertEquals(TextRange(13, 35), link.closeMarker)
-        assertEquals(1, MarkdownMatcher.findMatches("see [**docs**](https://x.org/a_b_c)").inline(InlineStyle.BOLD).size)
+        assertEquals(
+            1,
+            MarkdownMatcher.findMatches(
+                "see [**docs**](https://x.org/a_b_c)"
+            ).inline(InlineStyle.BOLD).size
+        )
     }
 
     @Test
     fun `bare url is a link without trailing punctuation or emphasis`() {
         val matches = MarkdownMatcher.findMatches("go to https://x.org/snake_case_path. now")
-        assertEquals("https://x.org/snake_case_path", matches.filterIsInstance<MarkdownMatch.Link>().single().url)
+        assertEquals(
+            "https://x.org/snake_case_path",
+            matches.filterIsInstance<MarkdownMatch.Link>().single().url
+        )
         assertTrue(matches.none { it is MarkdownMatch.Inline })
     }
 
     @Test
     fun `phone numbers and emails are links`() {
-        fun urls(text: String) = MarkdownMatcher.findMatches(text).filterIsInstance<MarkdownMatch.Link>().map { it.url }
+        fun urls(text: String) =
+            MarkdownMatcher.findMatches(text).filterIsInstance<MarkdownMatch.Link>().map { it.url }
         assertEquals(listOf("tel:+421905123456"), urls("call +421 905 123 456."))
         assertEquals(listOf("mailto:jane_doe@x.co.uk"), urls("mail jane_doe@x.co.uk, thanks"))
         assertEquals(listOf("tel:+1555", "mailto:a@b.org"), urls("tel:+1555 or mailto:a@b.org"))
         assertEquals(listOf("tel:+421905"), urls("[me](tel:+421905)"))
-        assertEquals(emptyList<String>(), urls("on 2026-10-25 at 12:30 paid 1 500 eur, see @mention"))
-        assertTrue(MarkdownMatcher.findMatches("jane_doe@x.org").none { it is MarkdownMatch.Inline })
+        assertEquals(
+            emptyList<String>(),
+            urls("on 2026-10-25 at 12:30 paid 1 500 eur, see @mention")
+        )
+        assertTrue(
+            MarkdownMatcher.findMatches("jane_doe@x.org").none {
+                it is MarkdownMatch.Inline
+            }
+        )
     }
 
     @Test
@@ -217,8 +257,14 @@ class MarkdownMatcherTest {
 
     @Test
     fun `link action wraps selection or url`() {
-        assertEquals(MarkdownEdit(0, 4, "[word]()", 7, 7), MarkdownFormatter.edit("word", 0, 4, MarkdownAction.LINK))
-        assertEquals(MarkdownEdit(0, 9, "[](https://x)", 1, 1), MarkdownFormatter.edit("https://x", 0, 9, MarkdownAction.LINK))
+        assertEquals(
+            MarkdownEdit(0, 4, "[word]()", 7, 7),
+            MarkdownFormatter.edit("word", 0, 4, MarkdownAction.LINK)
+        )
+        assertEquals(
+            MarkdownEdit(0, 9, "[](https://x)", 1, 1),
+            MarkdownFormatter.edit("https://x", 0, 9, MarkdownAction.LINK)
+        )
     }
 
     @Test
@@ -239,9 +285,15 @@ class MarkdownMatcherTest {
     @Test
     fun `hashtags and mentions are tags, headings emails and links are not`() {
         val text = "#todo call @anna re #work/q4 #1\n# Heading a@b.com https://x.com/#frag `#code` C#"
-        val tags = MarkdownMatcher.findMatches(text).filterIsInstance<MarkdownMatch.Tag>().map { text.substring(it.range.start, it.range.end) }
+        val tags = MarkdownMatcher.findMatches(text).filterIsInstance<MarkdownMatch.Tag>().map {
+            text.substring(it.range.start, it.range.end)
+        }
         assertEquals(listOf("#todo", "@anna", "#work/q4"), tags)
     }
 }
 
-internal fun List<MarkdownMatch>.inline(style: InlineStyle) = filterIsInstance<MarkdownMatch.Inline>().filter { it.style == style }
+internal fun List<MarkdownMatch>.inline(style: InlineStyle) =
+    filterIsInstance<MarkdownMatch.Inline>().filter {
+        it.style ==
+            style
+    }

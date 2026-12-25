@@ -8,7 +8,9 @@ object AppCategories {
         if (label.isEmpty()) return null
         val graphemes = BreakIterator.getCharacterInstance().apply { setText(label) }
         val first = label.substring(0, graphemes.next())
-        return first.takeIf { Character.getType(it.codePointAt(0)) == Character.OTHER_SYMBOL.toInt() }
+        return first.takeIf {
+            Character.getType(it.codePointAt(0)) == Character.OTHER_SYMBOL.toInt()
+        }
     }
 
     /** Distinct categories in first-seen order. */

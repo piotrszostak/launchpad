@@ -10,7 +10,9 @@ import java.util.concurrent.TimeUnit
  * Ported from BetterLauncher 6ba9d67. */
 fun getScreenTime(context: Context, start: Long, end: Long): Long {
     if (end <= start) return 0L
-    val usageStatsManager = context.getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
+    val usageStatsManager = context.getSystemService(
+        Context.USAGE_STATS_SERVICE
+    ) as UsageStatsManager
     val counter = ScreenTimeCounter(start, end, context.packageName)
     val events = usageStatsManager.queryEvents(start - TimeUnit.DAYS.toMillis(1), end)
     val event = UsageEvents.Event()
@@ -24,7 +26,11 @@ fun getScreenTime(context: Context, start: Long, end: Long): Long {
 /** Counts a single foreground activity at a time, so overlapping or unclosed sessions count once.
  * Event types: 1 resumed, 2 paused, 3 end of day, 4 continue previous day, 15/16 screen on/off,
  * 17/18 keyguard shown/hidden, 23 stopped, 26/27 shutdown/startup. */
-internal class ScreenTimeCounter(private val start: Long, private val end: Long, private val launcher: String) {
+internal class ScreenTimeCounter(
+    private val start: Long,
+    private val end: Long,
+    private val launcher: String
+) {
     private var foreground: Pair<String, String?>? = null
     private var interactive = true
     private var unlocked = true
@@ -34,17 +40,32 @@ internal class ScreenTimeCounter(private val start: Long, private val end: Long,
     fun accept(timestamp: Long, type: Int, packageName: String?, className: String?) {
         if (timestamp > end) return
         val time = timestamp.coerceAtLeast(start).coerceAtLeast(previous)
-        if (interactive && unlocked && foreground != null && foreground?.first != launcher) total += time - previous
+        if (interactive && unlocked && foreground != null &&
+            foreground?.first != launcher
+        ) {
+            total += time - previous
+        }
         previous = time
         when (type) {
             1, 4 -> if (packageName != null) foreground = packageName to className
+
             2, 23 -> if (foreground == (packageName to className)) foreground = null
+
             3 -> foreground = null
+
             15 -> interactive = true
+
             16 -> interactive = false
+
             17 -> unlocked = false
+
             18 -> unlocked = true
-            26, 27 -> { foreground = null; interactive = false; unlocked = false }
+
+            26, 27 -> {
+                foreground = null
+                interactive = false
+                unlocked = false
+            }
         }
     }
 

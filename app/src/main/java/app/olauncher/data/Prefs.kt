@@ -6,7 +6,6 @@ import android.view.Gravity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.edit
 
-
 /** Mid-tone link blue, readable on both the dark and light theme. */
 const val RECENTS_OFF = 0
 const val RECENTS_LEFT = 1
@@ -77,7 +76,6 @@ class Prefs(context: Context) {
     // Home button for recents feature disabled
     // private val HOME_BUTTON_SHOW_RECENTS = "HOME_BUTTON_SHOW_RECENTS"
 
-
     private val APP_NAME_SWIPE_LEFT = "APP_NAME_SWIPE_LEFT"
     private val APP_NAME_SWIPE_RIGHT = "APP_NAME_SWIPE_RIGHT"
     private val APP_PACKAGE_SWIPE_LEFT = "APP_PACKAGE_SWIPE_LEFT"
@@ -96,14 +94,16 @@ class Prefs(context: Context) {
     private val SCREEN_TIME_APP_USER = "SCREEN_TIME_APP_USER"
     private val SCREEN_TIME_APP_CLASS_NAME = "SCREEN_TIME_APP_CLASS_NAME"
 
-
     private val SHORTCUT_ID_SWIPE_LEFT = "SHORTCUT_ID_SWIPE_LEFT"
     private val IS_SHORTCUT_SWIPE_LEFT = "IS_SHORTCUT_SWIPE_LEFT"
     private val SHORTCUT_ID_SWIPE_RIGHT = "SHORTCUT_ID_SWIPE_RIGHT"
     private val IS_SHORTCUT_SWIPE_RIGHT = "IS_SHORTCUT_SWIPE_RIGHT"
 
     private val prefs: SharedPreferences = context.getSharedPreferences(PREFS_FILENAME, 0)
-    private val scratchpadPrefs: SharedPreferences = context.getSharedPreferences(SCRATCHPAD_PREFS_FILENAME, 0)
+    private val scratchpadPrefs: SharedPreferences = context.getSharedPreferences(
+        SCRATCHPAD_PREFS_FILENAME,
+        0
+    )
 
     var firstOpen: Boolean
         get() = prefs.getBoolean(FIRST_OPEN, true)
@@ -158,7 +158,18 @@ class Prefs(context: Context) {
 
     /** All pages and the pending write reach disk together, before the file is touched. */
     fun commitPages(pages: List<String>, writing: String?) = scratchpadPrefs.edit(commit = true) {
-        pages.forEachIndexed { page, text -> putString(if (page == 0) SCRATCHPAD_TEXT else "SCRATCHPAD_TEXT_$page", text) }
+        pages.forEachIndexed { page, text ->
+            putString(
+                if (page ==
+                    0
+                ) {
+                    SCRATCHPAD_TEXT
+                } else {
+                    "SCRATCHPAD_TEXT_$page"
+                },
+                text
+            )
+        }
         putString("SYNC_WRITING", writing)
     }
 
@@ -166,7 +177,11 @@ class Prefs(context: Context) {
     fun hasLegacySync(page: Int) = scratchpadPrefs.contains("${SYNC_LAST_MODIFIED}_$page")
     fun clearLegacySync(page: Int) = scratchpadPrefs.edit { remove("${SYNC_LAST_MODIFIED}_$page") }
 
-    fun resetSync() = scratchpadPrefs.edit { remove("SYNC_BASE"); remove("SYNC_WRITING"); remove("SYNC_PAGES") }
+    fun resetSync() = scratchpadPrefs.edit {
+        remove("SYNC_BASE")
+        remove("SYNC_WRITING")
+        remove("SYNC_PAGES")
+    }
 
     var scratchpadText: String
         get() = scratchpadPrefs.getString(SCRATCHPAD_TEXT, "").toString()
@@ -334,9 +349,13 @@ class Prefs(context: Context) {
         set(value) = prefs.edit { putInt("HOME_BOTTOM_MARGIN", value) }
 
     /** Home apps stacked in one column instead of two side by side. */
+
     /** 1-3; 3 columns hold up to 15 apps. Defaults from the earlier one-column switch. */
     var homeColumns: Int
-        get() = prefs.getInt("HOME_COLUMNS", if (prefs.getBoolean("HOME_ONE_COLUMN", false)) 1 else 2)
+        get() = prefs.getInt(
+            "HOME_COLUMNS",
+            if (prefs.getBoolean("HOME_ONE_COLUMN", false)) 1 else 2
+        )
         set(value) = prefs.edit { putInt("HOME_COLUMNS", value) }
 
     /** Clock and date above the note instead of under it. */
@@ -367,11 +386,21 @@ class Prefs(context: Context) {
         set(value) = prefs.edit { putInt("SCRATCHPAD_PAGE", value) }
 
     /** Note pages after the first; the first stays [scratchpadText] so sync and backup keep working. */
-    fun getScratchpadPage(page: Int): String =
-        if (page == 0) scratchpadText else scratchpadPrefs.getString("SCRATCHPAD_TEXT_$page", "").toString()
+    fun getScratchpadPage(page: Int): String = if (page ==
+        0
+    ) {
+        scratchpadText
+    } else {
+        scratchpadPrefs.getString("SCRATCHPAD_TEXT_$page", "").toString()
+    }
 
-    fun setScratchpadPage(page: Int, text: String) =
-        if (page == 0) scratchpadText = text else scratchpadPrefs.edit { putString("SCRATCHPAD_TEXT_$page", text) }
+    fun setScratchpadPage(page: Int, text: String) = if (page ==
+        0
+    ) {
+        scratchpadText = text
+    } else {
+        scratchpadPrefs.edit { putString("SCRATCHPAD_TEXT_$page", text) }
+    }
 
     var homePages: Int
         get() = prefs.getInt("HOME_PAGES", 1)
@@ -520,16 +549,27 @@ class Prefs(context: Context) {
 
     // Home slots: 1-8 on the first home page, 9-16 on the second, ... (keys unchanged for the first page)
     fun getAppName(location: Int): String = prefs.getString("APP_NAME_$location", "").toString()
-    fun getAppPackage(location: Int): String = prefs.getString("APP_PACKAGE_$location", "").toString()
-    fun getAppActivityClassName(location: Int): String = prefs.getString("APP_ACTIVITY_CLASS_NAME_$location", "").toString()
+    fun getAppPackage(location: Int): String =
+        prefs.getString("APP_PACKAGE_$location", "").toString()
+    fun getAppActivityClassName(location: Int): String =
+        prefs.getString("APP_ACTIVITY_CLASS_NAME_$location", "").toString()
     fun getAppUser(location: Int): String = prefs.getString("APP_USER_$location", "").toString()
-    fun getShortcutId(location: Int): String = prefs.getString("SHORTCUT_ID_$location", "").toString()
+    fun getShortcutId(location: Int): String =
+        prefs.getString("SHORTCUT_ID_$location", "").toString()
     fun getIsShortcut(location: Int): Boolean = prefs.getBoolean("IS_SHORTCUT_$location", false)
-    fun setAppName(location: Int, name: String) = prefs.edit { putString("APP_NAME_$location", name) }
+    fun setAppName(location: Int, name: String) =
+        prefs.edit { putString("APP_NAME_$location", name) }
     fun setAppActivityClassName(location: Int, activityClassName: String?) =
         prefs.edit { putString("APP_ACTIVITY_CLASS_NAME_$location", activityClassName) }
 
-    fun setHomeApp(location: Int, name: String, packageName: String, user: String, activityClassName: String?, shortcutId: String?) = prefs.edit {
+    fun setHomeApp(
+        location: Int,
+        name: String,
+        packageName: String,
+        user: String,
+        activityClassName: String?,
+        shortcutId: String?
+    ) = prefs.edit {
         putString("APP_NAME_$location", name)
         putString("APP_PACKAGE_$location", packageName)
         putString("APP_USER_$location", user)
@@ -538,7 +578,10 @@ class Prefs(context: Context) {
         putString("SHORTCUT_ID_$location", shortcutId.orEmpty())
     }
 
-    fun clearHomeApp(location: Int) = prefs.edit { putString("APP_NAME_$location", ""); putString("APP_PACKAGE_$location", "") }
+    fun clearHomeApp(location: Int) = prefs.edit {
+        putString("APP_NAME_$location", "")
+        putString("APP_PACKAGE_$location", "")
+    }
 
     fun updateAppActivityClassName(packageName: String, activityClassName: String) {
         for (i in 1..Constants.HOME_PAGE_SLOTS * homePages) {
@@ -553,20 +596,24 @@ class Prefs(context: Context) {
 
     fun getAppRenameLabel(appPackage: String): String = prefs.getString(appPackage, "").toString()
 
-    fun setAppRenameLabel(appPackage: String, renameLabel: String) = prefs.edit { putString(appPackage, renameLabel) }
+    fun setAppRenameLabel(appPackage: String, renameLabel: String) = prefs.edit {
+        putString(appPackage, renameLabel)
+    }
 
     /** Everything except the note and sync folder, which live in their own prefs file. */
     val allSettings: Map<String, *> get() = prefs.all
 
     fun replaceSettings(settings: Map<String, Any>) = prefs.edit(commit = true) {
         clear()
-        for ((key, value) in settings) when (value) {
-            is Boolean -> putBoolean(key, value)
-            is Int -> putInt(key, value)
-            is Long -> putLong(key, value)
-            is Float -> putFloat(key, value)
-            is String -> putString(key, value)
-            is Set<*> -> putStringSet(key, value.mapTo(mutableSetOf()) { it.toString() })
+        for ((key, value) in settings) {
+            when (value) {
+                is Boolean -> putBoolean(key, value)
+                is Int -> putInt(key, value)
+                is Long -> putLong(key, value)
+                is Float -> putFloat(key, value)
+                is String -> putString(key, value)
+                is Set<*> -> putStringSet(key, value.mapTo(mutableSetOf()) { it.toString() })
+            }
         }
     }
 }

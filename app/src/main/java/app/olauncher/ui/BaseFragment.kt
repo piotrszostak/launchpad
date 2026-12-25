@@ -12,8 +12,11 @@ open class BaseFragment : Fragment() {
     // stall and leave the outgoing fragment's view stuck on screen (issue #713).
     // An Animator completes via Choreographer even at duration 0, so substitute one.
     override fun onCreateAnimator(transit: Int, enter: Boolean, nextAnim: Int): Animator? {
-        if (nextAnim != 0 && (requireContext().isSystemAnimationsDisabled() || requireContext().isEinkDisplay()))
+        if (nextAnim != 0 &&
+            (requireContext().isSystemAnimationsDisabled() || requireContext().isEinkDisplay())
+        ) {
             return ValueAnimator.ofFloat(0f, 1f).setDuration(0)
+        }
         return null
     }
 }

@@ -28,13 +28,10 @@ object Constants {
         const val ON = 1
         const val DATE_ONLY = 2
 
-        fun isTimeVisible(dateTimeVisibility: Int): Boolean {
-            return dateTimeVisibility == ON
-        }
+        fun isTimeVisible(dateTimeVisibility: Int): Boolean = dateTimeVisibility == ON
 
-        fun isDateVisible(dateTimeVisibility: Int): Boolean {
-            return dateTimeVisibility == ON || dateTimeVisibility == DATE_ONLY
-        }
+        fun isDateVisible(dateTimeVisibility: Int): Boolean =
+            dateTimeVisibility == ON || dateTimeVisibility == DATE_ONLY
     }
 
     object SwipeDownAction {
@@ -48,10 +45,10 @@ object Constants {
     }
 
     val CLOCK_APP_PACKAGES = arrayOf(
-        "com.google.android.deskclock", //Google Clock
-        "com.sec.android.app.clockpackage", //Samsung Clock
-        "com.oneplus.deskclock", //OnePlus Clock
-        "com.miui.clock", //Xiaomi Clock
+        "com.google.android.deskclock", // Google Clock
+        "com.sec.android.app.clockpackage", // Samsung Clock
+        "com.oneplus.deskclock", // OnePlus Clock
+        "com.miui.clock" // Xiaomi Clock
     )
 
 //    const val THEME_MODE_DARK = 0

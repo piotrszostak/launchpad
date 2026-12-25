@@ -9,16 +9,16 @@ import android.content.pm.LauncherActivityInfo
 import android.content.pm.LauncherApps
 import android.content.res.Configuration
 import android.content.res.Resources
-import android.os.BatteryManager
 import android.graphics.Color
 import android.graphics.Typeface
+import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
 import android.text.Editable
+import android.util.TypedValue
 import android.view.GestureDetector
 import android.view.Gravity
 import android.view.LayoutInflater
-import android.util.TypedValue
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
@@ -30,18 +30,18 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.appcompat.widget.TooltipCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.os.bundleOf
 import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.isVisible
 import androidx.core.view.WindowInsetsAnimationCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.children
-import androidx.core.view.updatePadding
-import androidx.core.view.setPadding
 import androidx.core.view.doOnLayout
+import androidx.core.view.isVisible
+import androidx.core.view.setPadding
+import androidx.core.view.updatePadding
 import androidx.core.widget.addTextChangedListener
-import androidx.appcompat.widget.TooltipCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -53,21 +53,21 @@ import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
 import app.olauncher.data.RECENTS_LEFT
 import app.olauncher.data.RECENTS_OFF
-import app.olauncher.helper.RecentApps
 import app.olauncher.databinding.FragmentHomeBinding
 import app.olauncher.helper.ClockAppearance
-import app.olauncher.helper.applyAppLabelStyle
+import app.olauncher.helper.Debouncer
 import app.olauncher.helper.MarkdownAction
 import app.olauncher.helper.MarkdownFormatter
-import app.olauncher.helper.hideKeyboard
-import app.olauncher.helper.ScratchpadSync
-import app.olauncher.helper.Debouncer
 import app.olauncher.helper.MarkdownStyler
+import app.olauncher.helper.RecentApps
+import app.olauncher.helper.ScratchpadSync
 import app.olauncher.helper.appUsagePermissionGranted
+import app.olauncher.helper.applyAppLabelStyle
 import app.olauncher.helper.dpToPx
 import app.olauncher.helper.expandNotificationDrawer
 import app.olauncher.helper.getColorFromAttr
 import app.olauncher.helper.getUserHandleFromString
+import app.olauncher.helper.hideKeyboard
 import app.olauncher.helper.isPackageInstalled
 import app.olauncher.helper.openAlarmApp
 import app.olauncher.helper.openCalendar
@@ -78,27 +78,37 @@ import app.olauncher.helper.setLeadingIcon
 import app.olauncher.helper.showToast
 import app.olauncher.listener.OnSwipeTouchListener
 import app.olauncher.listener.ViewSwipeTouchListener
+import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlin.math.abs
 
-class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListener {
+class HomeFragment :
+    BaseFragment(),
+    View.OnClickListener,
+    View.OnLongClickListener {
 
     private lateinit var prefs: Prefs
     private lateinit var viewModel: MainViewModel
     private lateinit var deviceManager: DevicePolicyManager
     private lateinit var scratchpadDebouncer: Debouncer
-    private val widgetHost by lazy { AppWidgetHost(requireContext().applicationContext, Constants.WIDGET_HOST_ID) }
+    private val widgetHost by lazy {
+        AppWidgetHost(requireContext().applicationContext, Constants.WIDGET_HOST_ID)
+    }
     private var syncPollJob: Job? = null
     private var recentApps: List<LauncherActivityInfo> = emptyList()
-    private val recentsOn get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && prefs.recentAppsColumn != RECENTS_OFF
+    private val recentsOn get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+        prefs.recentAppsColumn != RECENTS_OFF
+
     /** Slots 9-15, only in the three-column layout. */
     private var extraSlots: List<TextView> = emptyList()
-    private val slots get() = with(binding) { listOf(homeApp1, homeApp2, homeApp3, homeApp4, homeApp5, homeApp6, homeApp7, homeApp8) } + extraSlots
+    private val slots get() = with(binding) {
+        listOf(homeApp1, homeApp2, homeApp3, homeApp4, homeApp5, homeApp6, homeApp7, homeApp8)
+    } + extraSlots
+
     /** Slot 1-15 on screen -> stored home slot, offset by the home page. */
     private fun location(slot: Int) = slot + prefs.homePage * Constants.HOME_PAGE_SLOTS
     private var notePage = 0
@@ -106,7 +116,11 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -118,7 +132,8 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             ViewModelProvider(this)[MainViewModel::class.java]
         } ?: throw Exception("Invalid Activity")
 
-        deviceManager = context?.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
+        deviceManager =
+            context?.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
 
         scratchpadDebouncer = Debouncer(viewLifecycleOwner.lifecycleScope, 300L)
         applyLandscape()
@@ -150,8 +165,13 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         val widget = widgetHost.createView(context.applicationContext, prefs.homeWidgetId, info)
         // Give it the height of the home-screen rows it asks for, not its bare minimum (which looks squashed).
         // ponytail: fixed 100dp row, launcher cells vary ~90-120dp; measure a real grid if widgets look off.
-        val rows = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && info.targetCellHeight > 0) info.targetCellHeight
-        else (info.minHeight / resources.displayMetrics.density + 30).toInt() / 70
+        val rows = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            info.targetCellHeight > 0
+        ) {
+            info.targetCellHeight
+        } else {
+            (info.minHeight / resources.displayMetrics.density + 30).toInt() / 70
+        }
         val height = maxOf(info.minHeight, (rows.coerceAtLeast(1) * 100).dpToPx())
         binding.widgetFrame.addView(widget, ViewGroup.LayoutParams.MATCH_PARENT, height)
         // Widgets lay out for the size the host reports (dp); unreported, they shrink to their minimum width.
@@ -168,8 +188,10 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     private fun applyLandscape() {
         if (resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE) return
         binding.homeColumns.orientation = LinearLayout.HORIZONTAL
-        binding.scratchpadFrame.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f)
-        binding.homeControls.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f)
+        binding.scratchpadFrame.layoutParams =
+            LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f)
+        binding.homeControls.layoutParams =
+            LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f)
         (binding.homeAppsLayout.layoutParams as FrameLayout.LayoutParams).gravity = Gravity.BOTTOM
     }
 
@@ -177,17 +199,29 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     private fun applyHomeLayout() {
         binding.homeAppsLayout.updatePadding(bottom = prefs.homeBottomMargin.dpToPx())
         binding.mainLayout.setBackgroundColor(
-            ColorUtils.setAlphaComponent(requireContext().getColorFromAttr(R.attr.primaryInverseColor), prefs.wallpaperDim * 255 / 100)
+            ColorUtils.setAlphaComponent(
+                requireContext().getColorFromAttr(R.attr.primaryInverseColor),
+                prefs.wallpaperDim * 255 / 100
+            )
         )
         // Recent apps fill slots 5-8, so they keep the original two columns of four.
         val columns = if (recentsOn) 2 else prefs.homeColumns
         extraSlots = emptyList() // a recreated view must not keep the old binding's slots
         if (columns != 2) arrangeColumns(columns)
-        if (prefs.dateTimeTop && resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE) {
+        if (prefs.dateTimeTop &&
+            resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE
+        ) {
             val dateTime = binding.dateTimeLayout
             binding.homeAppsLayout.removeView(dateTime)
             dateTime.updatePadding(left = 24.dpToPx(), top = 48.dpToPx(), right = 24.dpToPx())
-            binding.homeColumns.addView(dateTime, 0, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+            binding.homeColumns.addView(
+                dateTime,
+                0,
+                LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+            )
             binding.date.updatePadding(bottom = 0)
             (binding.notePageDots.layoutParams as ViewGroup.MarginLayoutParams).topMargin = 0
         }
@@ -196,17 +230,33 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     /** Rebuilds the grid as columns filled top to bottom: one column of 8, or three of 5 (15 apps). */
     private fun arrangeColumns(columns: Int) {
         val grid = binding.homeAppsGrid
-        if (columns == 3) extraSlots = (9..15).map { n ->
-            (layoutInflater.inflate(R.layout.home_app_slot, grid, false) as TextView).apply { tag = "$n" }
+        if (columns == 3) {
+            extraSlots = (9..15).map { n ->
+                (layoutInflater.inflate(R.layout.home_app_slot, grid, false) as TextView).apply {
+                    tag =
+                        "$n"
+                }
+            }
         }
         val all = slots
         all.forEach { (it.parent as? ViewGroup)?.removeView(it) }
         grid.removeAllViews()
         all.chunked(if (columns == 3) 5 else all.size).forEach { column ->
-            grid.addView(LinearLayout(requireContext()).apply {
-                orientation = LinearLayout.VERTICAL
-                column.forEach { addView(it, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)) }
-            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            grid.addView(
+                LinearLayout(requireContext()).apply {
+                    orientation = LinearLayout.VERTICAL
+                    column.forEach {
+                        addView(
+                            it,
+                            LinearLayout.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.WRAP_CONTENT
+                            )
+                        )
+                    }
+                },
+                LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            )
         }
     }
 
@@ -229,8 +279,11 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         populateHomeScreen(false)
         viewModel.isOlauncherDefault()
         syncNote()
-        if (prefs.showStatusBar) showStatusBar()
-        else hideStatusBar()
+        if (prefs.showStatusBar) {
+            showStatusBar()
+        } else {
+            hideStatusBar()
+        }
 
         // SAF tree URIs (Syncthing's folder) don't support change notifications, so poll while visible.
         syncPollJob = viewLifecycleOwner.lifecycleScope.launch {
@@ -244,18 +297,25 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     override fun onClick(view: View) {
         when (view.id) {
             R.id.lock -> {}
+
             // Home button for recents feature disabled
             // R.id.recents -> {}
             R.id.clock -> openClockApp()
+
             R.id.date -> openCalendarApp()
+
             R.id.setDefaultLauncher -> viewModel.resetLauncherLiveData.call()
+
             R.id.tvScreenTime -> openScreenTimeDigitalWellbeing()
 
             else -> {
                 try { // Launch app
                     val appLocation = view.tag.toString().toInt()
-                    if (recentsOn && appLocation > 4) launchRecentApp(appLocation - 5)
-                    else homeAppClicked(location(appLocation))
+                    if (recentsOn && appLocation > 4) {
+                        launchRecentApp(appLocation - 5)
+                    } else {
+                        homeAppClicked(location(appLocation))
+                    }
                 } catch (e: Exception) {
                     e.printStackTrace()
                 }
@@ -264,27 +324,29 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     }
 
     private fun openClockApp() {
-        if (prefs.clockAppPackage.isBlank())
+        if (prefs.clockAppPackage.isBlank()) {
             openAlarmApp(requireContext())
-        else
+        } else {
             launchApp(
                 "Clock",
                 prefs.clockAppPackage,
                 prefs.clockAppClassName,
                 prefs.clockAppUser
             )
+        }
     }
 
     private fun openCalendarApp() {
-        if (prefs.calendarAppPackage.isBlank())
+        if (prefs.calendarAppPackage.isBlank()) {
             openCalendar(requireContext())
-        else
+        } else {
             launchApp(
                 "Calendar",
                 prefs.calendarAppPackage,
                 prefs.calendarAppClassName,
                 prefs.calendarAppUser
             )
+        }
     }
 
     override fun onLongClick(view: View): Boolean {
@@ -292,13 +354,20 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         if (recentsOn && (view.tag?.toString()?.toIntOrNull() ?: 0) > 4) return true
         if (view in slots) {
             val slot = view.tag.toString().toInt()
-            showAppList(Constants.homeSlotFlag(slot), prefs.getAppName(location(slot)).isNotEmpty(), true)
+            showAppList(
+                Constants.homeSlotFlag(slot),
+                prefs.getAppName(location(slot)).isNotEmpty(),
+                true
+            )
             return true
         }
         when (view.id) {
             R.id.clock -> showAppList(Constants.FLAG_SET_CLOCK_APP)
+
             R.id.date -> showAppList(Constants.FLAG_SET_CALENDAR_APP)
+
             R.id.tvScreenTime -> showAppList(Constants.FLAG_SET_SCREEN_TIME_APP)
+
             R.id.setDefaultLauncher -> {
                 prefs.hideSetDefaultLauncher = true
                 binding.setDefaultLauncher.visibility = View.GONE
@@ -315,19 +384,25 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         if (prefs.firstSettingsOpen) {
             binding.firstRunTips.visibility = View.VISIBLE
             binding.setDefaultLauncher.visibility = View.GONE
-        } else binding.firstRunTips.visibility = View.GONE
+        } else {
+            binding.firstRunTips.visibility = View.GONE
+        }
 
         viewModel.refreshHome.observe(viewLifecycleOwner) {
             populateHomeScreen(it)
         }
-        viewModel.isOlauncherDefault.observe(viewLifecycleOwner, Observer {
-            if (it != true) {
-                prefs.homeBottomAlignment = false
-                setHomeAlignment()
+        viewModel.isOlauncherDefault.observe(
+            viewLifecycleOwner,
+            Observer {
+                if (it != true) {
+                    prefs.homeBottomAlignment = false
+                    setHomeAlignment()
+                }
+                if (binding.firstRunTips.isVisible) return@Observer
+                binding.setDefaultLauncher.isVisible =
+                    it.not() && prefs.hideSetDefaultLauncher.not()
             }
-            if (binding.firstRunTips.isVisible) return@Observer
-            binding.setDefaultLauncher.isVisible = it.not() && prefs.hideSetDefaultLauncher.not()
-        })
+        )
         viewModel.homeAppAlignment.observe(viewLifecycleOwner) {
             setHomeAlignment(it)
         }
@@ -350,7 +425,9 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         slots.forEach { it.setOnTouchListener(getViewSwipeTouchListener(context, it)) }
         // Sideways swipes on the clock and date always open the swipe apps, even with home pages.
         listOf(binding.clock, binding.date, binding.tvScreenTime)
-            .forEach { it.setOnTouchListener(getViewSwipeTouchListener(context, it, pages = false)) }
+            .forEach {
+                it.setOnTouchListener(getViewSwipeTouchListener(context, it, pages = false))
+            }
     }
 
     private fun initClickListeners() {
@@ -380,7 +457,9 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             if (done) {
                 prefs.scratchpadTextScale = Math.round(target * 10f) / 10f
                 applyScratchpadTypography(prefs.scratchpadTextScale)
-            } else applyScratchpadTypography(target)
+            } else {
+                applyScratchpadTypography(target)
+            }
         }
         notePage = prefs.scratchpadPage
         binding.scratchpad.setText(prefs.getScratchpadPage(notePage))
@@ -389,7 +468,8 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         var typedNewline = -1
         binding.scratchpad.addTextChangedListener(
             onTextChanged = { s, start, before, count ->
-                typedNewline = if (count == 1 && before == 0 && s?.getOrNull(start) == '\n') start else -1
+                typedNewline =
+                    if (count == 1 && before == 0 && s?.getOrNull(start) == '\n') start else -1
             },
             afterTextChanged = { editable ->
                 if (editable != null && typedNewline >= 0 && binding.scratchpad.isFocused) {
@@ -406,7 +486,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                 val page = notePage
                 scratchpadDebouncer.submit { prefs.setScratchpadPage(page, text) }
                 editable?.let { styleScratchpadMarkdown(it) }
-            },
+            }
         )
         // While editing, long-press belongs to text selection/paste.
         binding.scratchpad.setOnLongClickListener { pad ->
@@ -434,31 +514,67 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             // The note covers the top half, so home gestures also work on it while it's not being edited:
             // sideways always, up/down once the note can't scroll further that way.
             var flung = false
-            val noteGestures = GestureDetector(requireContext(), object : GestureDetector.SimpleOnGestureListener() {
-                override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
-                    val dx = e2.x - (e1?.x ?: e2.x)
-                    val dy = e2.y - (e1?.y ?: e2.y)
-                    flung = true
-                    // A swipe that scrolled the note (e.g. reached the end mid-swipe) was reading, not a home gesture.
-                    val scrolled = pad.scrollY != scrollOnDown
-                    when {
-                        abs(dx) > abs(dy) && abs(dx) > SWIPE_MIN_PX -> if (dx < 0) noteSwipe(left = true) else noteSwipe(left = false)
-                        dy < -SWIPE_MIN_PX && !scrolled && !pad.canScrollVertically(1) -> showAppList(Constants.FLAG_LAUNCH_APP)
-                        dy > SWIPE_MIN_PX && !scrolled && !pad.canScrollVertically(-1) -> swipeDownAction()
-                        else -> flung = false
+            val noteGestures =
+                GestureDetector(
+                    requireContext(),
+                    object : GestureDetector.SimpleOnGestureListener() {
+                        override fun onFling(
+                            e1: MotionEvent?,
+                            e2: MotionEvent,
+                            velocityX: Float,
+                            velocityY: Float
+                        ): Boolean {
+                            val dx = e2.x - (e1?.x ?: e2.x)
+                            val dy = e2.y - (e1?.y ?: e2.y)
+                            flung = true
+                            // A swipe that scrolled the note (e.g. reached the end mid-swipe) was reading, not a home gesture.
+                            val scrolled = pad.scrollY != scrollOnDown
+                            when {
+                                abs(dx) > abs(dy) && abs(dx) > SWIPE_MIN_PX ->
+                                    if (dx <
+                                        0
+                                    ) {
+                                        noteSwipe(left = true)
+                                    } else {
+                                        noteSwipe(left = false)
+                                    }
+
+                                dy < -SWIPE_MIN_PX && !scrolled && !pad.canScrollVertically(
+                                    1
+                                ) -> showAppList(Constants.FLAG_LAUNCH_APP)
+
+                                dy > SWIPE_MIN_PX && !scrolled && !pad.canScrollVertically(
+                                    -1
+                                ) -> swipeDownAction()
+
+                                else -> flung = false
+                            }
+                            return flung
+                        }
                     }
-                    return flung
-                }
-            })
+                )
             pad.setOnTouchListener { _, event ->
                 when (event.actionMasked) {
-                    MotionEvent.ACTION_DOWN -> { scrollOnDown = pad.scrollY; flung = false }
-                    MotionEvent.ACTION_UP -> if (pad.isFocused && pad.scrollY != scrollOnDown) scrolledWhileEditing = true
+                    MotionEvent.ACTION_DOWN -> {
+                        scrollOnDown = pad.scrollY
+                        flung = false
+                    }
+
+                    MotionEvent.ACTION_UP -> if (pad.isFocused &&
+                        pad.scrollY != scrollOnDown
+                    ) {
+                        scrolledWhileEditing = true
+                    }
                 }
                 if (!pad.isFocused) noteGestures.onTouchEvent(event)
                 // A swipe that did something must not also focus the note (and raise the keyboard).
                 if (flung && event.actionMasked == MotionEvent.ACTION_UP) {
-                    pad.onTouchEvent(MotionEvent.obtain(event).apply { action = MotionEvent.ACTION_CANCEL })
+                    pad.onTouchEvent(
+                        MotionEvent.obtain(event).apply {
+                            action =
+                                MotionEvent.ACTION_CANCEL
+                        }
+                    )
                     return@setOnTouchListener true
                 }
                 false
@@ -466,35 +582,62 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             fun leaveEditing() {
                 if (!pad.isFocused) return
                 binding.mainLayout.requestFocus()
-                pad.post { if (!scrolledWhileEditing && pad.text.toString().hashCode() == textOnFocus) pad.scrollTo(0, scrollOnFocus) }
+                pad.post {
+                    if (!scrolledWhileEditing &&
+                        pad.text.toString().hashCode() == textOnFocus
+                    ) {
+                        pad.scrollTo(0, scrollOnFocus)
+                    }
+                }
             }
             // A back swipe reports the keyboard hidden as soon as its hide animation starts; moving focus then
             // makes the keyboard bounce back up. So leave editing only once the keyboard animation has ended.
             var keyboardAnimating = false
             var keyboardWasVisible = false
-            ViewCompat.setWindowInsetsAnimationCallback(pad, object : WindowInsetsAnimationCompat.Callback(DISPATCH_MODE_STOP) {
-                override fun onPrepare(animation: WindowInsetsAnimationCompat) {
-                    if (animation.typeMask and WindowInsetsCompat.Type.ime() != 0) keyboardAnimating = true
+            ViewCompat.setWindowInsetsAnimationCallback(
+                pad,
+                object : WindowInsetsAnimationCompat.Callback(DISPATCH_MODE_STOP) {
+                    override fun onPrepare(animation: WindowInsetsAnimationCompat) {
+                        if (animation.typeMask and WindowInsetsCompat.Type.ime() !=
+                            0
+                        ) {
+                            keyboardAnimating = true
+                        }
+                    }
+                    override fun onProgress(
+                        insets: WindowInsetsCompat,
+                        runningAnimations: List<WindowInsetsAnimationCompat>
+                    ) = insets
+                    override fun onEnd(animation: WindowInsetsAnimationCompat) {
+                        if (animation.typeMask and WindowInsetsCompat.Type.ime() == 0) return
+                        keyboardAnimating = false
+                        if (ViewCompat.getRootWindowInsets(
+                                pad
+                            )?.isVisible(WindowInsetsCompat.Type.ime()) !=
+                            true
+                        ) {
+                            leaveEditing()
+                        }
+                    }
                 }
-                override fun onProgress(insets: WindowInsetsCompat, runningAnimations: List<WindowInsetsAnimationCompat>) = insets
-                override fun onEnd(animation: WindowInsetsAnimationCompat) {
-                    if (animation.typeMask and WindowInsetsCompat.Type.ime() == 0) return
-                    keyboardAnimating = false
-                    if (ViewCompat.getRootWindowInsets(pad)?.isVisible(WindowInsetsCompat.Type.ime()) != true) leaveEditing()
-                }
-            })
+            )
             val basePaddingBottom = pad.paddingBottom
             ViewCompat.setOnApplyWindowInsetsListener(pad) { _, insets ->
                 val visible = insets.isVisible(WindowInsetsCompat.Type.ime())
                 // The window doesn't resize, so a keyboard taller than the bottom half covers the note's last
                 // lines. Pad the note above the keyboard (and toolbar) so the cursor line scrolls into view.
-                val keyboardTop = pad.rootView.height - insets.getInsets(WindowInsetsCompat.Type.ime()).bottom -
-                    (if (visible && prefs.formatToolbar) binding.formatToolbar.height else 0)
+                val keyboardTop =
+                    pad.rootView.height - insets.getInsets(WindowInsetsCompat.Type.ime()).bottom -
+                        (if (visible && prefs.formatToolbar) binding.formatToolbar.height else 0)
                 val padBottom = IntArray(2).also { pad.getLocationInWindow(it) }[1] + pad.height
                 val covered = if (visible) (padBottom - keyboardTop).coerceAtLeast(0) else 0
                 if (pad.paddingBottom != basePaddingBottom + covered) {
                     pad.updatePadding(bottom = basePaddingBottom + covered)
-                    if (visible) pad.post { pad.bringPointIntoView(pad.selectionEnd.coerceAtLeast(0)) }
+                    if (visible) {
+                        pad.post {
+                            pad.bringPointIntoView(pad.selectionEnd.coerceAtLeast(0))
+                        }
+                    }
                 }
                 // Keyboard hidden without an animation
                 if (keyboardWasVisible && !visible && !keyboardAnimating) leaveEditing()
@@ -511,7 +654,9 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         val toolbar = binding.formatToolbar
         if (!prefs.formatToolbar) return
         // Follow the system light/dark setting (like the keyboard), not the launcher's own theme mode
-        val systemDark = Resources.getSystem().configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+        val systemDark =
+            Resources.getSystem().configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
+                Configuration.UI_MODE_NIGHT_YES
         toolbar.setBackgroundColor(if (systemDark) 0xFF000000.toInt() else 0xFFFFFFFF.toInt())
         val textColor = if (systemDark) Color.WHITE else Color.BLACK
         ((toolbar.getChildAt(0)) as ViewGroup).children.forEach {
@@ -530,12 +675,18 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             // Hidden until the keyboard actually starts rising, so it never sits alone at the screen bottom
             toolbar.alpha = if (imeBottom > 0) 1f else 0f
         }
-        ViewCompat.setWindowInsetsAnimationCallback(root, object : WindowInsetsAnimationCompat.Callback(DISPATCH_MODE_CONTINUE_ON_SUBTREE) {
-            override fun onProgress(insets: WindowInsetsCompat, runningAnimations: List<WindowInsetsAnimationCompat>): WindowInsetsCompat {
-                follow(insets.getInsets(WindowInsetsCompat.Type.ime()).bottom)
-                return insets
+        ViewCompat.setWindowInsetsAnimationCallback(
+            root,
+            object : WindowInsetsAnimationCompat.Callback(DISPATCH_MODE_CONTINUE_ON_SUBTREE) {
+                override fun onProgress(
+                    insets: WindowInsetsCompat,
+                    runningAnimations: List<WindowInsetsAnimationCompat>
+                ): WindowInsetsCompat {
+                    follow(insets.getInsets(WindowInsetsCompat.Type.ime()).bottom)
+                    return insets
+                }
             }
-        })
+        )
         ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
             toolbar.isVisible = insets.isVisible(WindowInsetsCompat.Type.ime())
             follow(insets.getInsets(WindowInsetsCompat.Type.ime()).bottom)
@@ -562,11 +713,14 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             binding.formatBullet to MarkdownAction.BULLET,
             binding.formatCheckbox to MarkdownAction.CHECKBOX,
             binding.formatIndent to MarkdownAction.INDENT,
-            binding.formatOutdent to MarkdownAction.OUTDENT,
+            binding.formatOutdent to MarkdownAction.OUTDENT
         ).forEach { (button, action) ->
             button?.setOnClickListener {
                 val editable = scratchpad.text ?: return@setOnClickListener
-                val start = minOf(scratchpad.selectionStart, scratchpad.selectionEnd).coerceAtLeast(0)
+                val start = minOf(
+                    scratchpad.selectionStart,
+                    scratchpad.selectionEnd
+                ).coerceAtLeast(0)
                 val end = maxOf(scratchpad.selectionStart, scratchpad.selectionEnd).coerceAtLeast(0)
                 val edit = MarkdownFormatter.edit(editable.toString(), start, end, action)
                 editable.replace(edit.start, edit.end, edit.replacement)
@@ -586,8 +740,14 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         val base = Typeface.create(prefs.scratchpadFont, Typeface.NORMAL)
         pad.typeface = when {
             !small -> base
+
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.P -> Typeface.create(base, 500, false)
-            prefs.scratchpadFont == "sans-serif" -> Typeface.create("sans-serif-medium", Typeface.NORMAL)
+
+            prefs.scratchpadFont == "sans-serif" -> Typeface.create(
+                "sans-serif-medium",
+                Typeface.NORMAL
+            )
+
             else -> base
         }
         pad.letterSpacing = if (small) 0.02f else 0f
@@ -597,10 +757,21 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     }
 
     private fun styleScratchpadMarkdown(editable: Editable) {
-        val accentColor = prefs.homeTextColor.takeIf { it != 0 } ?: requireContext().getColorFromAttr(R.attr.primaryColor)
-        val dimColor = if (prefs.homeTextColor != 0) ColorUtils.setAlphaComponent(accentColor, 0x80)
-        else requireContext().getColorFromAttr(R.attr.primaryColorTrans50)
-        MarkdownStyler.apply(editable, dimColor, accentColor, prefs.scratchpadAccent, binding.scratchpad.isFocused)
+        val accentColor =
+            prefs.homeTextColor.takeIf { it != 0 }
+                ?: requireContext().getColorFromAttr(R.attr.primaryColor)
+        val dimColor = if (prefs.homeTextColor != 0) {
+            ColorUtils.setAlphaComponent(accentColor, 0x80)
+        } else {
+            requireContext().getColorFromAttr(R.attr.primaryColorTrans50)
+        }
+        MarkdownStyler.apply(
+            editable,
+            dimColor,
+            accentColor,
+            prefs.scratchpadAccent,
+            binding.scratchpad.isFocused
+        )
     }
 
     private fun setHomeAlignment(horizontalGravity: Int = prefs.homeAlignment) {
@@ -617,7 +788,11 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         if (prefs.scratchpadPages > 1) {
             showNotePage((notePage + if (left) 1 else -1).mod(prefs.scratchpadPages))
             binding.scratchpad.slideIn(left)
-        } else if (left) openSwipeLeftApp() else openSwipeRightApp()
+        } else if (left) {
+            openSwipeLeftApp()
+        } else {
+            openSwipeRightApp()
+        }
     }
 
     /** Sideways swipe on the bottom half: flips home pages when there are several, else opens the swipe apps. */
@@ -626,7 +801,11 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             prefs.homePage = (prefs.homePage + if (left) 1 else -1).mod(prefs.homePages)
             populateHomeScreen(true)
             binding.homeAppsGrid.slideIn(left)
-        } else if (left) openSwipeLeftApp() else openSwipeRightApp()
+        } else if (left) {
+            openSwipeLeftApp()
+        } else {
+            openSwipeRightApp()
+        }
     }
 
     /** Page flips slide in from the swipe side, so the change reads as following the finger. */
@@ -656,12 +835,33 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     }
 
     private fun updatePageDots() {
-        fun dots(count: Int, current: Int) = (0 until count).joinToString(" ") { if (it == current) "●" else "○" }
+        fun dots(count: Int, current: Int) = (0 until count).joinToString(" ") {
+            if (it ==
+                current
+            ) {
+                "●"
+            } else {
+                "○"
+            }
+        }
         binding.notePageDots.isVisible = prefs.scratchpadPages > 1
         // Room for the page dots only when they show; otherwise the note starts right under the date.
         // Set here, not in applyHomeLayout, because a page can arrive from outside while the screen is open.
-        if (prefs.dateTimeTop && resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE)
-            binding.scratchpad.updatePadding(top = (if (prefs.scratchpadPages > 1) 20 else 4).dpToPx())
+        if (prefs.dateTimeTop &&
+            resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE
+        ) {
+            binding.scratchpad.updatePadding(
+                top = (
+                    if (prefs.scratchpadPages >
+                        1
+                    ) {
+                        20
+                    } else {
+                        4
+                    }
+                    ).dpToPx()
+            )
+        }
         binding.notePageDots.text = dots(prefs.scratchpadPages, notePage)
         binding.homePageDots.isVisible = prefs.homePages > 1
         binding.homePageDots.text = dots(prefs.homePages, prefs.homePage)
@@ -676,10 +876,15 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         var dateText = ClockAppearance.formatDate(prefs)
 
         if (!prefs.showStatusBar) {
-            val battery = (requireContext().getSystemService(Context.BATTERY_SERVICE) as BatteryManager)
+            val battery = (
+                requireContext().getSystemService(
+                    Context.BATTERY_SERVICE
+                ) as BatteryManager
+                )
                 .getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
-            if (battery > 0)
+            if (battery > 0) {
                 dateText = getString(R.string.day_battery, dateText, battery)
+            }
         }
         binding.date.text = dateText.replace(".,", ",")
     }
@@ -700,8 +905,9 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         if (appCountUpdated) hideHomeApps()
         populateDateTime()
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             populateScreenTime()
+        }
 
         val homeAppsNum = if (recentsOn) prefs.homeAppsNum.coerceAtMost(4) else prefs.homeAppsNum
         if (recentsOn) populateRecentApps()
@@ -712,8 +918,17 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         slots.take(homeAppsNum).forEachIndexed { i, view ->
             val location = location(i + 1)
             view.visibility = View.VISIBLE
-            if (!setHomeAppText(view, prefs.getAppName(location), prefs.getAppPackage(location), prefs.getAppUser(location), prefs.getIsShortcut(location), prefs.getShortcutId(location)))
+            if (!setHomeAppText(
+                    view,
+                    prefs.getAppName(location),
+                    prefs.getAppPackage(location),
+                    prefs.getAppUser(location),
+                    prefs.getIsShortcut(location),
+                    prefs.getShortcutId(location)
+                )
+            ) {
                 prefs.clearHomeApp(location)
+            }
         }
     }
 
@@ -723,11 +938,13 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         packageName: String,
         userString: String,
         isShortcut: Boolean,
-        shortcutId: String?,
+        shortcutId: String?
     ): Boolean {
         // Get user handle for the app/shortcut
         val userHandle = getUserHandleFromString(requireContext(), userString)
-        val launcherApps = requireContext().getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
+        val launcherApps = requireContext().getSystemService(
+            Context.LAUNCHER_APPS_SERVICE
+        ) as LauncherApps
         textView.setLeadingIcon(null)
 
         // If it's a shortcut, verify it still exists
@@ -749,7 +966,14 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                 val shortcut = shortcuts?.firstOrNull { it.id == shortcutId }
                 if (shortcut != null) {
                     textView.text = appName
-                    if (prefs.showAppIcons) textView.setLeadingIcon(launcherApps.getShortcutBadgedIconDrawable(shortcut, resources.displayMetrics.densityDpi))
+                    if (prefs.showAppIcons) {
+                        textView.setLeadingIcon(
+                            launcherApps.getShortcutBadgedIconDrawable(
+                                shortcut,
+                                resources.displayMetrics.densityDpi
+                            )
+                        )
+                    }
                     return true
                 }
                 textView.text = ""
@@ -765,7 +989,16 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         if (isPackageInstalled(requireContext(), packageName, userString)) {
             textView.text = appName
             // ponytail: icons load on the main thread each resume; fine for <=8 apps, cache if it ever stutters.
-            if (prefs.showAppIcons) textView.setLeadingIcon(runCatching { launcherApps.getActivityList(packageName, userHandle).firstOrNull()?.getBadgedIcon(0) }.getOrNull())
+            if (prefs.showAppIcons) {
+                textView.setLeadingIcon(
+                    runCatching {
+                        launcherApps.getActivityList(
+                            packageName,
+                            userHandle
+                        ).firstOrNull()?.getBadgedIcon(0)
+                    }.getOrNull()
+                )
+            }
             return true
         }
         textView.text = ""
@@ -783,13 +1016,18 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             }
         }
         val slots = listOf(binding.homeApp5, binding.homeApp6, binding.homeApp7, binding.homeApp8)
-        val exclude = (1..prefs.homeAppsNum.coerceAtMost(4)).map { prefs.getAppPackage(location(it)) }.toSet() +
-            prefs.hiddenApps.map { it.substringBefore('|') }
+        val exclude =
+            (1..prefs.homeAppsNum.coerceAtMost(4)).map {
+                prefs.getAppPackage(location(it))
+            }.toSet() +
+                prefs.hiddenApps.map { it.substringBefore('|') }
         val context = requireContext().applicationContext
         val showIcons = prefs.showAppIcons
         viewLifecycleOwner.lifecycleScope.launch {
             val apps = withContext(Dispatchers.IO) {
-                runCatching { RecentApps.query(context, exclude, slots.size) }.getOrDefault(emptyList())
+                runCatching {
+                    RecentApps.query(context, exclude, slots.size)
+                }.getOrDefault(emptyList())
                     .map { it to if (showIcons) it.getBadgedIcon(0) else null }
             }
             recentApps = apps.map { it.first }
@@ -805,7 +1043,12 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
 
     private fun launchRecentApp(index: Int) {
         val app = recentApps.getOrNull(index) ?: return
-        launchApp(app.label.toString(), app.componentName.packageName, app.componentName.className, app.user.toString())
+        launchApp(
+            app.label.toString(),
+            app.componentName.packageName,
+            app.componentName.className,
+            app.user.toString()
+        )
     }
 
     private fun hideHomeApps() = slots.forEach { it.visibility = View.GONE }
@@ -817,7 +1060,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         shortcutId: String?,
         isShortcut: Boolean,
         userString: String,
-        fallback: (() -> Unit)? = null,
+        fallback: (() -> Unit)? = null
     ) {
         if (appName.isEmpty()) {
             showLongPressToast()
@@ -842,7 +1085,12 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         }
     }
 
-    private fun launchShortcut(shortcutId: String, packageName: String, shortcutLabel: String, userString: String) {
+    private fun launchShortcut(
+        shortcutId: String,
+        packageName: String,
+        shortcutLabel: String,
+        userString: String
+    ) {
         viewModel.selectedApp(
             AppModel.PinnedShortcut(
                 shortcutId = shortcutId,
@@ -850,13 +1098,18 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                 user = getUserHandleFromString(requireContext(), userString),
                 key = null,
                 appPackage = packageName,
-                isNew = false,
+                isNew = false
             ),
             Constants.FLAG_LAUNCH_APP
         )
     }
 
-    private fun launchApp(appName: String, packageName: String, activityClassName: String?, userString: String) {
+    private fun launchApp(
+        appName: String,
+        packageName: String,
+        activityClassName: String?,
+        userString: String
+    ) {
         viewModel.selectedApp(
             AppModel.App(
                 appLabel = appName,
@@ -907,7 +1160,11 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         )
     }
 
-    private fun showAppList(flag: Int, rename: Boolean = false, includeHiddenApps: Boolean = false) {
+    private fun showAppList(
+        flag: Int,
+        rename: Boolean = false,
+        includeHiddenApps: Boolean = false
+    ) {
         viewModel.getAppList(includeHiddenApps)
         try {
             findNavController().navigate(
@@ -941,29 +1198,37 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             try {
                 deviceManager.lockNow()
             } catch (e: SecurityException) {
-                requireContext().showToast(getString(R.string.please_turn_on_double_tap_to_unlock), Toast.LENGTH_LONG)
+                requireContext().showToast(
+                    getString(R.string.please_turn_on_double_tap_to_unlock),
+                    Toast.LENGTH_LONG
+                )
                 findNavController().navigate(R.id.action_mainFragment_to_settingsFragment)
             } catch (e: Exception) {
-                requireContext().showToast(getString(R.string.launcher_failed_to_lock_device), Toast.LENGTH_LONG)
+                requireContext().showToast(
+                    getString(R.string.launcher_failed_to_lock_device),
+                    Toast.LENGTH_LONG
+                )
                 prefs.lockModeOn = false
             }
         }
     }
 
     private fun showStatusBar() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             requireActivity().window.insetsController?.show(WindowInsets.Type.statusBars())
-        else
+        } else {
             @Suppress("DEPRECATION", "InlinedApi")
             requireActivity().window.decorView.apply {
-                systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                systemUiVisibility =
+                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
             }
+        }
     }
 
     private fun hideStatusBar() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             requireActivity().window.insetsController?.hide(WindowInsets.Type.statusBars())
-        else {
+        } else {
             @Suppress("DEPRECATION")
             requireActivity().window.decorView.apply {
                 systemUiVisibility = View.SYSTEM_UI_FLAG_IMMERSIVE or View.SYSTEM_UI_FLAG_FULLSCREEN
@@ -1002,7 +1267,8 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         }
     }
 
-    private fun showLongPressToast() = requireContext().showToast(getString(R.string.long_press_to_select_app))
+    private fun showLongPressToast() =
+        requireContext().showToast(getString(R.string.long_press_to_select_app))
 
     private fun textOnClick(view: View) = onClick(view)
 
@@ -1043,10 +1309,11 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             override fun onDoubleClick() {
                 super.onDoubleClick()
                 if (!prefs.lockModeOn) return
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                     binding.lock.performClick()
-                else
+                } else {
                     lockPhone()
+                }
             }
 
             override fun onClick() {
@@ -1056,37 +1323,39 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         }
     }
 
-    private fun getViewSwipeTouchListener(context: Context, view: View, pages: Boolean = true): View.OnTouchListener {
-        return object : ViewSwipeTouchListener(context, view) {
-            override fun onSwipeLeft() {
-                super.onSwipeLeft()
-                if (pages) homeSwipe(left = true) else openSwipeLeftApp()
-            }
+    private fun getViewSwipeTouchListener(
+        context: Context,
+        view: View,
+        pages: Boolean = true
+    ): View.OnTouchListener = object : ViewSwipeTouchListener(context, view) {
+        override fun onSwipeLeft() {
+            super.onSwipeLeft()
+            if (pages) homeSwipe(left = true) else openSwipeLeftApp()
+        }
 
-            override fun onSwipeRight() {
-                super.onSwipeRight()
-                if (pages) homeSwipe(left = false) else openSwipeRightApp()
-            }
+        override fun onSwipeRight() {
+            super.onSwipeRight()
+            if (pages) homeSwipe(left = false) else openSwipeRightApp()
+        }
 
-            override fun onSwipeUp() {
-                super.onSwipeUp()
-                showAppList(Constants.FLAG_LAUNCH_APP)
-            }
+        override fun onSwipeUp() {
+            super.onSwipeUp()
+            showAppList(Constants.FLAG_LAUNCH_APP)
+        }
 
-            override fun onSwipeDown() {
-                super.onSwipeDown()
-                swipeDownAction()
-            }
+        override fun onSwipeDown() {
+            super.onSwipeDown()
+            swipeDownAction()
+        }
 
-            override fun onLongClick(view: View) {
-                super.onLongClick(view)
-                textOnLongClick(view)
-            }
+        override fun onLongClick(view: View) {
+            super.onLongClick(view)
+            textOnLongClick(view)
+        }
 
-            override fun onClick(view: View) {
-                super.onClick(view)
-                textOnClick(view)
-            }
+        override fun onClick(view: View) {
+            super.onClick(view)
+            textOnClick(view)
         }
     }
 

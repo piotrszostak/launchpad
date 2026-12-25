@@ -5,7 +5,8 @@ object PageSync {
     const val MAX_PAGES = 5
 
     // Forgiving about case and trailing blanks: a slip while editing must not fold two pages into one.
-    private fun headingRegex(prefix: String) = Regex("$prefix# Page ([2-5])[ \\t]*", RegexOption.IGNORE_CASE)
+    private fun headingRegex(prefix: String) =
+        Regex("$prefix# Page ([2-5])[ \\t]*", RegexOption.IGNORE_CASE)
     private val marker = headingRegex("")
     private val markerLike = headingRegex("""\\*""")
     private val escaped = headingRegex("""\\+""")
@@ -21,7 +22,11 @@ object PageSync {
                 append("\n# Page ${i + 1}\n")
             }
             // A page's own line that looks like a heading gets one backslash, so it stays text.
-            append(page.split("\n").joinToString("\n") { if (markerLike.matches(it)) "\\$it" else it })
+            append(
+                page.split("\n").joinToString("\n") {
+                    if (markerLike.matches(it)) "\\$it" else it
+                }
+            )
         }
     }
 
@@ -30,8 +35,11 @@ object PageSync {
         var page = 0
         for (line in file.split("\n")) {
             val heading = marker.matchEntire(line)
-            if (heading != null) page = heading.groupValues[1].toInt() - 1
-            else lines[page].add(if (escaped.matches(line)) line.drop(1) else line)
+            if (heading != null) {
+                page = heading.groupValues[1].toInt() - 1
+            } else {
+                lines[page].add(if (escaped.matches(line)) line.drop(1) else line)
+            }
         }
         return lines.map { it.joinToString("\n") }
     }
@@ -57,7 +65,10 @@ object PageSync {
     }
 
     fun shownPages(before: List<String>, after: List<String>, configured: Int): Int {
-        val arrived = (configured until MAX_PAGES).lastOrNull { after[it] != before[it] && after[it].isNotBlank() }
+        val arrived = (configured until MAX_PAGES).lastOrNull {
+            after[it] != before[it] &&
+                after[it].isNotBlank()
+        }
         return arrived?.plus(1) ?: configured
     }
 
@@ -67,36 +78,56 @@ object PageSync {
      * at the last sync: only headings beyond it are new, a missing one below it was deleted on purpose.
      */
     fun resolve(
-        base: String?, file: ByteArray?, writing: String?, phone: List<String>,
-        configured: Int, old: Map<Int, String> = emptyMap(), seen: Int = 1,
+        base: String?,
+        file: ByteArray?,
+        writing: String?,
+        phone: List<String>,
+        configured: Int,
+        old: Map<Int, String> = emptyMap(),
+        seen: Int = 1
     ): Resolved? {
         // A strict prefix of what we were writing is our own cut-off write, not an edit.
         val torn = writing != null && file != null && writing.encodeToByteArray().let { full ->
             file.size < full.size && file.indices.all { file[it] == full[it] }
         }
         // A write that landed but was never confirmed is what the file last held: it's the base.
-        val landed = writing != null && file != null && writing.encodeToByteArray().contentEquals(file)
+        val landed =
+            writing != null && file != null && writing.encodeToByteArray().contentEquals(file)
         val known = if (landed) writing else base
         val text = when {
             torn -> known.orEmpty()
+
             file == null -> null
-            else -> file.decodeToString().takeIf { it.encodeToByteArray().contentEquals(file) } ?: return null
+
+            else -> file.decodeToString().takeIf { it.encodeToByteArray().contentEquals(file) }
+                ?: return null
         }
         val inFile = text?.let {
             // First sync and the file is just page 1: a heading-like line was typed there, don't split it.
-            if (known == null && it == phone[0]) List(MAX_PAGES) { i -> if (i == 0) it else "" } else parse(it)
+            if (known == null &&
+                it == phone[0]
+            ) {
+                List(MAX_PAGES) { i -> if (i == 0) it else "" }
+            } else {
+                parse(it)
+            }
         }
         val inBase = parse(known.orEmpty())
         val pages = List(MAX_PAGES) { i ->
             val merged = if (inFile == null) phone[i] else merge(inBase[i], inFile[i], phone[i])
             old[i]?.takeIf { writing == null }?.let { merge("", it, merged) } ?: merged
         }
+
         // Add headings for newly added pages, but don't restore one deleted outside while it's being edited.
         fun lacks(content: String, page: Int) =
             content.split("\n").none { marker.matchEntire(it)?.groupValues?.get(1) == "$page" }
         val write = if (torn || text == null || pages != parse(text) ||
             (seen + 1..configured).any { lacks(text, it) }
-        ) join(pages, configured) else null
+        ) {
+            join(pages, configured)
+        } else {
+            null
+        }
         return Resolved(pages, write, write ?: text!!)
     }
 }

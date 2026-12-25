@@ -2,7 +2,13 @@ package app.olauncher.helper
 
 enum class MarkdownAction { BOLD, ITALIC, UNDERLINE, STRIKE, HIGHLIGHT, CODE, LINK, HEADING, BULLET, CHECKBOX, INDENT, OUTDENT }
 
-data class MarkdownEdit(val start: Int, val end: Int, val replacement: String, val selectionStart: Int, val selectionEnd: Int)
+data class MarkdownEdit(
+    val start: Int,
+    val end: Int,
+    val replacement: String,
+    val selectionStart: Int,
+    val selectionEnd: Int
+)
 
 object MarkdownFormatter {
     private val prefix = Regex("""^(#{1,6} |[-+*] (?:\[[ xX]] )?)""")
@@ -12,7 +18,15 @@ object MarkdownFormatter {
         if (action == MarkdownAction.LINK) {
             val selected = text.substring(start, end)
             // A selected URL becomes the target and the cursor goes to the (empty) link text; otherwise the reverse.
-            if (selected.matches(Regex("""https?://\S+"""))) return MarkdownEdit(start, end, "[]($selected)", start + 1, start + 1)
+            if (selected.matches(Regex("""https?://\S+"""))) {
+                return MarkdownEdit(
+                    start,
+                    end,
+                    "[]($selected)",
+                    start + 1,
+                    start + 1
+                )
+            }
             val cursor = if (selected.isEmpty()) start + 1 else end + 3
             return MarkdownEdit(start, end, "[$selected]()", cursor, cursor)
         }
@@ -26,10 +40,24 @@ object MarkdownFormatter {
             else -> "" to ""
         }
         if (open.isNotEmpty()) {
-            if (start >= open.length && text.startsWith(open, start - open.length) && text.startsWith(close, end)) {
-                return MarkdownEdit(start - open.length, end + close.length, text.substring(start, end), start - open.length, end - open.length)
+            if (start >= open.length && text.startsWith(open, start - open.length) &&
+                text.startsWith(close, end)
+            ) {
+                return MarkdownEdit(
+                    start - open.length,
+                    end + close.length,
+                    text.substring(start, end),
+                    start - open.length,
+                    end - open.length
+                )
             }
-            return MarkdownEdit(start, end, open + text.substring(start, end) + close, start + open.length, end + open.length)
+            return MarkdownEdit(
+                start,
+                end,
+                open + text.substring(start, end) + close,
+                start + open.length,
+                end + open.length
+            )
         }
 
         val from = text.lastIndexOf('\n', start - 1) + 1
@@ -40,17 +68,28 @@ object MarkdownFormatter {
             val body = line.substring(indent.length)
             when (action) {
                 MarkdownAction.INDENT -> "  $line"
-                MarkdownAction.OUTDENT -> if (line.startsWith('\t')) line.drop(1) else line.drop(indent.take(2).length)
+
+                MarkdownAction.OUTDENT -> if (line.startsWith(
+                        '\t'
+                    )
+                ) {
+                    line.drop(1)
+                } else {
+                    line.drop(indent.take(2).length)
+                }
+
                 else -> {
                     val current = prefix.find(body)?.value.orEmpty()
                     val marker = when (action) {
                         MarkdownAction.HEADING -> "# "
+
                         // Checkbox cycles: none -> [ ] -> [x] -> none, so items can be ticked while editing.
                         MarkdownAction.CHECKBOX -> when {
                             current.endsWith("[ ] ") -> "- [x] "
                             current.endsWith("] ") -> ""
                             else -> "- [ ] "
                         }
+
                         else -> "- "
                     }
                     indent + (if (current == marker) "" else marker) + body.removePrefix(current)
@@ -58,7 +97,10 @@ object MarkdownFormatter {
             }
         }
         if (start == end) {
-            val cursor = (start + replacement.length - (to - from)).coerceIn(from, from + replacement.length)
+            val cursor = (start + replacement.length - (to - from)).coerceIn(
+                from,
+                from + replacement.length
+            )
             return MarkdownEdit(from, to, replacement, cursor, cursor)
         }
         return MarkdownEdit(from, to, replacement, from, from + replacement.length)
@@ -74,9 +116,17 @@ object MarkdownFormatter {
         val (indent, bullet, box, body) = m.destructured
         if (body.isBlank()) return MarkdownEdit(from, newline + 1, "", from, from)
         val marker = indent + bullet + (if (box.isEmpty()) "" else "[ ] ")
-        return MarkdownEdit(newline + 1, newline + 1, marker, newline + 1 + marker.length, newline + 1 + marker.length)
+        return MarkdownEdit(
+            newline + 1,
+            newline + 1,
+            marker,
+            newline + 1 + marker.length,
+            newline + 1 + marker.length
+        )
     }
 
     /** Removes every ticked checkbox line. */
-    fun clearDone(text: String): String = doneItem.replace(text, "").removeSuffix("\n").let { if (text.endsWith("\n")) "$it\n" else it }
+    fun clearDone(text: String): String = doneItem.replace(text, "").removeSuffix("\n").let {
+        if (text.endsWith("\n")) "$it\n" else it
+    }
 }

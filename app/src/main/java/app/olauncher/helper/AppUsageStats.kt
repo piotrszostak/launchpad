@@ -7,7 +7,7 @@ class AppUsageStats(
     val lastTimeUsedMillis: Long,
     val totalTimeInForegroundMillis: Long,
     @get:RequiresApi(Build.VERSION_CODES.Q) val lastTimeForegroundServiceUsedMillis: Long,
-    @get:RequiresApi(Build.VERSION_CODES.Q) val totalTimeForegroundServiceUsedMillis: Long,
+    @get:RequiresApi(Build.VERSION_CODES.Q) val totalTimeForegroundServiceUsedMillis: Long
 )
 
 class AppUsageStatsBucket {

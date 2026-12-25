@@ -25,12 +25,11 @@ import app.olauncher.helper.isPackageInstalled
 import app.olauncher.helper.isPrivateSpaceLocked
 import app.olauncher.helper.showToast
 import app.olauncher.helper.usageStats.getScreenTime
+import java.util.Calendar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.Calendar
-
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val appContext by lazy { application.applicationContext }
@@ -70,6 +69,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             Constants.FLAG_LAUNCH_APP -> {
                 when (appModel) {
                     is AppModel.PinnedShortcut -> launchShortcut(appModel)
+
                     is AppModel.App ->
                         launchApp(appModel.appPackage, appModel.activityClassName, appModel.user)
 
@@ -86,9 +86,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             in 1..8, in 209..215 -> saveHomeApp(appModel, Constants.homeSlot(flag)!!)
 
             Constants.FLAG_SET_SWIPE_LEFT_APP -> saveSwipeApp(appModel, isLeft = true)
+
             Constants.FLAG_SET_SWIPE_RIGHT_APP -> saveSwipeApp(appModel, isLeft = false)
+
             Constants.FLAG_SET_CLOCK_APP -> saveClockApp(appModel)
+
             Constants.FLAG_SET_CALENDAR_APP -> saveCalendarApp(appModel)
+
             Constants.FLAG_SET_SCREEN_TIME_APP -> saveScreenTimeApp(appModel)
         }
     }
@@ -117,8 +121,24 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val location = position + prefs.homePage * Constants.HOME_PAGE_SLOTS
         when (appModel) {
             is AppModel.PrivateSpaceHeader -> return
-            is AppModel.App -> prefs.setHomeApp(location, appModel.appLabel, appModel.appPackage, appModel.user.toString(), appModel.activityClassName, null)
-            is AppModel.PinnedShortcut -> prefs.setHomeApp(location, appModel.appLabel, appModel.appPackage, appModel.user.toString(), null, appModel.shortcutId)
+
+            is AppModel.App -> prefs.setHomeApp(
+                location,
+                appModel.appLabel,
+                appModel.appPackage,
+                appModel.user.toString(),
+                appModel.activityClassName,
+                null
+            )
+
+            is AppModel.PinnedShortcut -> prefs.setHomeApp(
+                location,
+                appModel.appLabel,
+                appModel.appPackage,
+                appModel.user.toString(),
+                null,
+                appModel.shortcutId
+            )
         }
         refreshHome(false)
     }
@@ -126,6 +146,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private fun saveSwipeApp(appModel: AppModel, isLeft: Boolean) {
         when (appModel) {
             is AppModel.PrivateSpaceHeader -> return
+
             is AppModel.App -> {
                 if (isLeft) {
                     prefs.appNameSwipeLeft = appModel.appLabel
@@ -209,12 +230,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val launcher = appContext.getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
         val activityInfo = launcher.getActivityList(packageName, userHandle)
 
-        val isActivityValid = activityClassName.isNullOrBlank().not()
-                && activityInfo.any { it.componentName.className == activityClassName }
+        val isActivityValid = activityClassName.isNullOrBlank().not() &&
+            activityInfo.any { it.componentName.className == activityClassName }
 
-        val component = if (isActivityValid)
+        val component = if (isActivityValid) {
             ComponentName(packageName, activityClassName)
-        else {
+        } else {
             when (activityInfo.size) {
                 0 -> {
                     appContext.showToast(appContext.getString(R.string.app_not_found))
@@ -222,6 +243,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
 
                 1 -> ComponentName(packageName, activityInfo[0].name)
+
                 else -> ComponentName(packageName, activityInfo[activityInfo.size - 1].name)
             }.also { prefs.updateAppActivityClassName(packageName, it.className) }
         }
@@ -265,7 +287,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun getTodaysScreenTime() {
         // Skip the once-a-minute limit when there's nothing to show yet, e.g. after a process restart
-        if (screenTimeValue.value != null && prefs.screenTimeLastUpdated.hasBeenMinutes(1).not()) return
+        if (screenTimeValue.value != null &&
+            prefs.screenTimeLastUpdated.hasBeenMinutes(1).not()
+        ) {
+            return
+        }
         if (screenTimeJob?.isActive == true) return
 
         screenTimeJob = viewModelScope.launch {
@@ -335,8 +361,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun setDefaultClockApp() {
         viewModelScope.launch {
             try {
-                Constants.CLOCK_APP_PACKAGES.firstOrNull { appContext.isPackageInstalled(it) }?.let { packageName ->
-                    appContext.packageManager.getLaunchIntentForPackage(packageName)?.component?.className?.let {
+                Constants.CLOCK_APP_PACKAGES.firstOrNull {
+                    appContext.isPackageInstalled(it)
+                }?.let { packageName ->
+                    appContext.packageManager.getLaunchIntentForPackage(
+                        packageName
+                    )?.component?.className?.let {
                         prefs.clockAppPackage = packageName
                         prefs.clockAppClassName = it
                         prefs.clockAppUser = android.os.Process.myUserHandle().toString()

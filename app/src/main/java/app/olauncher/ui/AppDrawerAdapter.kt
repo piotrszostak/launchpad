@@ -41,8 +41,9 @@ class AppDrawerAdapter(
     private val prefs: app.olauncher.data.Prefs,
     private val privateSpaceToggleListener: () -> Unit = {},
     private val privateSpaceSettingsListener: () -> Unit = {},
-    private val showIcons: Boolean = false,
-) : ListAdapter<AppModel, RecyclerView.ViewHolder>(DIFF_CALLBACK), Filterable {
+    private val showIcons: Boolean = false
+) : ListAdapter<AppModel, RecyclerView.ViewHolder>(DIFF_CALLBACK),
+    Filterable {
 
     companion object {
         const val VIEW_TYPE_APP = 0
@@ -69,6 +70,7 @@ class AppDrawerAdapter(
     private var autoLaunch = true
     private var isBangSearch = false
     var allowAutoLaunch = true
+
     /** Closes the one row whose edit options are open, so only one row is edited at a time. */
     private var openEdit: (() -> Unit)? = null
 
@@ -78,21 +80,20 @@ class AppDrawerAdapter(
     private val separatorsRegex = Regex("[-_+,.`'\\s\\p{Z}]")
     private val appFilter = createAppFilter()
     private val myUserHandle = android.os.Process.myUserHandle()
+
     // ponytail: icons load on the main thread once per app while scrolling; move to a background loader if it stutters.
     private val icons = HashMap<String, Drawable?>()
 
     var appsList: MutableList<AppModel> = mutableListOf()
     var appFilteredList: MutableList<AppModel> = mutableListOf()
 
-    override fun getItemViewType(position: Int): Int {
-        return when (appFilteredList.getOrNull(position)) {
-            is AppModel.PrivateSpaceHeader -> VIEW_TYPE_PRIVATE_HEADER
-            else -> VIEW_TYPE_APP
-        }
+    override fun getItemViewType(position: Int): Int = when (appFilteredList.getOrNull(position)) {
+        is AppModel.PrivateSpaceHeader -> VIEW_TYPE_PRIVATE_HEADER
+        else -> VIEW_TYPE_APP
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-        return when (viewType) {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder =
+        when (viewType) {
             VIEW_TYPE_PRIVATE_HEADER -> PrivateSpaceHeaderViewHolder(
                 AdapterPrivateSpaceHeaderBinding.inflate(
                     LayoutInflater.from(parent.context),
@@ -109,7 +110,6 @@ class AppDrawerAdapter(
                 )
             )
         }
-    }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         try {
@@ -120,7 +120,7 @@ class AppDrawerAdapter(
                     holder.bind(
                         appLabelGravity,
                         privateSpaceToggleListener,
-                        privateSpaceSettingsListener,
+                        privateSpaceSettingsListener
                     )
                 }
 
@@ -136,7 +136,7 @@ class AppDrawerAdapter(
                     appHideListener,
                     appRenameListener,
                     appSinkListener,
-                    prefs,
+                    prefs
                 )
             }
         } catch (e: Exception) {
@@ -144,14 +144,23 @@ class AppDrawerAdapter(
         }
     }
 
-    private fun iconFor(context: Context, app: AppModel): Drawable? =
-        icons.getOrPut("${app.appPackage}|${(app as? AppModel.App)?.activityClassName}|${app.user}") {
-            val activities = runCatching {
-                context.getSystemService(LauncherApps::class.java).getActivityList(app.appPackage, app.user)
-            }.getOrNull().orEmpty()
-            (activities.firstOrNull { it.componentName.className == (app as? AppModel.App)?.activityClassName } ?: activities.firstOrNull())
-                ?.getBadgedIcon(0)
-        }
+    private fun iconFor(context: Context, app: AppModel): Drawable? = icons.getOrPut(
+        "${app.appPackage}|${(app as? AppModel.App)?.activityClassName}|${app.user}"
+    ) {
+        val activities = runCatching {
+            context.getSystemService(
+                LauncherApps::class.java
+            ).getActivityList(app.appPackage, app.user)
+        }.getOrNull().orEmpty()
+        (
+            activities.firstOrNull {
+                it.componentName.className ==
+                    (app as? AppModel.App)?.activityClassName
+            }
+                ?: activities.firstOrNull()
+            )
+            ?.getBadgedIcon(0)
+    }
 
     override fun getFilter(): Filter = this.appFilter
 
@@ -160,13 +169,22 @@ class AppDrawerAdapter(
             override fun performFiltering(charSearch: CharSequence?): FilterResults {
                 isBangSearch = charSearch?.startsWith("!") ?: false
                 // Never on an empty query: picking a one-app category must not launch it
-                autoLaunch = allowAutoLaunch && !charSearch.isNullOrBlank() && !charSearch.startsWith(" ")
+                autoLaunch =
+                    allowAutoLaunch && !charSearch.isNullOrBlank() && !charSearch.startsWith(" ")
 
-                val inCategory = category?.let { c -> appsList.filter { AppCategories.of(it.appLabel) == c } } ?: appsList
-                val appFilteredList = (if (charSearch.isNullOrBlank()) inCategory.toMutableList()
-                else inCategory.filter { app ->
-                    app !is AppModel.PrivateSpaceHeader && appLabelMatches(app.appLabel, charSearch)
-                } as MutableList<AppModel>)
+                val inCategory =
+                    category?.let { c -> appsList.filter { AppCategories.of(it.appLabel) == c } }
+                        ?: appsList
+                val appFilteredList = (
+                    if (charSearch.isNullOrBlank()) {
+                        inCategory.toMutableList()
+                    } else {
+                        inCategory.filter { app ->
+                            app !is AppModel.PrivateSpaceHeader &&
+                                appLabelMatches(app.appLabel, charSearch)
+                        } as MutableList<AppModel>
+                    }
+                    )
 
                 val filterResults = FilterResults()
                 filterResults.values = appFilteredList
@@ -188,13 +206,15 @@ class AppDrawerAdapter(
 
     private fun autoLaunch() {
         try {
-            if (itemCount == 1
-                && autoLaunch
-                && isBangSearch.not()
-                && flag == Constants.FLAG_LAUNCH_APP
-                && appFilteredList.isNotEmpty()
-                && appFilteredList[0] !is AppModel.PrivateSpaceHeader
-            ) appClickListener(appFilteredList[0])
+            if (itemCount == 1 &&
+                autoLaunch &&
+                isBangSearch.not() &&
+                flag == Constants.FLAG_LAUNCH_APP &&
+                appFilteredList.isNotEmpty() &&
+                appFilteredList[0] !is AppModel.PrivateSpaceHeader
+            ) {
+                appClickListener(appFilteredList[0])
+            }
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -236,18 +256,15 @@ class AppDrawerAdapter(
 
     class PrivateSpaceHeaderViewHolder(private val binding: AdapterPrivateSpaceHeaderBinding) :
         RecyclerView.ViewHolder(binding.root) {
-        fun bind(
-            appLabelGravity: Int,
-            toggleListener: () -> Unit,
-            settingsListener: () -> Unit,
-        ) = with(binding) {
-            privateSpaceTitle.gravity = appLabelGravity
-            privateSpaceTitle.setOnClickListener { toggleListener() }
-            privateSpaceTitle.setOnLongClickListener {
-                settingsListener()
-                true
+        fun bind(appLabelGravity: Int, toggleListener: () -> Unit, settingsListener: () -> Unit) =
+            with(binding) {
+                privateSpaceTitle.gravity = appLabelGravity
+                privateSpaceTitle.setOnClickListener { toggleListener() }
+                privateSpaceTitle.setOnLongClickListener {
+                    settingsListener()
+                    true
+                }
             }
-        }
     }
 
     inner class ViewHolder(private val binding: AdapterAppDrawerBinding) :
@@ -264,7 +281,7 @@ class AppDrawerAdapter(
             appHideListener: (AppModel, Int) -> Unit,
             appRenameListener: (AppModel, String) -> Unit,
             appSinkListener: (AppModel) -> Unit,
-            prefs: app.olauncher.data.Prefs,
+            prefs: app.olauncher.data.Prefs
         ) = with(binding) {
             appTitle.applyAppLabelStyle(prefs, R.dimen.app_padding_vertical)
             appHideLayout.visibility = View.GONE
@@ -288,7 +305,10 @@ class AppDrawerAdapter(
             }
             // A tap elsewhere while a row is being edited only closes that row's edit options.
             appTitle.setOnClickListener {
-                openEdit?.let { it(); openEdit = null } ?: clickListener(appModel)
+                openEdit?.let {
+                    it()
+                    openEdit = null
+                } ?: clickListener(appModel)
             }
 
             appTitle.setOnLongClickListener {
@@ -296,16 +316,20 @@ class AppDrawerAdapter(
                     openEdit?.invoke()
                     openEdit = ::closeEdit
                     appDelete.alpha = when (
-                        appModel is AppModel.PinnedShortcut || !root.context.isSystemApp(appModel.appPackage, appModel.user)
+                        appModel is AppModel.PinnedShortcut ||
+                            !root.context.isSystemApp(appModel.appPackage, appModel.user)
                     ) {
                         true -> 1.0f
                         false -> 0.5f
                     }
-                    appDelete.setText(if (appModel is AppModel.PinnedShortcut) R.string.remove else R.string.delete)
-                    appHide.text = if (flag == Constants.FLAG_HIDDEN_APPS)
+                    appDelete.setText(
+                        if (appModel is AppModel.PinnedShortcut) R.string.remove else R.string.delete
+                    )
+                    appHide.text = if (flag == Constants.FLAG_HIDDEN_APPS) {
                         root.context.getString(R.string.adapter_show)
-                    else
+                    } else {
                         root.context.getString(R.string.adapter_hide)
+                    }
                     appTitle.visibility = View.INVISIBLE
                     appHide.alpha = when (appModel is AppModel.PinnedShortcut) {
                         true -> 0.5f
@@ -315,7 +339,15 @@ class AppDrawerAdapter(
                     // Only allow renaming non hidden apps
                     appRename.isVisible = flag != Constants.FLAG_HIDDEN_APPS
                     appSink.isVisible = flag == Constants.FLAG_LAUNCH_APP
-                    appSink.setText(if (appModel.sinkKey in prefs.sunkApps) R.string.raise else R.string.sink)
+                    appSink.setText(
+                        if (appModel.sinkKey in
+                            prefs.sunkApps
+                        ) {
+                            R.string.raise
+                        } else {
+                            R.string.sink
+                        }
+                    )
                 }
                 true
             }
@@ -323,7 +355,8 @@ class AppDrawerAdapter(
             // Configure rename behavior
             appRename.setOnClickListener {
                 if (appModel.appPackage.isNotEmpty()) {
-                    etAppRename.hint = getAppName(etAppRename.context, appModel.appPackage, appModel.user)
+                    etAppRename.hint =
+                        getAppName(etAppRename.context, appModel.appPackage, appModel.user)
                     etAppRename.setText(appModel.appLabel)
                     etAppRename.setSelectAllOnFocus(true)
                     renameLayout.visibility = View.VISIBLE
@@ -337,14 +370,15 @@ class AppDrawerAdapter(
             }
             etAppRename.addTextChangedListener(object : TextWatcher {
                 override fun afterTextChanged(s: Editable?) {
-                    etAppRename.hint = getAppName(etAppRename.context, appModel.appPackage, appModel.user)
+                    etAppRename.hint =
+                        getAppName(etAppRename.context, appModel.appPackage, appModel.user)
                 }
 
                 override fun beforeTextChanged(
                     s: CharSequence?,
                     start: Int,
                     count: Int,
-                    after: Int,
+                    after: Int
                 ) {
                 }
 
@@ -381,14 +415,22 @@ class AppDrawerAdapter(
             }
             appInfo.setOnClickListener { appInfoListener(appModel) }
             appDelete.setOnClickListener { appDeleteListener(appModel) }
-            appMenuClose.setOnClickListener { closeEdit(); openEdit = null }
-            appRenameClose.setOnClickListener { closeEdit(); openEdit = null }
+            appMenuClose.setOnClickListener {
+                closeEdit()
+                openEdit = null
+            }
+            appRenameClose.setOnClickListener {
+                closeEdit()
+                openEdit = null
+            }
             appHide.setOnClickListener { appHideListener(appModel, bindingAdapterPosition) }
             appSink.setOnClickListener { appSinkListener(appModel) }
         }
 
         private fun getAppName(context: Context, appPackage: String, user: UserHandle): String {
-            val launcherApps = context.getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
+            val launcherApps = context.getSystemService(
+                Context.LAUNCHER_APPS_SERVICE
+            ) as LauncherApps
             return try {
                 val activityList = launcherApps.getActivityList(appPackage, user)
                 if (activityList.isNotEmpty()) {

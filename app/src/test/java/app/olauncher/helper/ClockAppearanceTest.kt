@@ -1,9 +1,9 @@
 package app.olauncher.helper
 
+import java.text.SimpleDateFormat
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.text.SimpleDateFormat
 
 class ClockAppearanceTest {
     @Test

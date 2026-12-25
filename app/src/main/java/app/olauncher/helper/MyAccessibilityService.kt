@@ -10,9 +10,7 @@ import app.olauncher.data.Prefs
 
 class MyAccessibilityService : AccessibilityService() {
 
-    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        return START_STICKY
-    }
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int = START_STICKY
 
     override fun onServiceConnected() {
         Prefs(applicationContext).lockModeOn = true
@@ -26,8 +24,9 @@ class MyAccessibilityService : AccessibilityService() {
 
             when (source.contentDescription) {
                 getString(R.string.lock_layout_description) -> {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                         performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)
+                    }
                 }
                 // Home button for recents feature disabled
                 // getString(R.string.recents_layout_description) -> {
@@ -40,6 +39,5 @@ class MyAccessibilityService : AccessibilityService() {
     }
 
     override fun onInterrupt() {
-
     }
 }
