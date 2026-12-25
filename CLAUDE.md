@@ -7,8 +7,10 @@
 Prywatny launcher na Androida (Kotlin, widoki XML, Gradle): twardy fork Scratchpad Launchera (GPL-3.0), który jest forkiem Olaunchera (tanujnotes/Olauncher). Bez synchronizacji z oryginałami i bez PR-ów do nich.
 
 ### Komendy
-- Zbuduj: `./gradlew assembleDebug`
-- Testy jednego pliku: `./gradlew testDebugUnitTest --tests 'app.olauncher.<pakiet>.<Klasa>'`
+- W sesji agenta Gradle zawsze przez `sh narzedzia/gradle.sh <zadania>` (zamiast `./gradlew`: pamięć podręczna w projekcie, proxy sandboksa). Poza sesją `./gradlew` działa jak dawniej.
+- Zbuduj: `sh narzedzia/gradle.sh assembleDebug`
+- Testy jednego pliku: `sh narzedzia/gradle.sh testDebugUnitTest --tests 'app.olauncher.<pakiet>.<Klasa>'`
+- Brakujące pakiety SDK: `sh narzedzia/android-sdk.sh` (do `.narzedzia/android-sdk`, z kontrolą sum).
 - Sprawdź wszystko (to samo robi bramka): `sh narzedzia/sprawdz.sh` – ktlint, budowanie, testy jednostkowe, lint Androida.
 - Formatowanie (przed commitem): `sh narzedzia/ktlint.sh --format`
 - Zainstaluj na telefonie jako aktualizację: `adb -s <serial> install -r app/build/outputs/apk/debug/app-debug.apk`
@@ -101,7 +103,9 @@ run-as działa tylko w buildach debug. Kolejność: backup z wersji debug → od
 - `sdkmanager` z nowych narzędzi Google'a wieszał się i domyślnie wysyła statystyki. Pakiety SDK pobieraj jako zip z `dl.google.com/android/repository` i sprawdzaj sumę z `repository2-3.xml`.
 - `installDebug` szuka `adb` w SDK. `~/Android/Sdk/platform-tools/adb` to dowiązanie do `/usr/bin/adb`; bez niego instalacja pada z „Cannot run program”.
 - Gradle działa w sandboksie z własną siecią i nie połączy się z serwerem adb, więc `installDebug` z sesji agenta nie zadziała. Instaluj przez `adb install -r` (adb działa poza sandboksem); tak samo w `scripts/smoke.sh`.
-- Sandbox widzi z katalogu domowego tylko `~/Android/Sdk`, `~/.gradle` (bez `gradle.properties`) i `~/.android/debug.keystore`. Podpis release idzie ze zmiennych `RELEASE_KEYSTORE_*` w `app/build.gradle`; bez nich release jest niepodpisany kluczem release.
+- Sandbox nie widzi `~/Android/Sdk`, `~/.gradle` ani `~/.android` (ustawienia projektu nie otwierają katalogu domowego). SDK jest w `.narzedzia/android-sdk` (`local.properties` tam wskazuje), pamięć Gradle w `.narzedzia/gradle`. Folderu `.narzedzia/` nie kasuj bez potrzeby: pobieranie od nowa trwa kilka minut.
+- Debug podpisuje stały klucz `debug.keystore` w katalogu projektu (poza gitem, hasło standardowe `android`). Nie usuwaj go: APK z innym kluczem nie zainstaluje się jako aktualizacja, a odinstalowanie kasuje dane. Podpis release idzie ze zmiennych `RELEASE_KEYSTORE_*` w `app/build.gradle`.
+- Ostrzeżenie Gradle „Unable to tunnel through proxy… 407” przy liście pakietów SDK jest nieszkodliwe (Gradle sprawdza aktualizacje SDK bez logowania do proxy).
 - „Panel podglądu” w zasadach niżej oznacza tu telefon przez adb (zrzut `screencap` i `uiautomator dump`).
 
 # Jak ze mną pracować
@@ -149,7 +153,7 @@ run-as działa tylko w buildach debug. Kolejność: backup z wersji debug → od
 
 # Granice pracy
 
-- Pracujesz wyłącznie w folderze tego projektu. Nie czytasz ani nie zapisujesz plików poza nim, w szczególności w katalogu domowym (`~/`). Wyjątek tylko do odczytu: skille z `~/.claude/skills/` (z ich plikami) i, dla `/post-mortem`, zapisy rozmów w `~/.claude/projects/`. Reszty `~/.claude/` nie czytasz. Wyjątek dla budowania: `~/Android/Sdk`, `~/.gradle` i `~/.android/debug.keystore` używa tylko Gradle; sam ich nie przeglądasz ani nie zmieniasz.
+- Pracujesz wyłącznie w folderze tego projektu. Nie czytasz ani nie zapisujesz plików poza nim, w szczególności w katalogu domowym (`~/`). Wyjątek tylko do odczytu: skille z `~/.claude/skills/` (z ich plikami) i, dla `/post-mortem`, zapisy rozmów w `~/.claude/projects/`. Reszty `~/.claude/` nie czytasz.
 - Gdy zadanie wymaga pliku spoza projektu, zatrzymaj się i poproś mnie o skopiowanie go do projektu albo o `/add-dir`.
 - Blokady w `.claude/settings.json` (odczyt i zapis poza projektem, sandbox) to część projektu. Plików ustawień Claude Code (`.claude/settings*.json`, `.claude/hooks/`) nie zmieniasz sam, także gdy narzędzie zapyta mnie o zgodę na zapis. Gdy potrzebny jest wyjątek: karta decyzji z tym, co wyjątek otwiera, a po akceptacji zapisujesz propozycję `.claude/do-centrali/<krótka-nazwa>.md` z nagłówkiem `rodzaj: ustawienie`, `cel: projekt`, `dlaczego:` i samym fragmentem JSON pod nim, a mnie mówisz, żebym w edytorze centrali („Do zrobienia”) kliknął „Wgraj do projektu”, i przypominasz o restarcie. Fragment do wklejenia podajesz tylko, gdy edytora nie ma pod ręką (np. sesja w kontenerze bez dostępu do niego).
 - `zbuduj`, `narzedzia/` i `.githooks/` (np. `SPRAWDZANE` i `SPRAWDZENIE` bramki) to pliki projektu, nie ustawienia: zmieniasz je sam narzędziami Edit i Write po mojej zgodzie w oknie, także bez kontenera, a nie Bashem ani propozycją do centrali (wyjątek: poziom kontenera, niżej).

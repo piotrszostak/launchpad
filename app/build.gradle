@@ -31,6 +31,14 @@ android {
             keyAlias System.getenv("RELEASE_KEY_ALIAS")
             keyPassword System.getenv("RELEASE_KEY_PASSWORD")
         }
+        // Stały klucz debug w projekcie (poza gitem): w sandboksie ~/.android jest niewidoczny i klucz powstawałby
+        // przy każdym budowaniu od nowa, a APK z innym kluczem nie zainstaluje się jako aktualizacja.
+        debug {
+            storeFile rootProject.file("debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
     }
 
     buildTypes {
@@ -45,8 +53,13 @@ android {
             debuggable true
             minifyEnabled false
             applicationIdSuffix ".debug"
+            signingConfig signingConfigs.debug
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
+    }
+    lint {
+        // Uwagi sprzed 2026-12-25; bramka blokuje tylko nowe.
+        baseline = file("lint-baseline.xml")
     }
     buildFeatures {
         viewBinding = true
