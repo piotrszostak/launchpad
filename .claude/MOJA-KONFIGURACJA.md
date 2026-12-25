@@ -26,3 +26,7 @@ Założony z centrali 2026-12-25 (istniejący kod i zasady projektu, szybka ści
 | Sprawdzenie na telefonie | skill `na-telefonie` (`~/.claude/skills/`) | zostaje automatyczne, bo zasady projektu wymagają testów na telefonie | `"na-telefonie": "user-invocable-only"` w `skillOverrides` |
 | Formatowanie Kotlina | `narzedzia/ktlint.sh`, `.editorconfig`; plik `.narzedzia/ktlint` poza gitem | ktlint 1.8.0 w stylu Android Studio, pobierany z kontrolą sumy | usuń z bramki i `narzedzia/sprawdz.sh` |
 | Pełne sprawdzenie | `narzedzia/sprawdz.sh`, w bramce `SPRAWDZENIE` | ktlint, budowanie debug, testy jednostkowe, lint Androida (stare uwagi w `app/lint-baseline.xml`) | wyczyść `SPRAWDZENIE` w `.githooks/pre-commit` |
+
+## Zmiany z edytora
+
+- 2026-12-25: uprawnienia: propozycja Claude'a – Gradle w sandboksie nie widzi Android SDK ani swojej pamięci podręcznej w katalogu domowym i nie dosięga serwerów Google i Mavena, więc aplikacja się nie buduje; skille „na prośbę” mają działać tylko na wywołanie.
