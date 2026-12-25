@@ -14,7 +14,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "app.scratchpad.launcher"
+        applicationId "app.brudnopis.launcher"
         minSdkVersion 24
         targetSdkVersion 35
         versionCode 26
