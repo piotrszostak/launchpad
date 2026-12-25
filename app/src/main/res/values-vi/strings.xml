@@ -52,7 +52,7 @@
     <string name="app_text_color">Màu chữ</string>
     <string name="double_tap_to_lock_screen">Chạm hai lần để khóa</string>
     <string name="home_button_show_recents">Nút Home cho ứng dụng gần đây</string>
-    <string name="admin_permission_message">Scratchpad Launcher cam kết sử dụng quyền trợ năng một cách có trách nhiệm. Scratchpad Launcher không thu thập hoặc chia sẻ bất kỳ dữ liệu nào.</string>
+    <string name="admin_permission_message">brudnopis cam kết sử dụng quyền trợ năng một cách có trách nhiệm. brudnopis không thu thập hoặc chia sẻ bất kỳ dữ liệu nào.</string>
     <string name="about">Giới thiệu</string>
     <string name="off">Tắt</string>
     <string name="on">Bật</string>
@@ -102,12 +102,12 @@
     <string name="light">Sáng</string>
     <string name="welcome_to_olauncher_settings">Chào mừng bạn đến với phần cài đặt!
         \n\nHãy nhớ rằng, nếu bạn có bất kỳ câu hỏi nào, trang Giới thiệu sẽ có câu trả lời.</string>
-    <string name="keyboard_message">Xin chào, bàn phím là cách nhanh nhất để tìm và mở ứng dụng trong Scratchpad Launcher. Chúng tôi có thể xin bạn giữ tính năng này bật thêm vài ngày rồi quyết định sau không?
+    <string name="keyboard_message">Xin chào, bàn phím là cách nhanh nhất để tìm và mở ứng dụng trong brudnopis. Chúng tôi có thể xin bạn giữ tính năng này bật thêm vài ngày rồi quyết định sau không?
         \n\nLựa chọn luôn là của bạn.</string>
     <string name="digital_wellbeing_message">Nếu bạn muốn đặt giới hạn thời gian cho một số ứng dụng nhất định, tính năng Digital Wellbeing của Android có thể giúp bạn. Vui lòng tìm Digital Wellbeing trong cài đặt điện thoại của bạn và bật tính năng này.</string>
     <string name="app_usage_message">Để hiện/ẩn thời gian sử dụng màn hình trên màn hình chính, vui lòng cho phép hoặc từ chối quyền sử dụng ứng dụng.
         \n\nLưu ý: Không có dữ liệu sử dụng ứng dụng nào được thu thập. Mọi thứ đều được xử lý trên thiết bị của bạn.</string>
-    <string name="accessibility_service_description">Quyền trợ năng là bắt buộc để bật cử chỉ - chạm hai lần để khóa. Không có bất kỳ dữ liệu nào mà Scratchpad Launcher thu được qua dịch vụ này rời khỏi thiết bị của bạn.</string>
+    <string name="accessibility_service_description">Quyền trợ năng là bắt buộc để bật cử chỉ - chạm hai lần để khóa. Không có bất kỳ dữ liệu nào mà brudnopis thu được qua dịch vụ này rời khỏi thiết bị của bạn.</string>
     <string name="open">Mở liên kết</string>
     <string name="copy">Sao chép</string>
     <string name="close">Đóng</string>
@@ -117,13 +117,13 @@
     <string name="date_only">Chỉ ngày</string>
     <string name="bottom_on">Dưới cùng: Bật</string>
     <string name="bottom_off">Dưới cùng: Tắt</string>
-    <string name="please_set_olauncher_as_default_first">Vui lòng đặt Scratchpad Launcher làm mặc định trước</string>
+    <string name="please_set_olauncher_as_default_first">Vui lòng đặt brudnopis làm mặc định trước</string>
     <string name="tip_start_typing_for_rename">Mẹo: Bắt đầu gõ để có tùy chọn ĐỔI TÊN ứng dụng</string>
     <string name="hidden_apps_message">Lưu ý: Tìm các ứng dụng đã ẩn trong Cài đặt → Ứng dụng đã ẩn.\n\nXem thêm chi tiết trong trang Giới thiệu.</string>
     <string name="swipe_down_for">Vuốt xuống để</string>
     <string name="search">Tìm kiếm</string>
     <string name="notifications">Thông báo</string>
-    <string name="accessibility_disclosure">Vui lòng bật dịch vụ trợ năng của Scratchpad Launcher trong cài đặt thiết bị của bạn để bật cử chỉ Chạm hai lần để khóa.
+    <string name="accessibility_disclosure">Vui lòng bật dịch vụ trợ năng của brudnopis trong cài đặt thiết bị của bạn để bật cử chỉ Chạm hai lần để khóa.
     \n\nXin lưu ý rằng dịch vụ này chỉ được sử dụng cho tính năng cụ thể này. Dịch vụ trợ năng của chúng tôi không thu thập hoặc chia sẻ bất kỳ dữ liệu nào.</string>
     <string name="accept">Đồng ý</string>
     <string name="permission">Quyền</string>
@@ -138,7 +138,7 @@
     <string name="enabled">Đã bật</string>
     <string name="disabled">Đã tắt</string>
     <string name="please_turn_on_double_tap_to_unlock">Vui lòng bật chạm hai lần để khóa</string>
-    <string name="launcher_failed_to_lock_device">Scratchpad Launcher không thể khóa thiết bị.\nVui lòng kiểm tra cài đặt ứng dụng của bạn.</string>
+    <string name="launcher_failed_to_lock_device">brudnopis không thể khóa thiết bị.\nVui lòng kiểm tra cài đặt ứng dụng của bạn.</string>
     <string name="long_press_to_select_app">Nhấn giữ để chọn ứng dụng</string>
     <string name="unable_to_open_app">Không thể mở ứng dụng</string>
     <string name="unable_to_open_app_info">Không thể mở thông tin ứng dụng</string>

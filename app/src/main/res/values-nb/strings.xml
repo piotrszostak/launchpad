@@ -52,7 +52,7 @@
     <string name="app_text_color">Tekstfarge</string>
     <string name="double_tap_to_lock_screen">Dobbelttrykk for å låse</string>
     <string name="home_button_show_recents">Hjem-knapp for nylige apper</string>
-    <string name="admin_permission_message">Scratchpad Launcher lover å bruke tilgjengelighetstillatelsen ansvarlig. Scratchpad Launcher samler ikke inn eller deler noen data.</string>
+    <string name="admin_permission_message">brudnopis lover å bruke tilgjengelighetstillatelsen ansvarlig. brudnopis samler ikke inn eller deler noen data.</string>
     <string name="about">Om</string>
     <string name="off">Av</string>
     <string name="on">På</string>
@@ -102,12 +102,12 @@
     <string name="light">Lys</string>
     <string name="welcome_to_olauncher_settings">Velkommen til innstillingene!
         \n\nHusk at hvis du har spørsmål, finner du svar på vår Om-side.</string>
-    <string name="keyboard_message">Hei, tastaturet er den raskeste måten å finne og åpne apper på i Scratchpad Launcher. Kan vi be deg la det stå på i noen dager til før du bestemmer deg?
+    <string name="keyboard_message">Hei, tastaturet er den raskeste måten å finne og åpne apper på i brudnopis. Kan vi be deg la det stå på i noen dager til før du bestemmer deg?
         \n\nValget er alltid ditt.</string>
     <string name="digital_wellbeing_message">Hvis du vil angi tidsbegrensninger for bestemte apper, kan Androids Digital velvære-funksjon hjelpe deg med det. Søk etter Digital velvære i telefoninnstillingene og aktiver den.</string>
     <string name="app_usage_message">For å vise/skjule skjermtiden din på startskjermen må du tillate eller avslå tillatelsen for appbruk.
         \n\nMerk: Ingen data om appbruk samles inn. Alt behandles på enheten din.</string>
-    <string name="accessibility_service_description">Tilgjengelighetstillatelsen kreves for å aktivere bevegelsen - dobbelttrykk for å låse. Ingen data hentet av Scratchpad Launcher via denne tjenesten forlater enheten din.</string>
+    <string name="accessibility_service_description">Tilgjengelighetstillatelsen kreves for å aktivere bevegelsen - dobbelttrykk for å låse. Ingen data hentet av brudnopis via denne tjenesten forlater enheten din.</string>
     <string name="open">Åpne lenke</string>
     <string name="copy">Kopier</string>
     <string name="close">Lukk</string>
@@ -117,13 +117,13 @@
     <string name="date_only">Kun dato</string>
     <string name="bottom_on">Nederst: På</string>
     <string name="bottom_off">Nederst: Av</string>
-    <string name="please_set_olauncher_as_default_first">Angi først Scratchpad Launcher som standard</string>
+    <string name="please_set_olauncher_as_default_first">Angi først brudnopis som standard</string>
     <string name="tip_start_typing_for_rename">Tips: Begynn å skrive for å få opp alternativet for å endre navn på appen</string>
     <string name="hidden_apps_message">Merk: Du finner skjulte apper under Innstillinger → Skjulte apper.\n\nMer informasjon på Om-siden vår.</string>
     <string name="swipe_down_for">Sveip ned for</string>
     <string name="search">Søk</string>
     <string name="notifications">Varsler</string>
-    <string name="accessibility_disclosure">Slå på Scratchpad Launchers tilgjengelighetstjeneste i enhetens innstillinger for å aktivere bevegelsen Dobbelttrykk for å låse.\n\nMerk at denne tjenesten kun brukes til denne bestemte funksjonen. Tilgjengelighetstjenesten vår samler ikke inn eller deler noen data.</string>
+    <string name="accessibility_disclosure">Slå på brudnopiss tilgjengelighetstjeneste i enhetens innstillinger for å aktivere bevegelsen Dobbelttrykk for å låse.\n\nMerk at denne tjenesten kun brukes til denne bestemte funksjonen. Tilgjengelighetstjenesten vår samler ikke inn eller deler noen data.</string>
     <string name="accept">Godta</string>
     <string name="permission">Tillatelse</string>
     <string name="double_tap_lock">Dobbelttrykk for å låse</string>
@@ -137,7 +137,7 @@
     <string name="enabled">Aktivert</string>
     <string name="disabled">Deaktivert</string>
     <string name="please_turn_on_double_tap_to_unlock">Slå på dobbelttrykk for å låse</string>
-    <string name="launcher_failed_to_lock_device">Scratchpad Launcher klarte ikke å låse enheten.\nSjekk appinnstillingene dine.</string>
+    <string name="launcher_failed_to_lock_device">brudnopis klarte ikke å låse enheten.\nSjekk appinnstillingene dine.</string>
     <string name="long_press_to_select_app">Langt trykk for å velge app</string>
     <string name="unable_to_open_app">Kan ikke åpne app</string>
     <string name="unable_to_open_app_info">Kan ikke åpne appinformasjon</string>
