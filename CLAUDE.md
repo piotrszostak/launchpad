@@ -1,0 +1,78 @@
+# Zasady projektu
+
+Prywatny launcher na Androida: twardy fork Scratchpad Launchera (GPL-3.0), który jest forkiem Olaunchera (tanujnotes/Olauncher). Bez synchronizacji z oryginałami i bez PR-ów do nich.
+
+## Zasady
+- Komunikacja po polsku, krótko.
+- Pracuj etapami. Przed każdym etapem pokaż plan i czekaj na moją akceptację.
+- Każdy krok to jeden commit z jasnym opisem. Po każdym kroku aplikacja musi się budować (`./gradlew assembleDebug`) i przejść testy na telefonie według poziomów opisanych w sekcji „Poziomy testów”.
+- Nie dodawaj bibliotek ani uprawnień bez pytania. Dotyczy to też bibliotek testowych i benchmarkowych. Pytając, podaj licencję biblioteki i to, czy jest zgodna z GPL-3.0. Biblioteki zamkniętej albo niezgodnej z GPL nie proponuj. Akceptacja planu etapu obejmuje tylko biblioteki wprost w nim wymienione.
+- Przy decyzjach architektonicznych przedstaw 2–3 opcje z plusami i minusami. Wybór należy do mnie.
+- Nie commituj keystore'ów, haseł, backupów danych ani zrzutów ekranu z telefonu. Lokalny klucz release trzymam poza repo, a jego ścieżka i hasła są w `~/.gradle/gradle.properties`. Jeśli ich tam nie ma, podpisuj kluczem debug.
+- Jeśli podłączonych jest kilka urządzeń, używaj zawsze `adb -s <serial>`. Serial ustal na początku sesji.
+
+## Licencja i przyszłe udostępnienie (GPL-3.0)
+Projekt jest na razie prywatny, ale prowadź go tak, żeby dało się go w każdej chwili legalnie udostępnić:
+- Nie usuwaj LICENSE, nagłówków licencyjnych ani informacji o autorach. Projekt zostaje na GPL-3.0.
+- README: sekcja z podziękowaniami i linkami do Olaunchera i Scratchpad Launchera, informacja, że to zmodyfikowany fork (od którego commita Scratchpada i z jaką datą), oraz informacja o licencji.
+- W plikach, które mają nagłówek z prawami autorskimi i które zmieniasz, dopisz krótką adnotację o modyfikacji (rok, ja jako autor zmian). Nie kasuj istniejących nagłówków.
+- Jeśli oryginał ma w aplikacji ekran z informacją o licencji albo autorach, zachowaj go. Dodaj tam informację o forku.
+- Nazwa i ikona forka nie mogą sugerować, że to oficjalny Olauncher ani Scratchpad.
+- Każda wersja, którą mógłbym komuś dać (release), ma tag w git (`vX.Y.Z`), żeby źródła dokładnie odpowiadały APK. versionCode zwiększaj przy każdym releasie.
+- Nie wprowadzaj zależności ani zasobów (fontów, ikon), których licencja nie pozwala na dystrybucję w projekcie GPL-3.0.
+
+## Testowanie na telefonie przez adb
+Testujesz sam, na moim telefonie podłączonym przez adb.
+- Na start sprawdź `adb devices`. Jeśli urządzenia nie ma albo jest „unauthorized”, zatrzymaj się i daj mi znać.
+- Wszystko, co robisz, dotyczy tylko forka. Nie ruszaj danych oryginalnego launchera ani innych aplikacji. Nie instaluj ani nie odinstalowuj niczego innego.
+- W trakcie testów możesz dowolnie czyścić dane forka (`pm clear <applicationId>`), ale dopiero po zrobieniu poprawnego backupu (niżej).
+- Do backupu, przywracania i smoke testów używaj skryptów z `scripts/` (powstają w Etapie 0), a nie komend wpisywanych za każdym razem od nowa. Jeśli skrypt wymaga zmiany, popraw go w osobnym commicie.
+
+### Poziomy testów
+- **Smoke (po każdym commicie):** `scripts/smoke.sh`, czyli build, `installDebug` jako aktualizacja (bez odinstalowania), uruchomienie, `KEYCODE_HOME`, `uiautomator dump`, sprawdzenie, że ekran główny i notatka są widoczne, oraz logcat bez AndroidRuntime/FATAL/ANR.
+- **Pełny (po każdym ekranie lub funkcji i na koniec etapu):** backup → `adb uninstall` → czysta instalacja → testy scenariuszy → przywrócenie. Zakres: gesty, powrót do ekranu głównego, obrót, tryb ciemny, większa czcionka, zabicie procesu w tle i powrót, profil służbowy.
+- **Release (na koniec Etapu 3 i przed każdym tagiem):** według sekcji „Build release (R8)”.
+
+### Zapis stanu systemu (przed pierwszą zmianą w sesji)
+Zapisz do pliku obok backupu:
+- Domyślny launcher: `cmd role get-role-holders android.app.role.HOME`. Jeśli ta komenda nie działa: `cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME`.
+- Usługi dostępności: `settings get secure enabled_accessibility_services` i `settings get secure accessibility_enabled`.
+- Ustawienia, które będziesz zmieniać: `accelerometer_rotation`, `user_rotation`, `font_scale`, tryb nocny (`cmd uimode night`).
+
+Po testach przywróć dokładnie zapisane wartości. Usługi dostępności przywracaj całym zapisanym ciągiem, bez dopisywania ani usuwania wpisów innych aplikacji.
+
+### Backup mojej konfiguracji (przed pierwszym czyszczeniem w sesji)
+1. Skopiuj cały katalog danych forka (shared_prefs, databases, files, datastore):
+   `adb exec-out run-as <applicationId> tar -cf - . > ~/launcher-backups/<data-godzina>/main.tar`
+2. Profil służbowy: sprawdź `pm list users`. Jeśli fork działa w profilu służbowym, zrób to samo z `run-as --user <id>`. Jeśli na tym telefonie `run-as --user` nie działa, zgłoś to i nie czyść danych forka w profilu służbowym.
+3. Backupy trzymaj poza repo. Nie usuwaj starych.
+4. Sprawdź, że backup nie jest pusty i da się go wylistować (`tar -tf`). Bez poprawnego backupu niczego nie czyść.
+
+### Przywrócenie po testach (obowiązkowe)
+1. Jeśli fork jest domyślnym launcherem, najpierw tymczasowo ustaw jako domyślny inny zainstalowany launcher, np. oryginalny Scratchpad albo systemowy:
+   `cmd role add-role-holder android.app.role.HOME <inny_pakiet>`
+   Inaczej system wznowi fork po `force-stop` i fork nadpisze dane w trakcie przywracania.
+2. Zainstaluj aktualną wersję debug i zatrzymaj ją (`am force-stop`).
+3. Wgraj backup:
+   `adb exec-in run-as <applicationId> tar -xf - < main.tar` (i analogicznie dla profilu służbowego).
+4. Przywróć zapisany stan systemu (domyślny launcher, usługi dostępności, rotacja, czcionka, tryb nocny).
+5. Uruchom aplikację i sprawdź przez adb (uiautomator dump / zrzut), że notatka, ustawienia, ukryte i przypięte aplikacje są jak przed testem.
+6. Jeśli w tym kroku zmienił się format danych, przywrócenie starego backupu jest jednocześnie testem migracji. Jeśli dane się nie wczytają, zainstaluj poprzednią wersję (z poprzedniego commita), przywróć do niej backup i zgłoś problem.
+7. Jeśli przywrócenie się nie uda, zatrzymaj się, nie kombinuj na ślepo i podaj mi ścieżkę do backupu.
+
+### Build release (R8)
+run-as działa tylko w buildach debug. Kolejność: backup z wersji debug → odinstaluj → test release → odinstaluj release → zainstaluj debug → przywróć backup.
+
+### Sposób testowania
+- Używaj m.in.: `am start` / `input keyevent KEYCODE_HOME`, `input tap|swipe|text`, `uiautomator dump`, `exec-out screencap -p` (zrzuty tylko lokalnie, folder w .gitignore), `logcat` (wyczyść przed testem, potem szukaj AndroidRuntime, FATAL, ANR).
+- Obrót: najpierw `settings put system accelerometer_rotation 0`, potem `user_rotation`. Tryb ciemny: `cmd uimode night yes/no`. Czcionka: `font_scale`.
+- Na czas testu możesz ustawić fork jako domyślny launcher (`cmd role add-role-holder android.app.role.HOME <applicationId>`).
+- Po teście daj krótki raport: poziom testu, co sprawdziłeś (OK/błąd), istotne fragmenty logcata, czy konfiguracja i stan systemu zostały przywrócone, oraz listę rzeczy do ręcznego sprawdzenia.
+
+## Ustalenia o tym repo
+- Debug ma końcówkę `.debug` w identyfikatorze (`applicationIdSuffix`). `run-as`, `pm clear`, backup i smoke dotyczą więc `<applicationId>.debug`, a release `<applicationId>`.
+- Nazwy plików preferencji w `Prefs.kt` (`app.scratchpad.launcher…`) nie zależą od identyfikatora. Nie zmieniaj ich: zgubiłoby to dane i wyjątek, który trzyma notatkę poza kopią w chmurze.
+- Punkt wyjścia: Scratchpad 2026.12.3, commit `8e50298`, 2026-12-23.
+- Remote'y `scratchpad` i `olauncher` tylko do podglądu, push zablokowany (`no_push`). Na serwer wysyła wyłącznie właściciel.
+- Commity bez podpisu Claude. Po przejściu testów commituj bez pytania.
+- Build wymaga JDK 21 i Android SDK (`local.properties`, poza gitem).
