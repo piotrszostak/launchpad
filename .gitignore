@@ -27,3 +27,17 @@ GROWTH-TODO.md
 
 HANDOVER.md
 /screenshots/
+
+# Z centrali: robocze prototypy, raporty, wyniki /post-mortem i /sprawdz-izolacje
+_prototyp/
+.narzedzia/
+.post-mortem/
+.izolacja-wynik.md
+# Ustawienia lokalne Claude Code
+.claude/settings.local.json
+# Sekrety
+.env
+.env.*
+*.p12
+*.pem
+key.properties
