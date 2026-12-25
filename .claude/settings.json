@@ -88,15 +88,7 @@
         "/tmp/.X11-unix",
         "~/.gradle/gradle.properties"
       ],
-      "allowRead": [
-        ".",
-        "~/.claude/skills",
-        "~/.claude/projects",
-        "~/Android/Sdk",
-        "~/.gradle",
-        "~/.android/debug.keystore"
-      ],
-      "allowWrite": ["~/.gradle"]
+      "allowRead": [".", "~/.claude/skills", "~/.claude/projects"]
     },
     "network": {
       "allowedDomains": [
