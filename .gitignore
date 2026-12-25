@@ -27,6 +27,8 @@ GROWTH-TODO.md
 
 HANDOVER.md
 /screenshots/
+# Kopie danych forka z telefonu i zapis stanu systemu (scripts/backup.sh)
+/.kopie/
 
 # Z centrali: robocze prototypy, raporty, wyniki /post-mortem i /sprawdz-izolacje
 _prototyp/
