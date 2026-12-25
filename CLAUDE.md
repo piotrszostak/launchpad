@@ -76,3 +76,8 @@ run-as działa tylko w buildach debug. Kolejność: backup z wersji debug → od
 - Remote'y `scratchpad` i `olauncher` tylko do podglądu, push zablokowany (`no_push`). Na serwer wysyła wyłącznie właściciel.
 - Commity bez podpisu Claude. Po przejściu testów commituj bez pytania.
 - Build wymaga JDK 21 i Android SDK (`local.properties`, poza gitem).
+
+## Pułapki
+- Pakiety kodu to nadal `app.olauncher`, więc ekran uruchamiasz przez `am start -n app.brudnopis.launcher.debug/app.olauncher.MainActivity`.
+- `sdkmanager` z nowych narzędzi Google'a wieszał się i domyślnie wysyła statystyki. Pakiety SDK pobieraj jako zip z `dl.google.com/android/repository` i sprawdzaj sumę z `repository2-3.xml`.
+- `installDebug` szuka `adb` w SDK. `~/Android/Sdk/platform-tools/adb` to dowiązanie do `/usr/bin/adb`; bez niego instalacja pada z „Cannot run program”.
