@@ -60,7 +60,10 @@
       "git worktree remove *",
       "git worktree prune",
       "git config --remove-section *",
-      "adb *"
+      "adb *",
+      "sh scripts/backup.sh *",
+      "sh scripts/restore.sh *",
+      "sh scripts/smoke.sh *"
     ],
     "credentials": {
       "envVars": [

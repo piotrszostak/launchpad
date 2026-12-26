@@ -32,6 +32,8 @@ Założony z centrali 2026-12-25 (istniejący kod i zasady projektu, szybka ści
 
 ## Zmiany z edytora
 
+- 2026-12-26: uprawnienia: propozycja Claude'a – W sandboksie każda komenda ma własną sieć, więc adb wywołane ze skryptu nie widzi telefonu (startuje własny serwer adb bez urządzeń); wyjątek `adb *` działa tylko dla bezpośredniego `adb …`.
+
 - 2026-12-26: aktualizacja z centrali 6a03f32 → 805c8bf, naniesione proste zmiany: 1
 
 - 2026-12-25: uprawnienia: propozycja Claude'a – Gradle w sandboksie nie widzi Android SDK ani swojej pamięci podręcznej w katalogu domowym i nie dosięga serwerów Google i Mavena, więc aplikacja się nie buduje; skille „na prośbę” mają działać tylko na wywołanie.
