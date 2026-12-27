@@ -6,16 +6,10 @@ import android.os.Build
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import app.olauncher.R
-import app.olauncher.data.Prefs
 
 class MyAccessibilityService : AccessibilityService() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int = START_STICKY
-
-    override fun onServiceConnected() {
-        Prefs(applicationContext).lockModeOn = true
-        super.onServiceConnected()
-    }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
         try {
