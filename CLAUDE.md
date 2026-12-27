@@ -20,6 +20,7 @@ Prywatny launcher na Androida (Kotlin, widoki XML, Gradle): twardy fork Scratchp
 - `app/src/main/java/app/olauncher/` – kod: `data/` (preferencje, modele), `helper/`, `listener/` (gesty), `ui/` (ekrany).
 - `app/src/main/res/` – układy, teksty (`values-pl` i inne języki), ikony.
 - `app/src/test/` – testy jednostkowe.
+- `ARCHITECTURE.md` – ekrany, dane, gesty, słabe miejsca, pomiary wyjściowe.
 - `narzedzia/` – sprawdzenie projektu i ktlint; `scripts/` – backup, przywracanie, smoke (Etap 0).
 - `docs/decyzje.md` – dziennik decyzji; `docs/zrodla-grafik.md` – źródła grafik.
 
