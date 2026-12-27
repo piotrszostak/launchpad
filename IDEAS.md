@@ -7,6 +7,7 @@ Wynik wywiadu z właścicielem (Etap 2, 2026-12-27) i słabych miejsc z `ARCHITE
 | 1 | Gest: ostatnie aplikacje | must | mała | nie |
 | 2 | Strefa aplikacji: wysokość i liczba | must | średnia | nie |
 | 3 | Pasek nad klawiaturą od nowa | must | średnia/duża | nie |
+| 7 | Jedna strona startowa i jeden scratchpad | must (kolejność do ustalenia) | średnia | nie |
 | 4 | Synchronizacja: widoczne błędy, praca poza głównym wątkiem | później | średnia | nie |
 | 5 | Schowek z historią na pasku | później | średnia | nie |
 | 6 | Porządki w kodzie | później | mała | nie |
@@ -18,7 +19,7 @@ Wygląd poza punktami 2 i 3 zostaje bez zmian.
 ### 1. Gest: ostatnie aplikacje
 - Nowa pozycja „Ostatnie aplikacje” do wyboru przy przesunięciu w lewo i w prawo, obok aplikacji z telefonu. Przesunięcie w dół bez zmian.
 - Otwiera systemowy ekran ostatnich aplikacji. Wymaga usługi dostępności launchera, tej samej, która blokuje ekran; gdy jest wyłączona, launcher musi o tym powiedzieć.
-- Przy kilku stronach notatki albo aplikacji gest w bok nadal zmienia tam stronę; na zegarze i dacie działa zawsze.
+- Strony notatki i aplikacji znikną (p. 7), więc gest w bok zadziała wszędzie. Do tego czasu przy kilku stronach zmienia stronę, a na zegarze i dacie otwiera ostatnie aplikacje.
 - Pozostałość po Olauncherze (zakomentowany kod przycisku ekranu głównego) pokazuje sposób; samego przycisku nie przywracamy.
 
 ### 2. Strefa aplikacji
@@ -34,6 +35,10 @@ Wygląd poza punktami 2 i 3 zostaje bez zmian.
 - Znikają przyciski: przekreślenie, podkreślenie, wyróżnienie (`==`), kod, nagłówek. Te znaczniki wpisane ręcznie dalej działają.
 - Osobny ekran w ustawieniach: włączanie przycisków i przeciąganie kolejności.
 - Wzory: Obsidian i mindme (projekt właściciela). Przed budową szkic wyglądu.
+
+### 7. Jedna strona startowa i jeden scratchpad
+- Decyzja właściciela z 2026-12-27: bez kilku stron aplikacji i bez kilku stron notatki. Znikają z ustawień, a gest w bok nie zmienia już stron.
+- Do ustalenia przed budową: co z tekstem i aplikacjami zapisanymi na dalszych stronach (stare dane nie mogą zniknąć bez śladu).
 
 ## Później
 

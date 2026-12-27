@@ -22,3 +22,4 @@
 - **2026-12-27, funkcje przed próbą Compose** (Etap 4 przed 3) i przyjęty plan gestu „Ostatnie aplikacje”. Wybór właściciela; żadna z zaplanowanych funkcji nie wymaga Compose.
   - W ustawieniach małe okno: „Ostatnie aplikacje” albo „Wybierz aplikację…”. Zapis: jedno nowe ustawienie na kierunek, dotychczasowe klucze bez zmian.
   - Włączenie usługi dostępności nie może już samo włączać blokady dwuklikiem.
+- **2026-12-27, jedna strona startowa i jeden scratchpad.** Wybór właściciela: kilku stron aplikacji ani kilku stron notatki nie będzie. Usunięcie ich z aplikacji i ustawień to osobny krok po geście, z własnym planem; do ustalenia, co z tekstem i aplikacjami zapisanymi na dalszych stronach.
