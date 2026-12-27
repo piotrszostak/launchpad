@@ -165,7 +165,6 @@
     <string name="date_time_top">Sat na vrhu</string>
     <string name="wallpaper_dim">Zatamni pozadinu</string>
     <string name="emoji_categories">Emoji kategorije u popisu aplikacija</string>
-    <string name="home_pages">Stranice početnih aplikacija</string>
     <string name="sink">Spusti</string>
     <string name="raise">Podigni</string>
     <string name="restricted_settings_hint">Ako je prekidač zasivljen (Android 13+): otvorite Informacije o aplikaciji → ⋮ → Dopusti ograničene postavke, a zatim pokušajte ponovno.</string>

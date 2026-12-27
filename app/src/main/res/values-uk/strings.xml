@@ -167,7 +167,6 @@
     <string name="date_time_top">Годинник угорі</string>
     <string name="wallpaper_dim">Затемнити шпалери</string>
     <string name="emoji_categories">Категорії емодзі у списку додатків</string>
-    <string name="home_pages">Сторінки додатків головного екрана</string>
     <string name="sink">Донизу</string>
     <string name="raise">Догори</string>
     <string name="restricted_settings_hint">Якщо перемикач неактивний (Android 13+): відкрийте «Про додаток» → ⋮ → «Дозволити обмежені налаштування», а потім спробуйте ще раз.</string>

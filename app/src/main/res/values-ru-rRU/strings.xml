@@ -167,7 +167,6 @@
     <string name="date_time_top">Часы сверху</string>
     <string name="wallpaper_dim">Затемнить обои</string>
     <string name="emoji_categories">Категории эмодзи в списке приложений</string>
-    <string name="home_pages">Страницы приложений главного экрана</string>
     <string name="sink">Вниз</string>
     <string name="raise">Вверх</string>
     <string name="restricted_settings_hint">Если переключатель неактивен (Android 13+): откройте «О приложении» → ⋮ → «Разрешить доступ к настройкам», затем повторите попытку.</string>

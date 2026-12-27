@@ -91,17 +91,6 @@
 
                     <TextView
                         style="@style/SettingsTitle"
-                        android:text="@string/home_pages" />
-
-                    <TextView
-                        android:id="@+id/homePagesValue"
-                        style="@style/SettingsSummary" />
-                </LinearLayout>
-
-                <LinearLayout style="@style/SettingsRow">
-
-                    <TextView
-                        style="@style/SettingsTitle"
                         android:text="@string/widget" />
 
                     <TextView

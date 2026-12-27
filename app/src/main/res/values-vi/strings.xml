@@ -176,7 +176,6 @@
     <string name="date_time_top">Đồng hồ ở trên cùng</string>
     <string name="wallpaper_dim">Làm tối hình nền</string>
     <string name="emoji_categories">Danh mục emoji trong danh sách ứng dụng</string>
-    <string name="home_pages">Số trang ứng dụng màn hình chính</string>
     <string name="sink">Hạ xuống</string>
     <string name="raise">Đưa lên</string>
     <string name="restricted_settings_hint">Nếu công tắc bị mờ (Android 13+): mở Thông tin ứng dụng → ⋮ → Cho phép chế độ cài đặt hạn chế, rồi thử lại.</string>

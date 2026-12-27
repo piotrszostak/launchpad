@@ -117,8 +117,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private fun saveHomeApp(appModel: AppModel, position: Int) {
-        val location = position + prefs.homePage * Constants.HOME_PAGE_SLOTS
+    private fun saveHomeApp(appModel: AppModel, location: Int) {
         when (appModel) {
             is AppModel.PrivateSpaceHeader -> return
 

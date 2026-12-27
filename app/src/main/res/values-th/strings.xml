@@ -176,7 +176,6 @@
     <string name="date_time_top">นาฬิกาด้านบน</string>
     <string name="wallpaper_dim">หรี่วอลเปเปอร์</string>
     <string name="emoji_categories">หมวดหมู่อีโมจิในรายการแอป</string>
-    <string name="home_pages">จำนวนหน้าแอปหน้าจอหลัก</string>
     <string name="sink">เลื่อนลง</string>
     <string name="raise">เลื่อนขึ้น</string>
     <string name="restricted_settings_hint">หากสวิตช์เป็นสีเทา (Android 13+): เปิดข้อมูลแอป → ⋮ → อนุญาตการตั้งค่าที่จำกัด แล้วลองอีกครั้ง</string>

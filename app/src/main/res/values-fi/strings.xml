@@ -175,7 +175,6 @@
     <string name="date_time_top">Kello ylhäällä</string>
     <string name="wallpaper_dim">Himmennä taustakuva</string>
     <string name="emoji_categories">Emoji-luokat sovelluslistassa</string>
-    <string name="home_pages">Aloitusnäytön sovellussivut</string>
     <string name="sink">Alas</string>
     <string name="raise">Ylös</string>
     <string name="restricted_settings_hint">Jos kytkin on harmaana (Android 13+): avaa Sovelluksen tiedot → ⋮ → Salli rajoitetut asetukset ja yritä uudelleen.</string>

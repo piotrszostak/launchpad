@@ -476,7 +476,7 @@ class AppDrawerFragment : BaseFragment() {
             }
 
             Constants.homeSlot(flag)?.let {
-                prefs.setAppName(it + prefs.homePage * Constants.HOME_PAGE_SLOTS, name)
+                prefs.setAppName(it, name)
             }
             findNavController().popBackStack()
         }

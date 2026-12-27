@@ -447,7 +447,7 @@ class SettingsFragment :
                         ) {
                             8
                         } else {
-                            Constants.HOME_PAGE_SLOTS
+                            Constants.HOME_SLOTS
                         }
                     )
                 )
@@ -461,18 +461,6 @@ class SettingsFragment :
 
             R.id.drawerCategories -> {
                 prefs.drawerCategories = !prefs.drawerCategories
-                populateLayoutSettings()
-            }
-
-            R.id.homePagesValue -> pick(
-                R.string.home_pages,
-                (1..5).map {
-                    "$it" to it
-                },
-                prefs.homePages
-            ) {
-                prefs.homePages =
-                    it
                 populateLayoutSettings()
             }
 
@@ -551,7 +539,7 @@ class SettingsFragment :
             binding.dateTime, binding.swipeLeftApp, binding.swipeRightApp, binding.swipeDownAction, binding.appThemeText,
             binding.textSizeValue, binding.scratchpadSizeValue, binding.scratchpadLineSpacing, binding.textColour, binding.appIcons, binding.homeWidget,
             binding.recentApps, binding.appSpacingValue, binding.appTextScaleValue, binding.homeBottomMarginValue,
-            binding.homeColumnsValue, binding.wallpaperDimValue, binding.dateTimeTop, binding.drawerCategories, binding.homePagesValue
+            binding.homeColumnsValue, binding.wallpaperDimValue, binding.dateTimeTop, binding.drawerCategories
         ).forEach { v -> (v.parent as View).setOnClickListener { onClick(v) } }
         listOf(binding.alignment, binding.swipeLeftApp, binding.swipeRightApp, binding.toggleLock)
             .forEach { v -> (v.parent as View).setOnLongClickListener { onLongClick(v) } }
@@ -797,7 +785,7 @@ class SettingsFragment :
         val max = if (recentsOn) {
             4
         } else if (prefs.homeColumns == 3) {
-            Constants.HOME_PAGE_SLOTS
+            Constants.HOME_SLOTS
         } else {
             8
         }
@@ -834,7 +822,6 @@ class SettingsFragment :
         binding.wallpaperDimValue.text = "${prefs.wallpaperDim}%"
         binding.dateTimeTop.isChecked = prefs.dateTimeTop
         binding.drawerCategories.isChecked = prefs.drawerCategories
-        binding.homePagesValue.text = "${prefs.homePages}"
     }
 
     private fun toggleKeyboardText() {

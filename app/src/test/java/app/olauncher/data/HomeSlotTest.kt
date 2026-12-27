@@ -6,7 +6,7 @@ import org.junit.Test
 
 class HomeSlotTest {
     @Test fun everySlotRoundTripsAndAvoidsOtherFlags() {
-        for (slot in 1..Constants.HOME_PAGE_SLOTS) {
+        for (slot in 1..Constants.HOME_SLOTS) {
             assertEquals(
                 slot,
                 Constants.homeSlot(Constants.homeSlotFlag(slot))

@@ -112,9 +112,6 @@ class HomeFragment :
         listOf(homeApp1, homeApp2, homeApp3, homeApp4, homeApp5, homeApp6, homeApp7, homeApp8)
     } + extraSlots
 
-    /** Slot 1-15 on screen -> stored home slot, offset by the home page. */
-    private fun location(slot: Int) = slot + prefs.homePage * Constants.HOME_PAGE_SLOTS
-
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
 
@@ -314,7 +311,7 @@ class HomeFragment :
                     if (recentsOn && appLocation > 4) {
                         launchRecentApp(appLocation - 5)
                     } else {
-                        homeAppClicked(location(appLocation))
+                        homeAppClicked(appLocation)
                     }
                 } catch (e: Exception) {
                     e.printStackTrace()
@@ -356,7 +353,7 @@ class HomeFragment :
             val slot = view.tag.toString().toInt()
             showAppList(
                 Constants.homeSlotFlag(slot),
-                prefs.getAppName(location(slot)).isNotEmpty(),
+                prefs.getAppName(slot).isNotEmpty(),
                 true
             )
             return true
@@ -422,12 +419,8 @@ class HomeFragment :
         val context = requireContext()
         binding.mainLayout.setOnTouchListener(getSwipeGestureListener(context))
         binding.widgetFrame.onSwipeDown = ::swipeDownAction
-        slots.forEach { it.setOnTouchListener(getViewSwipeTouchListener(context, it)) }
-        // Sideways swipes on the clock and date always open the swipe apps, even with home pages.
-        listOf(binding.clock, binding.date, binding.tvScreenTime)
-            .forEach {
-                it.setOnTouchListener(getViewSwipeTouchListener(context, it, pages = false))
-            }
+        (slots + listOf(binding.clock, binding.date, binding.tvScreenTime))
+            .forEach { it.setOnTouchListener(getViewSwipeTouchListener(context, it)) }
     }
 
     private fun initClickListeners() {
@@ -769,28 +762,7 @@ class HomeFragment :
         binding.homeAppsLayout.gravity = horizontalGravity
         binding.homeAppsGridContainer.gravity = horizontalGravity or verticalGravity
         binding.dateTimeLayout.gravity = horizontalGravity
-        binding.homePageDots.gravity = horizontalGravity
         slots.forEach { it.gravity = horizontalGravity }
-    }
-
-    /** Sideways swipe on the bottom half: flips home pages when there are several, else opens the swipe apps. */
-    private fun homeSwipe(left: Boolean) {
-        if (prefs.homePages > 1) {
-            prefs.homePage = (prefs.homePage + if (left) 1 else -1).mod(prefs.homePages)
-            populateHomeScreen(true)
-            binding.homeAppsGrid.slideIn(left)
-        } else if (left) {
-            openSwipeLeftApp()
-        } else {
-            openSwipeRightApp()
-        }
-    }
-
-    /** Page flips slide in from the swipe side, so the change reads as following the finger. */
-    private fun View.slideIn(left: Boolean) {
-        translationX = (if (left) 1 else -1) * 48.dpToPx().toFloat()
-        alpha = 0.3f
-        animate().translationX(0f).alpha(1f).setDuration(150).start()
     }
 
     /** Saves and syncs the note, and shows what came in from outside. */
@@ -800,20 +772,6 @@ class HomeFragment :
         ScratchpadSync.sync(requireContext(), prefs, ifChanged)
         val synced = prefs.scratchpadText
         if (synced != binding.scratchpad.text.toString()) binding.scratchpad.setText(synced)
-    }
-
-    private fun updatePageDots() {
-        fun dots(count: Int, current: Int) = (0 until count).joinToString(" ") {
-            if (it ==
-                current
-            ) {
-                "●"
-            } else {
-                "○"
-            }
-        }
-        binding.homePageDots.isVisible = prefs.homePages > 1
-        binding.homePageDots.text = dots(prefs.homePages, prefs.homePage)
     }
 
     private fun populateDateTime() {
@@ -861,11 +819,10 @@ class HomeFragment :
         val homeAppsNum = if (recentsOn) prefs.homeAppsNum.coerceAtMost(4) else prefs.homeAppsNum
         if (recentsOn) populateRecentApps()
         slots.forEach { it.applyAppLabelStyle(prefs, R.dimen.home_app_padding_vertical) }
-        updatePageDots()
         if (homeAppsNum == 0) return
 
         slots.take(homeAppsNum).forEachIndexed { i, view ->
-            val location = location(i + 1)
+            val location = i + 1
             view.visibility = View.VISIBLE
             if (!setHomeAppText(
                     view,
@@ -967,7 +924,7 @@ class HomeFragment :
         val slots = listOf(binding.homeApp5, binding.homeApp6, binding.homeApp7, binding.homeApp8)
         val exclude =
             (1..prefs.homeAppsNum.coerceAtMost(4)).map {
-                prefs.getAppPackage(location(it))
+                prefs.getAppPackage(it)
             }.toSet() +
                 prefs.hiddenApps.map { it.substringBefore('|') }
         val context = requireContext().applicationContext
@@ -1242,12 +1199,12 @@ class HomeFragment :
         return object : OnSwipeTouchListener(context) {
             override fun onSwipeLeft() {
                 super.onSwipeLeft()
-                homeSwipe(left = true)
+                openSwipeLeftApp()
             }
 
             override fun onSwipeRight() {
                 super.onSwipeRight()
-                homeSwipe(left = false)
+                openSwipeRightApp()
             }
 
             override fun onSwipeUp() {
@@ -1287,41 +1244,38 @@ class HomeFragment :
         }
     }
 
-    private fun getViewSwipeTouchListener(
-        context: Context,
-        view: View,
-        pages: Boolean = true
-    ): View.OnTouchListener = object : ViewSwipeTouchListener(context, view) {
-        override fun onSwipeLeft() {
-            super.onSwipeLeft()
-            if (pages) homeSwipe(left = true) else openSwipeLeftApp()
-        }
+    private fun getViewSwipeTouchListener(context: Context, view: View): View.OnTouchListener =
+        object : ViewSwipeTouchListener(context, view) {
+            override fun onSwipeLeft() {
+                super.onSwipeLeft()
+                openSwipeLeftApp()
+            }
 
-        override fun onSwipeRight() {
-            super.onSwipeRight()
-            if (pages) homeSwipe(left = false) else openSwipeRightApp()
-        }
+            override fun onSwipeRight() {
+                super.onSwipeRight()
+                openSwipeRightApp()
+            }
 
-        override fun onSwipeUp() {
-            super.onSwipeUp()
-            showAppList(Constants.FLAG_LAUNCH_APP)
-        }
+            override fun onSwipeUp() {
+                super.onSwipeUp()
+                showAppList(Constants.FLAG_LAUNCH_APP)
+            }
 
-        override fun onSwipeDown() {
-            super.onSwipeDown()
-            swipeDownAction()
-        }
+            override fun onSwipeDown() {
+                super.onSwipeDown()
+                swipeDownAction()
+            }
 
-        override fun onLongClick(view: View) {
-            super.onLongClick(view)
-            textOnLongClick(view)
-        }
+            override fun onLongClick(view: View) {
+                super.onLongClick(view)
+                textOnLongClick(view)
+            }
 
-        override fun onClick(view: View) {
-            super.onClick(view)
-            textOnClick(view)
+            override fun onClick(view: View) {
+                super.onClick(view)
+                textOnClick(view)
+            }
         }
-    }
 
     override fun onPause() {
         super.onPause()

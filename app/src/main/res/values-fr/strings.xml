@@ -166,7 +166,6 @@
     <string name="date_time_top">Horloge en haut</string>
     <string name="wallpaper_dim">Assombrir le fond d\'écran</string>
     <string name="emoji_categories">Catégories emoji dans la liste d\'applis</string>
-    <string name="home_pages">Pages d\'applis d\'accueil</string>
     <string name="sink">Descendre</string>
     <string name="raise">Remonter</string>
     <string name="restricted_settings_hint">Si l\'interrupteur est grisé (Android 13+) : ouvrez Infos sur l\'appli → ⋮ → Autoriser les paramètres restreints, puis réessayez.</string>

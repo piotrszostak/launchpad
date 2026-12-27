@@ -67,8 +67,8 @@ object Constants {
     const val FLAG_SET_HOME_APP_7 = 7
     const val FLAG_SET_HOME_APP_8 = 8
 
-    /** Home slots per page (three columns of five); stored slot = slot + page * HOME_PAGE_SLOTS. */
-    const val HOME_PAGE_SLOTS = 15
+    /** Home slots: three columns of five. */
+    const val HOME_SLOTS = 15
 
     /** Picker flag for home slot 1-15. Flags 11-15 are taken, so slots 9+ use 200 + slot. */
     fun homeSlotFlag(slot: Int) = if (slot <= 8) slot else 200 + slot
