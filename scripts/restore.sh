@@ -6,7 +6,7 @@ set -eu
 
 SERIAL="${1:?Podaj serial urządzenia (adb devices)}"
 DIR="${2:?Podaj katalog kopii, np. .kopie/2026-12-25_101815}"
-PKG="app.brudnopis.launcher.debug"
+PKG="app.launchpad.launcher.debug"
 APK="app/build/outputs/apk/debug/app-debug.apk"
 A="adb -s $SERIAL"
 STATE="$DIR/stan-systemu.txt"

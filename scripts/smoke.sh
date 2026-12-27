@@ -5,7 +5,7 @@
 set -eu
 
 SERIAL="${1:?Podaj serial urządzenia (adb devices)}"
-PKG="app.brudnopis.launcher.debug"
+PKG="app.launchpad.launcher.debug"
 APK="app/build/outputs/apk/debug/app-debug.apk"
 A="adb -s $SERIAL"
 OUT=".kopie/smoke"

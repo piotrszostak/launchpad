@@ -14,7 +14,7 @@ Prywatny launcher na Androida (Kotlin, widoki XML, Gradle): twardy fork Scratchp
 - Sprawdź wszystko (to samo robi bramka): `sh narzedzia/sprawdz.sh` – ktlint, budowanie, testy jednostkowe, lint Androida.
 - Formatowanie (przed commitem): `sh narzedzia/ktlint.sh --format`
 - Zainstaluj na telefonie jako aktualizację: `adb -s <serial> install -r app/build/outputs/apk/debug/app-debug.apk`
-- Uruchom: `adb -s <serial> shell am start -n app.brudnopis.launcher.debug/app.olauncher.MainActivity`
+- Uruchom: `adb -s <serial> shell am start -n app.launchpad.launcher.debug/app.olauncher.MainActivity`
 
 ### Mapa
 - `app/src/main/java/app/olauncher/` – kod: `data/` (preferencje, modele), `helper/`, `listener/` (gesty), `ui/` (ekrany).
@@ -99,7 +99,7 @@ run-as działa tylko w buildach debug. Kolejność: backup z wersji debug → od
 - Build wymaga JDK 21 i Android SDK (`local.properties`, poza gitem).
 
 ### Pułapki
-- Pakiety kodu to nadal `app.olauncher`, więc ekran uruchamiasz przez `am start -n app.brudnopis.launcher.debug/app.olauncher.MainActivity`.
+- Pakiety kodu to nadal `app.olauncher`, więc ekran uruchamiasz przez `am start -n app.launchpad.launcher.debug/app.olauncher.MainActivity`.
 - `sdkmanager` z nowych narzędzi Google'a wieszał się i domyślnie wysyła statystyki. Pakiety SDK pobieraj jako zip z `dl.google.com/android/repository` i sprawdzaj sumę z `repository2-3.xml`.
 - `installDebug` szuka `adb` w SDK. `~/Android/Sdk/platform-tools/adb` to dowiązanie do `/usr/bin/adb`; bez niego instalacja pada z „Cannot run program”.
 - Gradle działa w sandboksie z własną siecią i nie połączy się z serwerem adb, więc `installDebug` z sesji agenta nie zadziała. Instaluj przez `adb install -r` (adb działa poza sandboksem); tak samo w `scripts/smoke.sh`.

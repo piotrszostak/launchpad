@@ -1,4 +1,4 @@
-app_id := "app.brudnopis.launcher.debug"
+app_id := "app.launchpad.launcher.debug"
 activity := "app.olauncher.MainActivity"
 
 # Assemble debug APK

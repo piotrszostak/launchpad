@@ -52,7 +52,7 @@
     <string name="app_text_color">टेक्स्ट का रंग</string>
     <string name="double_tap_to_lock_screen">लॉक करने के लिए डबल टैप करें</string>
     <string name="home_button_show_recents">हाल की ऐप्स के लिए होम बटन</string>
-    <string name="admin_permission_message">brudnopis एक्सेसिबिलिटी परमिशन का ज़िम्मेदारी से उपयोग करने का वादा करता है। brudnopis कोई डेटा एकत्र या साझा नहीं करता है।</string>
+    <string name="admin_permission_message">launchpad एक्सेसिबिलिटी परमिशन का ज़िम्मेदारी से उपयोग करने का वादा करता है। launchpad कोई डेटा एकत्र या साझा नहीं करता है।</string>
     <string name="about">जानकारी</string>
     <string name="off">बंद</string>
     <string name="on">चालू</string>
@@ -102,12 +102,12 @@
     <string name="light">लाइट</string>
     <string name="welcome_to_olauncher_settings">सेटिंग्स में आपका स्वागत है!
         \n\nयाद रखें, अगर आपके कोई सवाल हैं, तो हमारे About पेज पर जवाब मिलेगा।</string>
-    <string name="keyboard_message">नमस्ते, brudnopis में ऐप्स ढूंढने और खोलने का सबसे तेज़ तरीका कीबोर्ड है। क्या हम आपसे अनुरोध कर सकते हैं कि इसे कुछ और दिनों के लिए ऑन रखें और फिर फ़ैसला करें?
+    <string name="keyboard_message">नमस्ते, launchpad में ऐप्स ढूंढने और खोलने का सबसे तेज़ तरीका कीबोर्ड है। क्या हम आपसे अनुरोध कर सकते हैं कि इसे कुछ और दिनों के लिए ऑन रखें और फिर फ़ैसला करें?
         \n\nचुनाव हमेशा आपका है।</string>
     <string name="digital_wellbeing_message">अगर आप कुछ ऐप्स के लिए समय सीमा तय करना चाहते हैं, तो Android की Digital Wellbeing फ़ीचर आपकी मदद कर सकती है। कृपया अपने फ़ोन की सेटिंग्स में Digital Wellbeing खोजें और उसे चालू करें।</string>
     <string name="app_usage_message">होम स्क्रीन पर अपना स्क्रीन टाइम दिखाने/छिपाने के लिए, कृपया ऐप उपयोग की अनुमति दें या हटाएं।
         \n\nनोट: कोई ऐप उपयोग डेटा एकत्र नहीं किया जाता। सब कुछ आपकी डिवाइस पर ही प्रोसेस होता है।</string>
-    <string name="accessibility_service_description">डबल टैप से लॉक करने वाले जेस्चर को चालू करने के लिए एक्सेसिबिलिटी परमिशन ज़रूरी है। इस सर्विस के ज़रिए brudnopis द्वारा प्राप्त कोई भी डेटा आपकी डिवाइस से बाहर नहीं जाता।</string>
+    <string name="accessibility_service_description">डबल टैप से लॉक करने वाले जेस्चर को चालू करने के लिए एक्सेसिबिलिटी परमिशन ज़रूरी है। इस सर्विस के ज़रिए launchpad द्वारा प्राप्त कोई भी डेटा आपकी डिवाइस से बाहर नहीं जाता।</string>
     <string name="open">लिंक खोलें</string>
     <string name="copy">कॉपी करें</string>
     <string name="close">बंद करें</string>
@@ -117,13 +117,13 @@
     <string name="date_only">सिर्फ़ दिनांक</string>
     <string name="bottom_on">नीचे: चालू</string>
     <string name="bottom_off">नीचे: बंद</string>
-    <string name="please_set_olauncher_as_default_first">कृपया पहले brudnopis को डिफ़ॉल्ट सेट करें</string>
+    <string name="please_set_olauncher_as_default_first">कृपया पहले launchpad को डिफ़ॉल्ट सेट करें</string>
     <string name="tip_start_typing_for_rename">टिप: ऐप का नाम बदलने के विकल्प के लिए टाइप करना शुरू करें</string>
     <string name="hidden_apps_message">नोट: छिपे हुए ऐप सेटिंग → छिपे हुए ऐप में मिलेंगे।\n\nअधिक जानकारी हमारे \'परिचय\' पेज पर उपलब्ध है।</string>
     <string name="swipe_down_for">नीचे स्वाइप करने पर</string>
     <string name="search">खोजें</string>
     <string name="notifications">सूचनाएं</string>
-    <string name="accessibility_disclosure">डबल टैप टू लॉक जेस्चर चालू करने के लिए कृपया अपनी डिवाइस की सेटिंग्स में brudnopis की एक्सेसिबिलिटी सर्विस चालू करें।
+    <string name="accessibility_disclosure">डबल टैप टू लॉक जेस्चर चालू करने के लिए कृपया अपनी डिवाइस की सेटिंग्स में launchpad की एक्सेसिबिलिटी सर्विस चालू करें।
     \n\nकृपया ध्यान दें कि यह सर्विस केवल इसी विशेष फीचर के लिए उपयोग की जाती है। हमारी एक्सेसिबिलिटी सर्विस कोई डेटा एकत्र या साझा नहीं करती।</string>
     <string name="accept">स्वीकार करें</string>
     <string name="permission">परमिशन</string>
@@ -138,7 +138,7 @@
     <string name="enabled">चालू है</string>
     <string name="disabled">बंद है</string>
     <string name="please_turn_on_double_tap_to_unlock">कृपया डबल टैप टू लॉक चालू करें</string>
-    <string name="launcher_failed_to_lock_device">brudnopis डिवाइस को लॉक करने में विफल रहा।\nकृपया अपनी ऐप सेटिंग्स जांचें।</string>
+    <string name="launcher_failed_to_lock_device">launchpad डिवाइस को लॉक करने में विफल रहा।\nकृपया अपनी ऐप सेटिंग्स जांचें।</string>
     <string name="long_press_to_select_app">ऐप चुनने के लिए लॉन्ग प्रेस करें</string>
     <string name="unable_to_open_app">ऐप खोलने में असमर्थ</string>
     <string name="unable_to_open_app_info">ऐप जानकारी खोलने में असमर्थ</string>

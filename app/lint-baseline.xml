@@ -579,7 +579,7 @@
     <issue
         id="UnusedResources"
         message="The resource `R.string.please_set_olauncher_as_default_first` appears to be unused"
-        errorLine1="    &lt;string name=&quot;please_set_olauncher_as_default_first&quot;>Please set brudnopis as default first&lt;/string>"
+        errorLine1="    &lt;string name=&quot;please_set_olauncher_as_default_first&quot;>Please set launchpad as default first&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"

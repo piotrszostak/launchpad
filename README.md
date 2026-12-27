@@ -1,4 +1,4 @@
-# brudnopis
+# launchpad
 
 Prywatny, minimalistyczny launcher na Androida z notatką zawsze widoczną na ekranie głównym.
 
@@ -64,7 +64,7 @@ Single Gradle module, built with [`just`](https://github.com/casey/just): `just 
 - [Olauncher](https://github.com/tanujnotes/Olauncher), autor [tanujnotes](https://github.com/tanujnotes): podstawa launchera (Scratchpad bazuje na wersji 6.7.19).
 - [Scratchpad Launcher](https://github.com/mstcgalis/scratchpad-launcher), autor Daniel Gális: notatka na ekranie głównym i wszystko, co wokół niej powstało.
 
-Dziękuję obu autorom. brudnopis jest zmodyfikowaną wersją Scratchpad Launchera 2026.12.3, od commita [`8e50298`](https://github.com/mstcgalis/scratchpad-launcher/commit/8e502984c6bcf032cf05fb8b5e6fe8217b0edac4) z 23.12.2026. Zmiany od 25.12.2026 są w historii gita, po tagu `baseline`.
+Dziękuję obu autorom. launchpad jest zmodyfikowaną wersją Scratchpad Launchera 2026.12.3, od commita [`8e50298`](https://github.com/mstcgalis/scratchpad-launcher/commit/8e502984c6bcf032cf05fb8b5e6fe8217b0edac4) z 23.12.2026. Zmiany od 25.12.2026 są w historii gita, po tagu `baseline`.
 
 ## Licencja
 

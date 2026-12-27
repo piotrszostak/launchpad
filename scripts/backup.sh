@@ -5,7 +5,7 @@
 set -eu
 
 SERIAL="${1:?Podaj serial urządzenia (adb devices)}"
-PKG="app.brudnopis.launcher.debug"
+PKG="app.launchpad.launcher.debug"
 DIR=".kopie/$(date +%Y-%m-%d_%H%M%S)"
 A="adb -s $SERIAL"
 
