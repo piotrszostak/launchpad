@@ -19,3 +19,6 @@
   - Wysokość strefy aplikacji suwakiem, najwyżej 2 kolumny i 14 aplikacji na stronę, bez zmiany formatu danych. Odrzucone: przeciąganie granicy na ekranie, przewijanie w strefie, 3 kolumny.
   - Pasek nad klawiaturą od nowa: jeden przewijany rząd bez „Gotowe”, dostosowanie na osobnym ekranie. Odrzucone: rozbudowa obecnego paska, dwa rzędy, edycja wprost na pasku; schowek z historią odłożony.
   - Naprawa synchronizacji notatki na „później”: właściciel używa Syncthinga i u niego działa.
+- **2026-12-27, funkcje przed próbą Compose** (Etap 4 przed 3) i przyjęty plan gestu „Ostatnie aplikacje”. Wybór właściciela; żadna z zaplanowanych funkcji nie wymaga Compose.
+  - W ustawieniach małe okno: „Ostatnie aplikacje” albo „Wybierz aplikację…”. Zapis: jedno nowe ustawienie na kierunek, dotychczasowe klucze bez zmian.
+  - Włączenie usługi dostępności nie może już samo włączać blokady dwuklikiem.
