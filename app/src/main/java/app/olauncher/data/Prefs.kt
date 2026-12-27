@@ -18,7 +18,6 @@ class Prefs(context: Context) {
     private val SCRATCHPAD_PREFS_FILENAME = "app.scratchpad.launcher.scratchpad"
     private val SCRATCHPAD_TEXT = "SCRATCHPAD_TEXT"
     private val SYNC_FOLDER_URI = "SYNC_FOLDER_URI"
-    private val SYNC_LAST_MODIFIED = "SYNC_LAST_MODIFIED"
 
     private val FIRST_OPEN = "FIRST_OPEN"
     private val FIRST_OPEN_TIME = "FIRST_OPEN_TIME"
@@ -151,36 +150,15 @@ class Prefs(context: Context) {
         get() = scratchpadPrefs.getString("SYNC_WRITING", null)
         set(value) = scratchpadPrefs.edit { putString("SYNC_WRITING", value) }
 
-    /** Note page count at the last successful sync. */
-    var syncPages: Int
-        get() = scratchpadPrefs.getInt("SYNC_PAGES", 1)
-        set(value) = scratchpadPrefs.edit { putInt("SYNC_PAGES", value) }
-
-    /** All pages and the pending write reach disk together, before the file is touched. */
-    fun commitPages(pages: List<String>, writing: String?) = scratchpadPrefs.edit(commit = true) {
-        pages.forEachIndexed { page, text ->
-            putString(
-                if (page ==
-                    0
-                ) {
-                    SCRATCHPAD_TEXT
-                } else {
-                    "SCRATCHPAD_TEXT_$page"
-                },
-                text
-            )
-        }
+    /** The note and the pending write reach disk together, before the file is touched. */
+    fun commitNote(text: String, writing: String?) = scratchpadPrefs.edit(commit = true) {
+        putString(SCRATCHPAD_TEXT, text)
         putString("SYNC_WRITING", writing)
     }
-
-    // 2026.12.2 synced page N to its own file and kept this key for it.
-    fun hasLegacySync(page: Int) = scratchpadPrefs.contains("${SYNC_LAST_MODIFIED}_$page")
-    fun clearLegacySync(page: Int) = scratchpadPrefs.edit { remove("${SYNC_LAST_MODIFIED}_$page") }
 
     fun resetSync() = scratchpadPrefs.edit {
         remove("SYNC_BASE")
         remove("SYNC_WRITING")
-        remove("SYNC_PAGES")
     }
 
     var scratchpadText: String
@@ -376,31 +354,6 @@ class Prefs(context: Context) {
     var sunkApps: Set<String>
         get() = prefs.getStringSet("SUNK_APPS", emptySet()).orEmpty()
         set(value) = prefs.edit { putStringSet("SUNK_APPS", value) }
-
-    var scratchpadPages: Int
-        get() = prefs.getInt("SCRATCHPAD_PAGES", 1)
-        set(value) = prefs.edit { putInt("SCRATCHPAD_PAGES", value) }
-
-    var scratchpadPage: Int
-        get() = prefs.getInt("SCRATCHPAD_PAGE", 0).coerceIn(0, scratchpadPages - 1)
-        set(value) = prefs.edit { putInt("SCRATCHPAD_PAGE", value) }
-
-    /** Note pages after the first; the first stays [scratchpadText] so sync and backup keep working. */
-    fun getScratchpadPage(page: Int): String = if (page ==
-        0
-    ) {
-        scratchpadText
-    } else {
-        scratchpadPrefs.getString("SCRATCHPAD_TEXT_$page", "").toString()
-    }
-
-    fun setScratchpadPage(page: Int, text: String) = if (page ==
-        0
-    ) {
-        scratchpadText = text
-    } else {
-        scratchpadPrefs.edit { putString("SCRATCHPAD_TEXT_$page", text) }
-    }
 
     var homePages: Int
         get() = prefs.getInt("HOME_PAGES", 1)

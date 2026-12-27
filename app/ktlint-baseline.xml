@@ -10,7 +10,7 @@
         <error line="18" column="17" source="standard:property-naming" />
         <error line="19" column="17" source="standard:property-naming" />
         <error line="20" column="17" source="standard:property-naming" />
-        <error line="21" column="17" source="standard:property-naming" />
+        <error line="22" column="17" source="standard:property-naming" />
         <error line="23" column="17" source="standard:property-naming" />
         <error line="24" column="17" source="standard:property-naming" />
         <error line="25" column="17" source="standard:property-naming" />
@@ -63,7 +63,7 @@
         <error line="72" column="17" source="standard:property-naming" />
         <error line="73" column="17" source="standard:property-naming" />
         <error line="74" column="17" source="standard:property-naming" />
-        <error line="75" column="17" source="standard:property-naming" />
+        <error line="78" column="17" source="standard:property-naming" />
         <error line="79" column="17" source="standard:property-naming" />
         <error line="80" column="17" source="standard:property-naming" />
         <error line="81" column="17" source="standard:property-naming" />
@@ -80,12 +80,11 @@
         <error line="92" column="17" source="standard:property-naming" />
         <error line="93" column="17" source="standard:property-naming" />
         <error line="94" column="17" source="standard:property-naming" />
-        <error line="95" column="17" source="standard:property-naming" />
+        <error line="96" column="17" source="standard:property-naming" />
         <error line="97" column="17" source="standard:property-naming" />
         <error line="98" column="17" source="standard:property-naming" />
         <error line="99" column="17" source="standard:property-naming" />
-        <error line="100" column="17" source="standard:property-naming" />
-        <error line="351" column="5" source="standard:kdoc" />
+        <error line="329" column="5" source="standard:kdoc" />
     </file>
     <file name="app/src/main/java/app/olauncher/helper/MarkdownFormatter.kt">
         <error line="3" column="100" source="standard:max-line-length" />
@@ -109,16 +108,16 @@
         <error line="174" column="29" source="standard:mixed-condition-operators" />
     </file>
     <file name="app/src/main/java/app/olauncher/ui/HomeFragment.kt">
-        <error line="778" column="101" source="standard:max-line-length" />
+        <error line="768" column="101" source="standard:max-line-length" />
     </file>
     <file name="app/src/main/java/app/olauncher/ui/SettingsFragment.kt">
-        <error line="579" column="101" source="standard:max-line-length" />
-        <error line="581" column="101" source="standard:max-line-length" />
-        <error line="582" column="101" source="standard:max-line-length" />
-        <error line="583" column="101" source="standard:max-line-length" />
-        <error line="584" column="101" source="standard:max-line-length" />
-        <error line="626" column="101" source="standard:max-line-length" />
-        <error line="636" column="101" source="standard:max-line-length" />
+        <error line="549" column="101" source="standard:max-line-length" />
+        <error line="551" column="101" source="standard:max-line-length" />
+        <error line="552" column="101" source="standard:max-line-length" />
+        <error line="553" column="101" source="standard:max-line-length" />
+        <error line="554" column="101" source="standard:max-line-length" />
+        <error line="596" column="101" source="standard:max-line-length" />
+        <error line="606" column="101" source="standard:max-line-length" />
     </file>
     <file name="app/src/test/java/app/olauncher/helper/BackupTest.kt">
         <error line="26" column="101" source="standard:max-line-length" />
@@ -126,10 +125,5 @@
     <file name="app/src/test/java/app/olauncher/helper/MarkdownMatcherTest.kt">
         <error line="252" column="101" source="standard:max-line-length" />
         <error line="287" column="101" source="standard:max-line-length" />
-    </file>
-    <file name="app/src/test/java/app/olauncher/helper/PageSyncTest.kt">
-        <error line="69" column="101" source="standard:max-line-length" />
-        <error line="85" column="101" source="standard:max-line-length" />
-        <error line="154" column="101" source="standard:max-line-length" />
     </file>
 </baseline>

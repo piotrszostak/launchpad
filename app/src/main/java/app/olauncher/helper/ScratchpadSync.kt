@@ -6,7 +6,7 @@ import android.provider.DocumentsContract.*
 import androidx.core.net.toUri
 import app.olauncher.data.Prefs
 
-/** Syncs every note page with scratchpad.md in a user-picked SAF folder (e.g. an Obsidian vault). */
+/** Syncs the note with scratchpad.md in a user-picked SAF folder (e.g. an Obsidian vault). */
 object ScratchpadSync {
     private const val NAME = "scratchpad.md"
     private const val OLD_NAME = "scratchpad.txt"
@@ -14,8 +14,8 @@ object ScratchpadSync {
     private var lastSync: List<Any>? = null
 
     /**
-     * Merges outside edits into the note pages and the pages into the file. Any failure changes nothing more.
-     * [ifChanged] is for polling: skip reading the file if neither it nor the pages moved since the last sync.
+     * Merges outside edits into the note and the note into the file. Any failure changes nothing more.
+     * [ifChanged] is for polling: skip reading the file if neither it nor the note moved since the last sync.
      */
     fun sync(context: Context, prefs: Prefs, ifChanged: Boolean = false) {
         runCatching {
@@ -30,8 +30,7 @@ object ScratchpadSync {
                 prefs.syncFolderUri,
                 modified,
                 size,
-                prefs.scratchpadPages,
-                List(PageSync.MAX_PAGES, prefs::getScratchpadPage)
+                prefs.scratchpadText
             )
             // A failed listing must abort: it would otherwise look like a missing file.
             resolver.query(
@@ -61,37 +60,13 @@ object ScratchpadSync {
 
             // Lower-case keys: storage ignores case, so a re-cased "Scratchpad.md" is still the note.
             var uri = files[NAME] ?: files[OLD_NAME]?.let { renameDocument(resolver, it, NAME) }
-            val base = prefs.syncBase
-            val legacy = if (base != null) {
-                emptyMap()
-            } else {
-                (1 until PageSync.MAX_PAGES)
-                    .filter(prefs::hasLegacySync).associateWith { files["scratchpad-${it + 1}.md"] }
-            }
-            val old = legacy.mapNotNull { (page, file) ->
-                file?.let {
-                    page to
-                        read(it).decodeToString()
-                }
-            }.toMap()
-
-            val phone = List(PageSync.MAX_PAGES, prefs::getScratchpadPage)
+            val phone = prefs.scratchpadText
             val result =
-                PageSync.resolve(
-                    base,
-                    uri?.let(::read),
-                    prefs.syncWriting,
-                    phone,
-                    prefs.scratchpadPages,
-                    old,
-                    prefs.syncPages
-                )
+                NoteSync.resolve(prefs.syncBase, uri?.let(::read), prefs.syncWriting, phone)
                     ?: return
-            if (result.pages != phone || result.write != prefs.syncWriting) {
-                prefs.commitPages(result.pages, result.write)
+            if (result.text != phone || result.write != prefs.syncWriting) {
+                prefs.commitNote(result.text, result.write)
             }
-            // A heading typed outside must not leave its text on a hidden page.
-            prefs.scratchpadPages = PageSync.shownPages(phone, result.pages, prefs.scratchpadPages)
             result.write?.let { text ->
                 // octet-stream: any text/* type makes the provider append its own extension (scratchpad.md.txt)
                 val target = uri
@@ -107,11 +82,6 @@ object ScratchpadSync {
             }
             prefs.syncBase = result.base
             prefs.syncWriting = null
-            prefs.syncPages = prefs.scratchpadPages
-            legacy.forEach { (page, file) ->
-                file?.let { deleteDocument(resolver, it) }
-                prefs.clearLegacySync(page)
-            }
             lastSync = state()
         }
     }

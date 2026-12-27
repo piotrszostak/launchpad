@@ -35,7 +35,6 @@ import app.olauncher.data.RECENTS_OFF
 import app.olauncher.data.RECENTS_RIGHT
 import app.olauncher.databinding.FragmentSettingsBinding
 import app.olauncher.helper.Backup
-import app.olauncher.helper.PageSync
 import app.olauncher.helper.ScratchpadSync
 import app.olauncher.helper.appUsagePermissionGranted
 import app.olauncher.helper.getColorFromAttr
@@ -121,10 +120,7 @@ class SettingsFragment :
         ) { uri ->
             viewModel.isPickingDocument = false
             uri ?: return@registerForActivityResult
-            val backup = Backup.encode(
-                prefs.allSettings,
-                List(PageSync.MAX_PAGES, prefs::getScratchpadPage)
-            )
+            val backup = Backup.encode(prefs.allSettings, prefs.scratchpadText)
             val ok = runCatching {
                 requireContext().contentResolver.openOutputStream(uri, "wt")!!.use {
                     it.write(backup.toByteArray())
@@ -182,12 +178,7 @@ class SettingsFragment :
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.restore_scratchpad) { _, _ ->
                     // Synced on the next resume of the home screen, as an edit made on the phone.
-                    val pages = full?.pages?.take(PageSync.MAX_PAGES)
-                        ?: PageSync.parse(text).let {
-                            if (it.drop(1).all(String::isBlank)) it.take(1) else it
-                        }
-                    pages.forEachIndexed(prefs::setScratchpadPage)
-                    if (full == null) showAllPages()
+                    prefs.scratchpadText = full?.note ?: text
                     if (full != null) {
                         prefs.replaceSettings(full.settings)
                         AppCompatDelegate.setDefaultNightMode(prefs.appTheme)
@@ -199,14 +190,6 @@ class SettingsFragment :
 
     // Dismissed with the view: left open over the home screen, its restore would be overwritten by the old note.
     private var restoreDialog: AlertDialog? = null
-
-    /** Raises the page count so no page with text stays hidden. */
-    private fun showAllPages() {
-        val last =
-            (0 until PageSync.MAX_PAGES).lastOrNull { prefs.getScratchpadPage(it).isNotBlank() }
-                ?: 0
-        if (last >= prefs.scratchpadPages) prefs.scratchpadPages = last + 1
-    }
 
     private val pickSyncFolder =
         registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
@@ -220,7 +203,6 @@ class SettingsFragment :
             // Forget the previous folder: what's in this file and on the phone gets combined.
             prefs.resetSync()
             ScratchpadSync.sync(requireContext(), prefs)
-            showAllPages()
             requireContext().showToast(getString(R.string.sync_folder_set))
         }
 
@@ -482,18 +464,6 @@ class SettingsFragment :
                 populateLayoutSettings()
             }
 
-            R.id.notePagesValue -> pick(
-                R.string.note_pages,
-                (1..5).map {
-                    "$it" to it
-                },
-                prefs.scratchpadPages
-            ) {
-                prefs.scratchpadPages =
-                    it
-                populateLayoutSettings()
-            }
-
             R.id.homePagesValue -> pick(
                 R.string.home_pages,
                 (1..5).map {
@@ -581,7 +551,7 @@ class SettingsFragment :
             binding.dateTime, binding.swipeLeftApp, binding.swipeRightApp, binding.swipeDownAction, binding.appThemeText,
             binding.textSizeValue, binding.scratchpadSizeValue, binding.scratchpadLineSpacing, binding.textColour, binding.appIcons, binding.homeWidget,
             binding.recentApps, binding.appSpacingValue, binding.appTextScaleValue, binding.homeBottomMarginValue,
-            binding.homeColumnsValue, binding.wallpaperDimValue, binding.dateTimeTop, binding.drawerCategories, binding.notePagesValue, binding.homePagesValue
+            binding.homeColumnsValue, binding.wallpaperDimValue, binding.dateTimeTop, binding.drawerCategories, binding.homePagesValue
         ).forEach { v -> (v.parent as View).setOnClickListener { onClick(v) } }
         listOf(binding.alignment, binding.swipeLeftApp, binding.swipeRightApp, binding.toggleLock)
             .forEach { v -> (v.parent as View).setOnLongClickListener { onLongClick(v) } }
@@ -864,7 +834,6 @@ class SettingsFragment :
         binding.wallpaperDimValue.text = "${prefs.wallpaperDim}%"
         binding.dateTimeTop.isChecked = prefs.dateTimeTop
         binding.drawerCategories.isChecked = prefs.drawerCategories
-        binding.notePagesValue.text = "${prefs.scratchpadPages}"
         binding.homePagesValue.text = "${prefs.homePages}"
     }
 

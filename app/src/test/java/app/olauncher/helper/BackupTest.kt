@@ -15,16 +15,25 @@ class BackupTest {
             "APP_NAME_1" to "Notes",
             "HIDDEN_APPS" to setOf("a|0", "b|0")
         )
-        val pages = listOf("# todo\n- [ ] milk", "", "dentist 3pm")
-        val data = Backup.decode(Backup.encode(settings, pages))!!
+        val note = "# todo\n- [ ] milk"
+        val data = Backup.decode(Backup.encode(settings, note))!!
         assertEquals(settings, data.settings)
-        assertEquals(pages, data.pages)
+        assertEquals(note, data.note)
     }
 
     @Test
     fun oldSinglePageBackupStillRestores() {
         val old = """{"format":"scratchpad-launcher-backup","version":1,"scratchpad":"note","settings":{}}"""
-        assertEquals(listOf("note"), Backup.decode(old)!!.pages)
+        assertEquals("note", Backup.decode(old)!!.note)
+    }
+
+    @Test
+    fun oldBackupWithPagesRestoresTheFirstOne() {
+        val old = """{"format":"scratchpad-launcher-backup","version":1,"scratchpad":"one",
+            "pages":["one","two"],"settings":{"HOME_PAGES":["i",2]}}"""
+        val data = Backup.decode(old)!!
+        assertEquals("one", data.note)
+        assertEquals(mapOf("HOME_PAGES" to 2), data.settings)
     }
 
     @Test

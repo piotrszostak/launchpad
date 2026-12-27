@@ -114,7 +114,6 @@ class HomeFragment :
 
     /** Slot 1-15 on screen -> stored home slot, offset by the home page. */
     private fun location(slot: Int) = slot + prefs.homePage * Constants.HOME_PAGE_SLOTS
-    private var notePage = 0
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
@@ -226,7 +225,7 @@ class HomeFragment :
                 )
             )
             binding.date.updatePadding(bottom = 0)
-            (binding.notePageDots.layoutParams as ViewGroup.MarginLayoutParams).topMargin = 0
+            binding.scratchpad.updatePadding(top = 4.dpToPx())
         }
     }
 
@@ -461,9 +460,7 @@ class HomeFragment :
                 applyScratchpadTypography(target)
             }
         }
-        notePage = prefs.scratchpadPage
-        binding.scratchpad.setText(prefs.getScratchpadPage(notePage))
-        updatePageDots()
+        binding.scratchpad.setText(prefs.scratchpadText)
         binding.scratchpad.text?.let { styleScratchpadMarkdown(it) }
         var typedNewline = -1
         binding.scratchpad.addTextChangedListener(
@@ -483,8 +480,7 @@ class HomeFragment :
                     }
                 }
                 val text = editable?.toString().orEmpty()
-                val page = notePage
-                scratchpadDebouncer.submit { prefs.setScratchpadPage(page, text) }
+                scratchpadDebouncer.submit { prefs.scratchpadText = text }
                 editable?.let { styleScratchpadMarkdown(it) }
             }
         )
@@ -531,13 +527,7 @@ class HomeFragment :
                             val scrolled = pad.scrollY != scrollOnDown
                             when {
                                 abs(dx) > abs(dy) && abs(dx) > SWIPE_MIN_PX ->
-                                    if (dx <
-                                        0
-                                    ) {
-                                        noteSwipe(left = true)
-                                    } else {
-                                        noteSwipe(left = false)
-                                    }
+                                    if (dx < 0) openSwipeLeftApp() else openSwipeRightApp()
 
                                 dy < -SWIPE_MIN_PX && !scrolled && !pad.canScrollVertically(
                                     1
@@ -783,18 +773,6 @@ class HomeFragment :
         slots.forEach { it.gravity = horizontalGravity }
     }
 
-    /** Sideways swipe on the note: flips note pages when there are several, else opens the swipe apps. */
-    private fun noteSwipe(left: Boolean) {
-        if (prefs.scratchpadPages > 1) {
-            showNotePage((notePage + if (left) 1 else -1).mod(prefs.scratchpadPages))
-            binding.scratchpad.slideIn(left)
-        } else if (left) {
-            openSwipeLeftApp()
-        } else {
-            openSwipeRightApp()
-        }
-    }
-
     /** Sideways swipe on the bottom half: flips home pages when there are several, else opens the swipe apps. */
     private fun homeSwipe(left: Boolean) {
         if (prefs.homePages > 1) {
@@ -815,23 +793,13 @@ class HomeFragment :
         animate().translationX(0f).alpha(1f).setDuration(150).start()
     }
 
-    /** Saves the visible page, syncs all pages, and shows what came in from outside. */
+    /** Saves and syncs the note, and shows what came in from outside. */
     private fun syncNote(ifChanged: Boolean = false) {
         scratchpadDebouncer.cancel()
-        prefs.setScratchpadPage(notePage, binding.scratchpad.text.toString())
+        prefs.scratchpadText = binding.scratchpad.text.toString()
         ScratchpadSync.sync(requireContext(), prefs, ifChanged)
-        updatePageDots()
-        val synced = prefs.getScratchpadPage(notePage)
+        val synced = prefs.scratchpadText
         if (synced != binding.scratchpad.text.toString()) binding.scratchpad.setText(synced)
-    }
-
-    private fun showNotePage(page: Int) {
-        syncNote()
-        notePage = page
-        prefs.scratchpadPage = page
-        binding.scratchpad.setText(prefs.getScratchpadPage(page))
-        binding.scratchpad.scrollTo(0, 0)
-        updatePageDots()
     }
 
     private fun updatePageDots() {
@@ -844,25 +812,6 @@ class HomeFragment :
                 "○"
             }
         }
-        binding.notePageDots.isVisible = prefs.scratchpadPages > 1
-        // Room for the page dots only when they show; otherwise the note starts right under the date.
-        // Set here, not in applyHomeLayout, because a page can arrive from outside while the screen is open.
-        if (prefs.dateTimeTop &&
-            resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE
-        ) {
-            binding.scratchpad.updatePadding(
-                top = (
-                    if (prefs.scratchpadPages >
-                        1
-                    ) {
-                        20
-                    } else {
-                        4
-                    }
-                    ).dpToPx()
-            )
-        }
-        binding.notePageDots.text = dots(prefs.scratchpadPages, notePage)
         binding.homePageDots.isVisible = prefs.homePages > 1
         binding.homePageDots.text = dots(prefs.homePages, prefs.homePage)
     }
