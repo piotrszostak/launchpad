@@ -32,6 +32,13 @@ check_home() {
     sleep 3
     $A shell uiautomator dump /sdcard/smoke.xml >/dev/null
     $A exec-out cat /sdcard/smoke.xml >"$OUT/$label.xml"
+    # Po czystej instalacji fork prosi o rolę launchera i systemowe okno zasłania ekran; Wstecz je odrzuca.
+    if grep -q 'package="[a-z.]*permissioncontroller"' "$OUT/$label.xml"; then
+        $A shell input keyevent KEYCODE_BACK
+        sleep 1
+        $A shell uiautomator dump /sdcard/smoke.xml >/dev/null
+        $A exec-out cat /sdcard/smoke.xml >"$OUT/$label.xml"
+    fi
     $A shell rm /sdcard/smoke.xml
     for id in mainLayout scratchpad; do
         if grep -q "resource-id=\"$PKG:id/$id\"" "$OUT/$label.xml"; then
