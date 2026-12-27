@@ -61,8 +61,12 @@ import app.olauncher.helper.ClockAppearance
 import app.olauncher.helper.Debouncer
 import app.olauncher.helper.HOME_ZONE_MAX_PERCENT
 import app.olauncher.helper.MarkdownAction
+import app.olauncher.helper.MarkdownEdit
 import app.olauncher.helper.MarkdownFormatter
 import app.olauncher.helper.MarkdownStyler
+import app.olauncher.helper.NoteHistory
+import app.olauncher.helper.NoteTool
+import app.olauncher.helper.NoteTools
 import app.olauncher.helper.RecentApps
 import app.olauncher.helper.ScratchpadSync
 import app.olauncher.helper.SwipeAction
@@ -103,6 +107,9 @@ class HomeFragment :
     private lateinit var viewModel: MainViewModel
     private lateinit var deviceManager: DevicePolicyManager
     private lateinit var scratchpadDebouncer: Debouncer
+    private val noteHistory = NoteHistory()
+    private var usingNoteTool = false
+    private var undoing = false
     private val widgetHost by lazy {
         AppWidgetHost(requireContext().applicationContext, Constants.WIDGET_HOST_ID)
     }
@@ -558,11 +565,29 @@ class HomeFragment :
         }
         binding.scratchpad.setText(prefs.scratchpadText)
         binding.scratchpad.text?.let { styleScratchpadMarkdown(it) }
+        noteHistory.clear()
         var typedNewline = -1
+        var replaced = ""
         binding.scratchpad.addTextChangedListener(
+            beforeTextChanged = { s, start, count, _ ->
+                replaced = s?.substring(start, start + count).orEmpty()
+            },
             onTextChanged = { s, start, before, count ->
+                if (!undoing) {
+                    noteHistory.record(
+                        start,
+                        replaced,
+                        s?.substring(start, start + count).orEmpty()
+                    )
+                }
                 typedNewline =
-                    if (count == 1 && before == 0 && s?.getOrNull(start) == '\n') start else -1
+                    if (!usingNoteTool && count == 1 && before == 0 &&
+                        s?.getOrNull(start) == '\n'
+                    ) {
+                        start
+                    } else {
+                        -1
+                    }
             },
             afterTextChanged = { editable ->
                 if (editable != null && typedNewline >= 0 && binding.scratchpad.isFocused) {
@@ -736,7 +761,6 @@ class HomeFragment :
 
     /** Opt-in toolbar: sits above the keyboard, and the bottom half steps aside so the note keeps room. */
     private fun initFormatToolbar() {
-        val scratchpad = binding.scratchpad
         val toolbar = binding.formatToolbar
         if (!prefs.formatToolbar) return
         // Follow the system light/dark setting (like the keyboard), not the launcher's own theme mode
@@ -745,9 +769,23 @@ class HomeFragment :
                 Configuration.UI_MODE_NIGHT_YES
         toolbar.setBackgroundColor(if (systemDark) 0xFF000000.toInt() else 0xFFFFFFFF.toInt())
         val textColor = if (systemDark) Color.WHITE else Color.BLACK
-        ((toolbar.getChildAt(0)) as ViewGroup).children.forEach {
-            (it as? ImageView)?.setColorFilter(textColor)
-            TooltipCompat.setTooltipText(it, it.contentDescription) // long-press names the icon
+        val (undo, tools) = NoteTools.parse(prefs.noteTools)
+            .filter { it.enabled }.map { it.tool }.partition { it == NoteTool.UNDO }
+        if (undo.isEmpty() && tools.isEmpty()) return
+        binding.formatUndo.isVisible = undo.isNotEmpty()
+        binding.formatDivider.isVisible = undo.isNotEmpty() && tools.isNotEmpty()
+        binding.formatDivider.setBackgroundColor(ColorUtils.setAlphaComponent(textColor, 0x33))
+        val buttons = tools.associateWith { tool ->
+            val button = layoutInflater.inflate(R.layout.note_tool, binding.formatTools, false)
+            (button as ImageView).setImageResource(tool.icon)
+            button.contentDescription = getString(tool.label)
+            binding.formatTools.addView(button)
+            button
+        } + (NoteTool.UNDO to binding.formatUndo)
+        buttons.forEach { (tool, button) ->
+            button.setColorFilter(textColor)
+            TooltipCompat.setTooltipText(button, button.contentDescription) // long-press names it
+            button.setOnClickListener { useNoteTool(tool) }
         }
 
         // The layout never resizes: the toolbar just rides the keyboard's top edge over the bottom half,
@@ -778,41 +816,62 @@ class HomeFragment :
             follow(insets.getInsets(WindowInsetsCompat.Type.ime()).bottom)
             insets
         }
-        binding.formatDone.setOnClickListener { scratchpad.hideKeyboard() }
-        binding.formatClearDone.setOnClickListener {
-            val editable = scratchpad.text ?: return@setOnClickListener
-            val cleared = MarkdownFormatter.clearDone(editable.toString())
-            if (cleared == editable.toString()) return@setOnClickListener
-            val cursor = scratchpad.selectionStart
-            editable.replace(0, editable.length, cleared)
-            scratchpad.setSelection(cursor.coerceIn(0, cleared.length))
-        }
-        mapOf(
-            binding.formatBold to MarkdownAction.BOLD,
-            binding.formatItalic to MarkdownAction.ITALIC,
-            binding.formatUnderline to MarkdownAction.UNDERLINE,
-            binding.formatStrike to MarkdownAction.STRIKE,
-            binding.formatHighlight to MarkdownAction.HIGHLIGHT,
-            binding.formatCode to MarkdownAction.CODE,
-            binding.formatLink to MarkdownAction.LINK,
-            binding.formatHeading to MarkdownAction.HEADING,
-            binding.formatBullet to MarkdownAction.BULLET,
-            binding.formatCheckbox to MarkdownAction.CHECKBOX,
-            binding.formatIndent to MarkdownAction.INDENT,
-            binding.formatOutdent to MarkdownAction.OUTDENT
-        ).forEach { (button, action) ->
-            button?.setOnClickListener {
-                val editable = scratchpad.text ?: return@setOnClickListener
-                val start = minOf(
-                    scratchpad.selectionStart,
-                    scratchpad.selectionEnd
-                ).coerceAtLeast(0)
-                val end = maxOf(scratchpad.selectionStart, scratchpad.selectionEnd).coerceAtLeast(0)
-                val edit = MarkdownFormatter.edit(editable.toString(), start, end, action)
-                editable.replace(edit.start, edit.end, edit.replacement)
-                scratchpad.setSelection(edit.selectionStart, edit.selectionEnd)
+    }
+
+    private fun useNoteTool(tool: NoteTool) {
+        val pad = binding.scratchpad
+        val text = pad.text?.toString() ?: return
+        val start = minOf(pad.selectionStart, pad.selectionEnd).coerceAtLeast(0)
+        val end = maxOf(pad.selectionStart, pad.selectionEnd).coerceAtLeast(0)
+        fun format(action: MarkdownAction) = MarkdownFormatter.edit(text, start, end, action)
+        val edit = when (tool) {
+            NoteTool.UNDO -> noteHistory.undo() ?: return
+
+            NoteTool.PASTE -> return changeNote {
+                pad.onTextContextMenuItem(android.R.id.pasteAsPlainText)
             }
+
+            NoteTool.CLEAR_DONE -> {
+                val cleared = MarkdownFormatter.clearDone(text)
+                if (cleared == text) return
+                val cursor = start.coerceAtMost(cleared.length)
+                MarkdownEdit(0, text.length, cleared, cursor, cursor)
+            }
+
+            NoteTool.LINE_UP -> MarkdownFormatter.moveLines(text, start, end, up = true) ?: return
+
+            NoteTool.LINE_DOWN -> MarkdownFormatter.moveLines(text, start, end, up = false)
+                ?: return
+
+            NoteTool.DELETE_LINE -> MarkdownFormatter.deleteLines(text, start, end)
+
+            NoteTool.CHECKBOX -> format(MarkdownAction.CHECKBOX)
+
+            NoteTool.BULLET -> format(MarkdownAction.BULLET)
+
+            NoteTool.INDENT -> format(MarkdownAction.INDENT)
+
+            NoteTool.OUTDENT -> format(MarkdownAction.OUTDENT)
+
+            NoteTool.BOLD -> format(MarkdownAction.BOLD)
+
+            NoteTool.ITALIC -> format(MarkdownAction.ITALIC)
+
+            NoteTool.LINK -> format(MarkdownAction.LINK)
         }
+        undoing = tool == NoteTool.UNDO
+        changeNote { pad.text?.replace(edit.start, edit.end, edit.replacement) }
+        undoing = false
+        pad.setSelection(edit.selectionStart, edit.selectionEnd)
+    }
+
+    /** One undo step; a newline it brings wasn't typed, so it must not get a list marker. */
+    private fun changeNote(change: () -> Unit) {
+        noteHistory.split()
+        usingNoteTool = true
+        change()
+        usingNoteTool = false
+        noteHistory.split()
     }
 
     /**
@@ -875,7 +934,10 @@ class HomeFragment :
         prefs.scratchpadText = binding.scratchpad.text.toString()
         ScratchpadSync.sync(requireContext(), prefs, ifChanged)
         val synced = prefs.scratchpadText
-        if (synced != binding.scratchpad.text.toString()) binding.scratchpad.setText(synced)
+        if (synced != binding.scratchpad.text.toString()) {
+            binding.scratchpad.setText(synced)
+            noteHistory.clear()
+        }
     }
 
     private fun populateDateTime() {

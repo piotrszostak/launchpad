@@ -176,8 +176,22 @@
     <string name="scratchpad_accent">لون الروابط</string>
     <string name="accent_default">افتراضي</string>
     <string name="scratchpad_accent_preview">رابط في ملاحظتك</string>
-    <string name="format_done">تم</string>
     <string name="format_clear_done">مسح ✓</string>
+    <string name="format_undo">تراجع</string>
+    <string name="format_checkbox">مربع اختيار</string>
+    <string name="format_bullet">قائمة نقطية</string>
+    <string name="format_line_up">نقل السطر لأعلى</string>
+    <string name="format_line_down">نقل السطر لأسفل</string>
+    <string name="format_indent">زيادة المسافة البادئة</string>
+    <string name="format_outdent">تقليل المسافة البادئة</string>
+    <string name="format_delete_line">حذف السطر</string>
+    <string name="format_bold">غامق</string>
+    <string name="format_italic">مائل</string>
+    <string name="format_link">رابط</string>
+    <string name="toolbar_buttons">أزرار الشريط</string>
+    <string name="drag_to_reorder">اسحب لإعادة الترتيب</string>
+    <string name="move_up">نقل لأعلى</string>
+    <string name="move_down">نقل لأسفل</string>
     <string name="home_zone_height">ارتفاع منطقة الساعة والتطبيقات</string>
     <string name="home_zone_auto">تلقائي</string>
 </resources>

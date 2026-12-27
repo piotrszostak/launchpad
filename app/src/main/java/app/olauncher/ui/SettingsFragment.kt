@@ -22,6 +22,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.bundleOf
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import app.olauncher.BuildConfig
@@ -380,6 +381,10 @@ class SettingsFragment :
                 R.id.action_settingsFragment_to_clockAppearanceFragment
             )
 
+            R.id.toolbarButtons -> findNavController().navigate(
+                R.id.action_settingsFragment_to_noteToolsFragment
+            )
+
             // Applied when the home view is rebuilt on return, so no activity recreate needed.
             R.id.scratchpadSizeValue -> pick(
                 R.string.scratchpad_text_size,
@@ -550,6 +555,7 @@ class SettingsFragment :
         // Home button for recents feature disabled
         // binding.homeButtonRecents.setOnClickListener(this)
         binding.clockAppearance.setOnClickListener(this)
+        binding.toolbarButtons.setOnClickListener(this)
 
         binding.syncFolder.setOnClickListener(this)
         binding.backupScratchpad.setOnClickListener(this)
@@ -874,6 +880,7 @@ class SettingsFragment :
         binding.scratchpadAccent.text = String.format("#%06X", prefs.scratchpadAccent and 0xFFFFFF)
         binding.scratchpadAccent.setTextColor(prefs.scratchpadAccent)
         binding.formatToolbarToggle.isChecked = prefs.formatToolbar
+        binding.toolbarButtons.isVisible = prefs.formatToolbar
     }
 
     private fun populateRecentApps() {

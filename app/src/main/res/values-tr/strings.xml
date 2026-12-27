@@ -179,8 +179,22 @@
     <string name="scratchpad_accent">Bağlantı rengi</string>
     <string name="accent_default">Varsayılan</string>
     <string name="scratchpad_accent_preview">Notunuzdaki bir bağlantı</string>
-    <string name="format_done">Bitti</string>
     <string name="format_clear_done">Temizle ✓</string>
+    <string name="format_undo">Geri al</string>
+    <string name="format_checkbox">Onay kutusu</string>
+    <string name="format_bullet">Madde işaretli liste</string>
+    <string name="format_line_up">Satırı yukarı taşı</string>
+    <string name="format_line_down">Satırı aşağı taşı</string>
+    <string name="format_indent">Girintiyi artır</string>
+    <string name="format_outdent">Girintiyi azalt</string>
+    <string name="format_delete_line">Satırı sil</string>
+    <string name="format_bold">Kalın</string>
+    <string name="format_italic">İtalik</string>
+    <string name="format_link">Bağlantı</string>
+    <string name="toolbar_buttons">Çubuk düğmeleri</string>
+    <string name="drag_to_reorder">Sıralamak için sürükleyin</string>
+    <string name="move_up">Yukarı taşı</string>
+    <string name="move_down">Aşağı taşı</string>
     <string name="home_zone_height">Saat ve uygulama alanının yüksekliği</string>
     <string name="home_zone_auto">Otomatik</string>
 </resources><!-- Turkish -->

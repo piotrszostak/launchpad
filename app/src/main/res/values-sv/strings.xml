@@ -177,8 +177,22 @@
     <string name="scratchpad_accent">Länkfärg</string>
     <string name="accent_default">Standard</string>
     <string name="scratchpad_accent_preview">En länk i din anteckning</string>
-    <string name="format_done">Klar</string>
     <string name="format_clear_done">Rensa ✓</string>
+    <string name="format_undo">Ångra</string>
+    <string name="format_checkbox">Kryssruta</string>
+    <string name="format_bullet">Punktlista</string>
+    <string name="format_line_up">Flytta raden upp</string>
+    <string name="format_line_down">Flytta raden ned</string>
+    <string name="format_indent">Öka indraget</string>
+    <string name="format_outdent">Minska indraget</string>
+    <string name="format_delete_line">Ta bort raden</string>
+    <string name="format_bold">Fet</string>
+    <string name="format_italic">Kursiv</string>
+    <string name="format_link">Länk</string>
+    <string name="toolbar_buttons">Knappar i fältet</string>
+    <string name="drag_to_reorder">Dra för att ändra ordning</string>
+    <string name="move_up">Flytta upp</string>
+    <string name="move_down">Flytta ned</string>
     <string name="home_zone_height">Höjd på klocka och appar</string>
     <string name="home_zone_auto">Automatisk</string>
 </resources><!-- Swedish -->

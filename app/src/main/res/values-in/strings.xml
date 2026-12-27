@@ -177,8 +177,22 @@
     <string name="scratchpad_accent">Warna tautan</string>
     <string name="accent_default">Default</string>
     <string name="scratchpad_accent_preview">Tautan di catatan Anda</string>
-    <string name="format_done">Selesai</string>
     <string name="format_clear_done">Bersihkan ✓</string>
+    <string name="format_undo">Urungkan</string>
+    <string name="format_checkbox">Kotak centang</string>
+    <string name="format_bullet">Daftar berpoin</string>
+    <string name="format_line_up">Naikkan baris</string>
+    <string name="format_line_down">Turunkan baris</string>
+    <string name="format_indent">Tambah indentasi</string>
+    <string name="format_outdent">Kurangi indentasi</string>
+    <string name="format_delete_line">Hapus baris</string>
+    <string name="format_bold">Tebal</string>
+    <string name="format_italic">Miring</string>
+    <string name="format_link">Link</string>
+    <string name="toolbar_buttons">Tombol bilah</string>
+    <string name="drag_to_reorder">Tarik untuk mengurutkan</string>
+    <string name="move_up">Naikkan</string>
+    <string name="move_down">Turunkan</string>
     <string name="home_zone_height">Tinggi jam dan aplikasi</string>
     <string name="home_zone_auto">Otomatis</string>
 </resources><!-- Indonesian -->

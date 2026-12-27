@@ -179,8 +179,22 @@
     <string name="scratchpad_accent">Linkfarbe</string>
     <string name="accent_default">Standard</string>
     <string name="scratchpad_accent_preview">Ein Link in deiner Notiz</string>
-    <string name="format_done">Fertig</string>
     <string name="format_clear_done">Leeren ✓</string>
+    <string name="format_undo">Rückgängig</string>
+    <string name="format_checkbox">Kontrollkästchen</string>
+    <string name="format_bullet">Aufzählung</string>
+    <string name="format_line_up">Zeile nach oben</string>
+    <string name="format_line_down">Zeile nach unten</string>
+    <string name="format_indent">Einzug vergrößern</string>
+    <string name="format_outdent">Einzug verkleinern</string>
+    <string name="format_delete_line">Zeile löschen</string>
+    <string name="format_bold">Fett</string>
+    <string name="format_italic">Kursiv</string>
+    <string name="format_link">Link</string>
+    <string name="toolbar_buttons">Schaltflächen der Leiste</string>
+    <string name="drag_to_reorder">Zum Sortieren ziehen</string>
+    <string name="move_up">Nach oben</string>
+    <string name="move_down">Nach unten</string>
     <string name="home_zone_height">Höhe von Uhr und Apps</string>
     <string name="home_zone_auto">Automatisch</string>
 </resources>

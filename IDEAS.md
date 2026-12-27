@@ -6,7 +6,7 @@ Wynik wywiadu z właścicielem (Etap 2, 2026-12-27) i słabych miejsc z `ARCHITE
 |---|---|---|---|---|
 | 1 | Gest: ostatnie aplikacje | must | mała | nie |
 | 2 | Strefa aplikacji: wysokość i liczba | zrobione 2026-12-27 | średnia | nie |
-| 3 | Pasek nad klawiaturą od nowa | must | średnia/duża | nie |
+| 3 | Pasek nad klawiaturą od nowa | zrobione 2026-12-27 | średnia/duża | nie |
 | 7 | Jedna strona startowa i jeden scratchpad | zrobione 2026-12-27 | średnia | nie |
 | 4 | Synchronizacja: widoczne błędy, praca poza głównym wątkiem | później | średnia | nie |
 | 5 | Schowek z historią na pasku | później | średnia | nie |

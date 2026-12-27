@@ -180,8 +180,22 @@
     <string name="scratchpad_accent">Linkszín</string>
     <string name="accent_default">Alapértelmezett</string>
     <string name="scratchpad_accent_preview">Egy link a jegyzetedben</string>
-    <string name="format_done">Kész</string>
     <string name="format_clear_done">Törlés ✓</string>
+    <string name="format_undo">Visszavonás</string>
+    <string name="format_checkbox">Jelölőnégyzet</string>
+    <string name="format_bullet">Felsorolás</string>
+    <string name="format_line_up">Sor feljebb</string>
+    <string name="format_line_down">Sor lejjebb</string>
+    <string name="format_indent">Behúzás növelése</string>
+    <string name="format_outdent">Behúzás csökkentése</string>
+    <string name="format_delete_line">Sor törlése</string>
+    <string name="format_bold">Félkövér</string>
+    <string name="format_italic">Dőlt</string>
+    <string name="format_link">Link</string>
+    <string name="toolbar_buttons">Az eszköztár gombjai</string>
+    <string name="drag_to_reorder">Húzza az átrendezéshez</string>
+    <string name="move_up">Feljebb</string>
+    <string name="move_down">Lejjebb</string>
     <string name="home_zone_height">Az óra és az alkalmazások magassága</string>
     <string name="home_zone_auto">Automatikus</string>
 </resources><!-- Hungarian -->

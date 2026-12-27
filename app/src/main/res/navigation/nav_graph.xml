@@ -60,6 +60,13 @@
             app:exitAnim="@anim/fade_exit"
             app:popEnterAnim="@anim/fade_enter"
             app:popExitAnim="@anim/fade_exit" />
+        <action
+            android:id="@+id/action_settingsFragment_to_noteToolsFragment"
+            app:destination="@id/noteToolsFragment"
+            app:enterAnim="@anim/fade_enter"
+            app:exitAnim="@anim/fade_exit"
+            app:popEnterAnim="@anim/fade_enter"
+            app:popExitAnim="@anim/fade_exit" />
     </fragment>
 
     <fragment
@@ -67,5 +74,11 @@
         android:name="app.olauncher.ui.ClockAppearanceFragment"
         android:label="ClockAppearanceFragment"
         tools:layout="@layout/fragment_clock_appearance" />
+
+    <fragment
+        android:id="@+id/noteToolsFragment"
+        android:name="app.olauncher.ui.NoteToolsFragment"
+        android:label="NoteToolsFragment"
+        tools:layout="@layout/fragment_note_tools" />
 
 </navigation>

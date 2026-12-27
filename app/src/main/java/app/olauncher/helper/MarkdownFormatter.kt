@@ -1,6 +1,6 @@
 package app.olauncher.helper
 
-enum class MarkdownAction { BOLD, ITALIC, UNDERLINE, STRIKE, HIGHLIGHT, CODE, LINK, HEADING, BULLET, CHECKBOX, INDENT, OUTDENT }
+enum class MarkdownAction { BOLD, ITALIC, LINK, BULLET, CHECKBOX, INDENT, OUTDENT }
 
 data class MarkdownEdit(
     val start: Int,
@@ -33,10 +33,6 @@ object MarkdownFormatter {
         val (open, close) = when (action) {
             MarkdownAction.BOLD -> "**" to "**"
             MarkdownAction.ITALIC -> "*" to "*"
-            MarkdownAction.UNDERLINE -> "<u>" to "</u>"
-            MarkdownAction.STRIKE -> "~~" to "~~"
-            MarkdownAction.HIGHLIGHT -> "==" to "=="
-            MarkdownAction.CODE -> "`" to "`"
             else -> "" to ""
         }
         if (open.isNotEmpty()) {
@@ -60,9 +56,7 @@ object MarkdownFormatter {
             )
         }
 
-        val from = text.lastIndexOf('\n', start - 1) + 1
-        val lastSelected = if (end > start && text[end - 1] == '\n') end - 1 else end
-        val to = text.indexOf('\n', lastSelected).let { if (it < 0) text.length else it }
+        val (from, to) = lineBounds(text, start, end)
         val replacement = text.substring(from, to).split('\n').joinToString("\n") { line ->
             val indent = line.takeWhile { it == ' ' || it == '\t' }
             val body = line.substring(indent.length)
@@ -81,8 +75,6 @@ object MarkdownFormatter {
                 else -> {
                     val current = prefix.find(body)?.value.orEmpty()
                     val marker = when (action) {
-                        MarkdownAction.HEADING -> "# "
-
                         // Checkbox cycles: none -> [ ] -> [x] -> none, so items can be ticked while editing.
                         MarkdownAction.CHECKBOX -> when {
                             current.endsWith("[ ] ") -> "- [x] "
@@ -104,6 +96,53 @@ object MarkdownFormatter {
             return MarkdownEdit(from, to, replacement, cursor, cursor)
         }
         return MarkdownEdit(from, to, replacement, from, from + replacement.length)
+    }
+
+    /** Start of the first and end (without the newline) of the last line touched by the selection. */
+    private fun lineBounds(text: String, start: Int, end: Int): Pair<Int, Int> {
+        val from = text.lastIndexOf('\n', start - 1) + 1
+        val lastSelected = if (end > start && text[end - 1] == '\n') end - 1 else end
+        val to = text.indexOf('\n', lastSelected).let { if (it < 0) text.length else it }
+        return from to to
+    }
+
+    /** Swaps the selected lines with the line above or below; null when there is none. */
+    fun moveLines(text: String, start: Int, end: Int, up: Boolean): MarkdownEdit? {
+        val (from, to) = lineBounds(text, start, end)
+        val lines = text.substring(from, to)
+        if (up) {
+            if (from == 0) return null
+            val aboveFrom = text.lastIndexOf('\n', from - 2) + 1
+            val above = text.substring(aboveFrom, from - 1)
+            val shift = from - aboveFrom
+            return MarkdownEdit(aboveFrom, to, "$lines\n$above", start - shift, end - shift)
+        }
+        if (to == text.length) return null
+        val (_, belowTo) = lineBounds(text, to + 1, to + 1)
+        val below = text.substring(to + 1, belowTo)
+        val shift = below.length + 1
+        return MarkdownEdit(
+            from,
+            belowTo,
+            "$below\n$lines",
+            start + shift,
+            (end + shift).coerceAtMost(text.length)
+        )
+    }
+
+    /** Removes the selected lines; the cursor keeps its column in the line that takes their place. */
+    fun deleteLines(text: String, start: Int, end: Int): MarkdownEdit {
+        val (from, to) = lineBounds(text, start, end)
+        val column = start - from
+        if (to < text.length) {
+            val (_, nextTo) = lineBounds(text, to + 1, to + 1)
+            val cursor = from + column.coerceAtMost(nextTo - to - 1)
+            return MarkdownEdit(from, to + 1, "", cursor, cursor)
+        }
+        if (from == 0) return MarkdownEdit(0, to, "", 0, 0)
+        val aboveFrom = text.lastIndexOf('\n', from - 2) + 1
+        val cursor = aboveFrom + column.coerceAtMost(from - 1 - aboveFrom)
+        return MarkdownEdit(from - 1, to, "", cursor, cursor)
     }
 
     private val listItem = Regex("""^([ \t]*)([-+*] )(\[[ xX]] )?(.*)$""")

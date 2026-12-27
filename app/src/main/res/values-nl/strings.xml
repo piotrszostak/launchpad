@@ -179,8 +179,22 @@
     <string name="scratchpad_accent">Linkkleur</string>
     <string name="accent_default">Standaard</string>
     <string name="scratchpad_accent_preview">Een link in je notitie</string>
-    <string name="format_done">Klaar</string>
     <string name="format_clear_done">Wissen ✓</string>
+    <string name="format_undo">Ongedaan maken</string>
+    <string name="format_checkbox">Selectievakje</string>
+    <string name="format_bullet">Lijst met opsommingstekens</string>
+    <string name="format_line_up">Regel omhoog</string>
+    <string name="format_line_down">Regel omlaag</string>
+    <string name="format_indent">Meer inspringen</string>
+    <string name="format_outdent">Minder inspringen</string>
+    <string name="format_delete_line">Regel verwijderen</string>
+    <string name="format_bold">Vet</string>
+    <string name="format_italic">Cursief</string>
+    <string name="format_link">Link</string>
+    <string name="toolbar_buttons">Knoppen op de balk</string>
+    <string name="drag_to_reorder">Sleep om te sorteren</string>
+    <string name="move_up">Omhoog</string>
+    <string name="move_down">Omlaag</string>
     <string name="home_zone_height">Hoogte van klok en apps</string>
     <string name="home_zone_auto">Automatisch</string>
 </resources><!-- Dutch -->

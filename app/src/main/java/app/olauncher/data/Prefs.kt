@@ -560,6 +560,11 @@ class Prefs(context: Context) {
         get() = prefs.getInt("HOME_ZONE_PERCENT", 0)
         set(value) = prefs.edit { putInt("HOME_ZONE_PERCENT", value) }
 
+    /** Order and visibility of the note's toolbar buttons, see [app.olauncher.helper.NoteTools]. */
+    var noteTools: String
+        get() = prefs.getString("NOTE_TOOLS", "").toString()
+        set(value) = prefs.edit { putString("NOTE_TOOLS", value) }
+
     /** Everything except the note and sync folder, which live in their own prefs file. */
     val allSettings: Map<String, *> get() = prefs.all
 

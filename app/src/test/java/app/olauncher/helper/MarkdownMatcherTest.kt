@@ -147,19 +147,6 @@ class MarkdownMatcherTest {
         assertTrue(MarkdownMatcher.findMatches("<u>open\nclose</u>").isEmpty())
     }
 
-    @Test
-    fun `underline action toggles u tags`() {
-        val on = MarkdownFormatter.edit("word", 0, 4, MarkdownAction.UNDERLINE)
-        assertEquals("<u>word</u>", on.replacement)
-        val off = MarkdownFormatter.edit(
-            "<u>word</u>",
-            on.selectionStart,
-            on.selectionEnd,
-            MarkdownAction.UNDERLINE
-        )
-        assertEquals(MarkdownEdit(0, 11, "word", 0, 4), off)
-    }
-
     private fun MarkdownMatch.Inline.text(source: String) =
         source.substring(content.start, content.end)
 

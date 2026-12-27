@@ -177,8 +177,22 @@
     <string name="scratchpad_accent">Boja poveznica</string>
     <string name="accent_default">Zadano</string>
     <string name="scratchpad_accent_preview">Poveznica u vašoj bilješci</string>
-    <string name="format_done">Gotovo</string>
     <string name="format_clear_done">Očisti ✓</string>
+    <string name="format_undo">Poništi</string>
+    <string name="format_checkbox">Potvrdni okvir</string>
+    <string name="format_bullet">Popis s oznakama</string>
+    <string name="format_line_up">Pomakni redak gore</string>
+    <string name="format_line_down">Pomakni redak dolje</string>
+    <string name="format_indent">Povećaj uvlaku</string>
+    <string name="format_outdent">Smanji uvlaku</string>
+    <string name="format_delete_line">Izbriši redak</string>
+    <string name="format_bold">Podebljano</string>
+    <string name="format_italic">Kurziv</string>
+    <string name="format_link">Veza</string>
+    <string name="toolbar_buttons">Gumbi trake</string>
+    <string name="drag_to_reorder">Povucite za promjenu redoslijeda</string>
+    <string name="move_up">Pomakni gore</string>
+    <string name="move_down">Pomakni dolje</string>
     <string name="home_zone_height">Visina sata i aplikacija</string>
     <string name="home_zone_auto">Automatski</string>
 </resources><!-- Croatian -->

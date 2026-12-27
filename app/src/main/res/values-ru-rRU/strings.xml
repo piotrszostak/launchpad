@@ -179,8 +179,22 @@
     <string name="scratchpad_accent">Цвет ссылок</string>
     <string name="accent_default">По умолчанию</string>
     <string name="scratchpad_accent_preview">Ссылка в вашей заметке</string>
-    <string name="format_done">Готово</string>
     <string name="format_clear_done">Очистить ✓</string>
+    <string name="format_undo">Отменить</string>
+    <string name="format_checkbox">Флажок</string>
+    <string name="format_bullet">Маркированный список</string>
+    <string name="format_line_up">Строку вверх</string>
+    <string name="format_line_down">Строку вниз</string>
+    <string name="format_indent">Увеличить отступ</string>
+    <string name="format_outdent">Уменьшить отступ</string>
+    <string name="format_delete_line">Удалить строку</string>
+    <string name="format_bold">Полужирный</string>
+    <string name="format_italic">Курсив</string>
+    <string name="format_link">Ссылка</string>
+    <string name="toolbar_buttons">Кнопки панели</string>
+    <string name="drag_to_reorder">Перетащите, чтобы изменить порядок</string>
+    <string name="move_up">Вверх</string>
+    <string name="move_down">Вниз</string>
     <string name="home_zone_height">Высота часов и приложений</string>
     <string name="home_zone_auto">Автоматически</string>
 </resources><!-- Russian -->

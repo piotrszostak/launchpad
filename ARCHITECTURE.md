@@ -18,16 +18,17 @@ Jeden moduł Gradle, jedna aktywność, cztery ekrany (fragmenty) i układy XML.
 ```
 MainActivity (nav_graph.xml)
 └─ HomeFragment ── przesunięcie w górę ──> AppDrawerFragment
-        └──────── przytrzymanie ─────────> SettingsFragment ──> ClockAppearanceFragment
+        └──────── przytrzymanie ─────────> SettingsFragment ──> ClockAppearanceFragment, NoteToolsFragment
                                                    └──────────> AppDrawerFragment (ukryte, wybór aplikacji)
 ```
 
 | Ekran | Plik (linie) | Co robi |
 |---|---|---|
-| Główny | `ui/HomeFragment.kt` (1410) | notatka, zegar, data, bateria, czas ekranu, widżet, do 14 aplikacji (dopasowanie do wysokości: `helper/HomeGrid.kt`), gesty, pasek formatowania |
+| Główny | `ui/HomeFragment.kt` (1410) | notatka, zegar, data, bateria, czas ekranu, widżet, do 14 aplikacji (dopasowanie do wysokości: `helper/HomeGrid.kt`), gesty, pasek nad klawiaturą (przyciski: `helper/NoteTools.kt`, cofanie: `helper/NoteHistory.kt`) |
 | Lista aplikacji | `ui/AppDrawerFragment.kt` (536), `AppDrawerAdapter.kt` (449) | wyszukiwanie, uruchamianie, zmiana nazwy, ukrywanie, odinstalowanie, wybór aplikacji do miejsca lub gestu |
 | Ustawienia | `ui/SettingsFragment.kt` (1036) | wszystkie opcje, kopia i przywracanie, folder synchronizacji, widżet |
 | Wygląd zegara | `ui/ClockAppearanceFragment.kt` (187) | font, rozmiar, odstępy i format zegara oraz daty |
+| Przyciski paska | `ui/NoteToolsFragment.kt` | włączanie i kolejność przycisków paska nad klawiaturą |
 
 - Lista aplikacji służy też do wybierania. Tryb podaje liczba `FLAG` w argumentach (`data/Constants.kt`): 100 uruchamianie, 101 ukryte, 1–8 i 209–215 miejsca na ekranie głównym, 11–15 gesty, zegar, kalendarz, czas ekranu.
 - `MainActivity.backToHomeScreen()` wraca na ekran główny przy każdym wyjściu z aplikacji. Wyjątki: `isPickingDocument` (wybór pliku, folderu, widżetu) i `isPrivateSpaceToggling`.

@@ -179,8 +179,22 @@
     <string name="scratchpad_accent">リンクの色</string>
     <string name="accent_default">デフォルト</string>
     <string name="scratchpad_accent_preview">メモ内のリンク</string>
-    <string name="format_done">完了</string>
     <string name="format_clear_done">クリア ✓</string>
+    <string name="format_undo">元に戻す</string>
+    <string name="format_checkbox">チェックボックス</string>
+    <string name="format_bullet">箇条書き</string>
+    <string name="format_line_up">行を上へ移動</string>
+    <string name="format_line_down">行を下へ移動</string>
+    <string name="format_indent">インデントを増やす</string>
+    <string name="format_outdent">インデントを減らす</string>
+    <string name="format_delete_line">行を削除</string>
+    <string name="format_bold">太字</string>
+    <string name="format_italic">斜体</string>
+    <string name="format_link">リンク</string>
+    <string name="toolbar_buttons">ツールバーのボタン</string>
+    <string name="drag_to_reorder">ドラッグして並べ替え</string>
+    <string name="move_up">上へ移動</string>
+    <string name="move_down">下へ移動</string>
     <string name="home_zone_height">時計とアプリの高さ</string>
     <string name="home_zone_auto">自動</string>
 </resources> <!-- Japanese -->

@@ -86,9 +86,6 @@
         <error line="99" column="17" source="standard:property-naming" />
         <error line="329" column="5" source="standard:kdoc" />
     </file>
-    <file name="app/src/main/java/app/olauncher/helper/MarkdownFormatter.kt">
-        <error line="3" column="100" source="standard:max-line-length" />
-    </file>
     <file name="app/src/main/java/app/olauncher/helper/ScratchpadSync.kt">
         <error line="5" column="1" source="standard:no-wildcard-imports" />
     </file>
@@ -108,19 +105,19 @@
         <error line="174" column="29" source="standard:mixed-condition-operators" />
     </file>
     <file name="app/src/main/java/app/olauncher/ui/SettingsFragment.kt">
-        <error line="541" column="101" source="standard:max-line-length" />
-        <error line="543" column="101" source="standard:max-line-length" />
-        <error line="544" column="101" source="standard:max-line-length" />
-        <error line="545" column="101" source="standard:max-line-length" />
         <error line="546" column="101" source="standard:max-line-length" />
-        <error line="588" column="101" source="standard:max-line-length" />
-        <error line="598" column="101" source="standard:max-line-length" />
+        <error line="548" column="101" source="standard:max-line-length" />
+        <error line="549" column="101" source="standard:max-line-length" />
+        <error line="550" column="101" source="standard:max-line-length" />
+        <error line="551" column="101" source="standard:max-line-length" />
+        <error line="594" column="101" source="standard:max-line-length" />
+        <error line="604" column="101" source="standard:max-line-length" />
     </file>
     <file name="app/src/test/java/app/olauncher/helper/BackupTest.kt">
         <error line="26" column="101" source="standard:max-line-length" />
     </file>
     <file name="app/src/test/java/app/olauncher/helper/MarkdownMatcherTest.kt">
-        <error line="252" column="101" source="standard:max-line-length" />
-        <error line="287" column="101" source="standard:max-line-length" />
+        <error line="239" column="101" source="standard:max-line-length" />
+        <error line="274" column="101" source="standard:max-line-length" />
     </file>
 </baseline>

@@ -179,8 +179,22 @@
     <string name="scratchpad_accent">Colore dei link</string>
     <string name="accent_default">Predefinito</string>
     <string name="scratchpad_accent_preview">Un link nella tua nota</string>
-    <string name="format_done">Fatto</string>
     <string name="format_clear_done">Cancella ✓</string>
+    <string name="format_undo">Annulla</string>
+    <string name="format_checkbox">Casella di controllo</string>
+    <string name="format_bullet">Elenco puntato</string>
+    <string name="format_line_up">Sposta riga su</string>
+    <string name="format_line_down">Sposta riga giù</string>
+    <string name="format_indent">Aumenta rientro</string>
+    <string name="format_outdent">Riduci rientro</string>
+    <string name="format_delete_line">Elimina riga</string>
+    <string name="format_bold">Grassetto</string>
+    <string name="format_italic">Corsivo</string>
+    <string name="format_link">Link</string>
+    <string name="toolbar_buttons">Pulsanti della barra</string>
+    <string name="drag_to_reorder">Trascina per riordinare</string>
+    <string name="move_up">Sposta su</string>
+    <string name="move_down">Sposta giù</string>
     <string name="home_zone_height">Altezza di orologio e app</string>
     <string name="home_zone_auto">Automatica</string>
 </resources><!-- Italian -->

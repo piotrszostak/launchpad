@@ -382,6 +382,11 @@
                         style="@style/SettingsSwitch" />
                 </LinearLayout>
 
+                <TextView
+                    android:id="@+id/toolbarButtons"
+                    style="@style/SettingsAction"
+                    android:text="@string/toolbar_buttons" />
+
                 <LinearLayout style="@style/SettingsRow">
 
                     <TextView

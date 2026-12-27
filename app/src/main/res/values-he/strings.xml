@@ -174,8 +174,22 @@
     <string name="scratchpad_accent">צבע הקישורים</string>
     <string name="accent_default">ברירת מחדל</string>
     <string name="scratchpad_accent_preview">קישור בהערה שלך</string>
-    <string name="format_done">סיום</string>
     <string name="format_clear_done">ניקוי ✓</string>
+    <string name="format_undo">ביטול</string>
+    <string name="format_checkbox">תיבת סימון</string>
+    <string name="format_bullet">רשימת תבליטים</string>
+    <string name="format_line_up">הזזת השורה למעלה</string>
+    <string name="format_line_down">הזזת השורה למטה</string>
+    <string name="format_indent">הגדלת הזחה</string>
+    <string name="format_outdent">הקטנת הזחה</string>
+    <string name="format_delete_line">מחיקת שורה</string>
+    <string name="format_bold">מודגש</string>
+    <string name="format_italic">נטוי</string>
+    <string name="format_link">קישור</string>
+    <string name="toolbar_buttons">לחצני הסרגל</string>
+    <string name="drag_to_reorder">יש לגרור כדי לשנות סדר</string>
+    <string name="move_up">הזזה למעלה</string>
+    <string name="move_down">הזזה למטה</string>
     <string name="home_zone_height">גובה אזור השעון והאפליקציות</string>
     <string name="home_zone_auto">אוטומטי</string>
 </resources>

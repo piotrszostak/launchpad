@@ -21,7 +21,7 @@ It's for anyone who keeps a shopping list, a phone number, or today's three task
 - **Tickable to-dos** — write `- [ ]`, tap to tick it.
 - **Tappable** — web links, emails, `+421…` phone numbers, and `intent://` links that launch an app straight from the note.
 - **Sized by hand** — pinch to zoom the text, or pick font, size, line spacing and accent colour in Settings.
-- **Optional toolbar** — formatting buttons above the keyboard, off by default.
+- **Optional toolbar** — undo, line and formatting buttons above the keyboard, off by default; pick and reorder them in settings.
 
 ### The apps
 

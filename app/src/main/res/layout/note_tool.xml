@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One button of the note's toolbar; HomeFragment sets the icon and description -->
+<ImageButton xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/ScratchpadTool"
+    tools:ignore="ContentDescription" />

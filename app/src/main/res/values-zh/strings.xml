@@ -180,8 +180,22 @@
     <string name="scratchpad_accent">链接颜色</string>
     <string name="accent_default">默认</string>
     <string name="scratchpad_accent_preview">便签中的一个链接</string>
-    <string name="format_done">完成</string>
     <string name="format_clear_done">清除 ✓</string>
+    <string name="format_undo">撤消</string>
+    <string name="format_checkbox">复选框</string>
+    <string name="format_bullet">项目符号列表</string>
+    <string name="format_line_up">上移一行</string>
+    <string name="format_line_down">下移一行</string>
+    <string name="format_indent">增加缩进</string>
+    <string name="format_outdent">减少缩进</string>
+    <string name="format_delete_line">删除行</string>
+    <string name="format_bold">粗体</string>
+    <string name="format_italic">斜体</string>
+    <string name="format_link">链接</string>
+    <string name="toolbar_buttons">工具栏按钮</string>
+    <string name="drag_to_reorder">拖动以重新排序</string>
+    <string name="move_up">上移</string>
+    <string name="move_down">下移</string>
     <string name="home_zone_height">时钟和应用区域高度</string>
     <string name="home_zone_auto">自动</string>
 </resources><!-- Chinese -->

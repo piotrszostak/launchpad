@@ -178,8 +178,22 @@
     <string name="scratchpad_accent">Kolor linków</string>
     <string name="accent_default">Domyślny</string>
     <string name="scratchpad_accent_preview">Link w Twojej notatce</string>
-    <string name="format_done">Gotowe</string>
     <string name="format_clear_done">Wyczyść ✓</string>
+    <string name="format_undo">Cofnij</string>
+    <string name="format_checkbox">Pole wyboru</string>
+    <string name="format_bullet">Lista</string>
+    <string name="format_line_up">Wiersz w górę</string>
+    <string name="format_line_down">Wiersz w dół</string>
+    <string name="format_indent">Zwiększ wcięcie</string>
+    <string name="format_outdent">Zmniejsz wcięcie</string>
+    <string name="format_delete_line">Usuń wiersz</string>
+    <string name="format_bold">Pogrubienie</string>
+    <string name="format_italic">Kursywa</string>
+    <string name="format_link">Link</string>
+    <string name="toolbar_buttons">Przyciski paska</string>
+    <string name="drag_to_reorder">Przeciągnij, aby zmienić kolejność</string>
+    <string name="move_up">Przesuń w górę</string>
+    <string name="move_down">Przesuń w dół</string>
     <string name="home_zone_height">Wysokość strefy aplikacji</string>
     <string name="home_zone_auto">Automatycznie</string>
 </resources><!-- Polish -->
