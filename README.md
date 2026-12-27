@@ -1,72 +1,47 @@
 # launchpad
 
-Prywatny, minimalistyczny launcher na Androida z notatką zawsze widoczną na ekranie głównym.
+A minimal Android launcher with a note that is always open on your home screen.
 
-To **zmodyfikowany, nieoficjalny fork** [Scratchpad Launchera](https://github.com/mstcgalis/scratchpad-launcher) (Daniel Gális), który sam jest forkiem [Olaunchera](https://github.com/tanujnotes/Olauncher) (tanujnotes). Nie jest powiązany z ich autorami ani przez nich wspierany. Szczegóły: [Pochodzenie i podziękowania](#pochodzenie-i-podziękowania).
+Write something down without opening an app. Your most-used apps sit below the note, as names instead of icons.
 
-Poniższy opis funkcji pochodzi ze Scratchpad Launchera (po angielsku) i odpowiada stanowi, od którego zaczął się fork.
-
-## Why
-
-Sometimes you just want to write something down and have it always visible, without opening any app. This is a fork of [Olauncher](https://github.com/tanujnotes/Olauncher), a minimal, ad-free Android launcher, with the app grid cut down and a persistent scratchpad put in its place.
-
-It's for anyone who keeps a shopping list, a phone number, or today's three tasks in their head because opening a notes app feels like too much.
+launchpad is an unofficial, modified fork of [Scratchpad Launcher](https://github.com/mstcgalis/scratchpad-launcher), which is itself a fork of [Olauncher](https://github.com/tanujnotes/Olauncher). It is not affiliated with or endorsed by either project.
 
 ## Features
 
-### The note
-
-- **Always open** — unlock and start typing. Saved as you type, survives reboots.
-- **Markdown that hides itself** — `# headings`, `**bold**`, `*italic*`, `<u>underline</u>`, `~~strike~~`, `==highlight==`, `` `code` ``, `[links](url)`, nested `- lists`, `#tags`, `@mentions`. The marks stay hidden until you tap to edit.
-- **Tickable to-dos** — write `- [ ]`, tap to tick it.
-- **Tappable** — web links, emails, `+421…` phone numbers, and `intent://` links that launch an app straight from the note.
-- **Sized by hand** — pinch to zoom the text, or pick font, size, line spacing and accent colour in Settings.
-- **Optional toolbar** — undo, line and formatting buttons above the keyboard, off by default; pick and reorder them in settings.
-
-### The apps
-
-- **Type to launch** — swipe up, type a few letters, the app opens as soon as one match is left.
-- **Small, fixed list** — a handful of apps, names not icons. Rename, hide, align, set columns and spacing.
-- **Gestures** — double tap to lock · swipe left/right to open two apps · swipe down for notifications or search.
-- **Multi-profile** — works with dual apps, work profile and private space.
-
-### The look
-
-- **Clock and date** — their own fonts and sizes, at the top or hidden; optional screen-time counter.
-- **Easy to read** — separate sizes for the note and the launcher, white text on a dark background, any home text colour.
-- **Any wallpaper** — optional wallpaper dim keeps the note legible over busy backgrounds.
-- **E-ink friendly** — e-reader screens are detected and animations dropped.
-
-### Your data
-
-- **Local by default** — the note lives in app storage, outside Android's cloud backup. Nothing leaves unless you say so.
-- **Sync as `scratchpad.md`** — point it at a folder (Obsidian vault, Syncthing dir) and it stays in sync both ways. [Details](#backup-and-restore).
-- **One-file backup** — note, apps and settings out to a file you choose, and back in again.
+- **Always-open note** with live Markdown, tickable to-dos and tappable links
+- **Editing toolbar** above the keyboard, optional, with buttons you pick and reorder
+- **Up to 14 apps** on the home screen, in one or two columns, with adjustable height
+- **Type to launch**: swipe up, type a few letters, and the app opens when one match is left
+- **Gestures** for recent apps, notifications, search and screen lock
+- **Folder sync** of the note as `scratchpad.md`, for example with Syncthing or Obsidian
+- **One-file backup** of the note, apps and settings
+- **Work profile, dual apps and private space** support
 
 ## Privacy
 
-No accounts, no analytics, no ads, and no network calls except links you tap yourself. Scratchpad text is stored locally in its own preferences file and excluded from Android auto-backup, so it never leaves the device unless you turn on folder sync yourself.
+No accounts, ads or analytics. The app does not request internet permission; links and web searches open in your browser. The note stays on your device and out of Android's cloud backup, unless you turn on folder sync or export a backup yourself.
 
-The optional accessibility service is used only for double-tap-to-lock. It's off by default and collects nothing.
+The accessibility service is optional and off by default. It is used only to lock the screen with a double tap and to open recent apps with a swipe.
 
-## Development
+## Build
 
-Single Gradle module, built with [`just`](https://github.com/casey/just): `just build`, `just test`, `just lint`, `just run` (install on a connected device).
+Requires Android 7.0 or newer to run, and JDK 21 and the Android SDK to build:
 
-## Backup and restore
+```sh
+./gradlew assembleDebug
+```
 
-- **One-off file**: **Settings → Back up** saves everything to a file of your choosing (default `scratchpad-launcher-backup.json`): the note, home apps and their renames, hidden apps, drawer renames and all settings. **Restore** loads such a file (up to 1 MB) after asking you to confirm, replacing all of it. A plain text file (such as a copy of `scratchpad.md`) replaces just the note. From an older backup with several note pages only the first one is restored. The sync folder is not included, since its permission is tied to the device.
-- **Continuous**: **Settings → Sync folder** keeps the note in `scratchpad.md` in a folder, updated when you leave the launcher, and picks up edits made from outside (Syncthing, Obsidian, etc.) within a few seconds. If both sides changed the note, the phone's text stays and the new lines from the file are added below it. Clearing the note clears it on both sides. Long-press to stop syncing.
+The APK is saved to `app/build/outputs/apk/debug/app-debug.apk`. Development notes in this repository are in Polish.
 
-## Pochodzenie i podziękowania
+## Credits
 
-- [Olauncher](https://github.com/tanujnotes/Olauncher), autor [tanujnotes](https://github.com/tanujnotes): podstawa launchera (Scratchpad bazuje na wersji 6.7.19).
-- [Scratchpad Launcher](https://github.com/mstcgalis/scratchpad-launcher), autor Daniel Gális: notatka na ekranie głównym i wszystko, co wokół niej powstało.
+- [Olauncher](https://github.com/tanujnotes/Olauncher) by tanujnotes: the launcher everything here is built on
+- [Scratchpad Launcher](https://github.com/mstcgalis/scratchpad-launcher) by Daniel Gális: the note on the home screen and the features around it
 
-Dziękuję obu autorom. launchpad jest zmodyfikowaną wersją Scratchpad Launchera 2026.12.3, od commita [`8e50298`](https://github.com/mstcgalis/scratchpad-launcher/commit/8e502984c6bcf032cf05fb8b5e6fe8217b0edac4) z 23.12.2026. Zmiany od 25.12.2026 są w historii gita, po tagu `baseline`.
+launchpad is based on Scratchpad Launcher 2026.12.3, commit [`8e50298`](https://github.com/mstcgalis/scratchpad-launcher/commit/8e502984c6bcf032cf05fb8b5e6fe8217b0edac4) of 23 December 2026. It has been modified since 25 December 2026; the changes are in the git history.
 
-## Licencja
+## License
 
-[GNU GPLv3](LICENSE), tak jak Olauncher i Scratchpad Launcher.
+[GPL-3.0](LICENSE), the same as both original projects.
 
-Fonty zegara (Space Grotesk, Fraunces, Fredoka, Caveat) należą do ich autorów i są na licencji [SIL Open Font License 1.1](https://openfontlicense.org). Źródła grafik: [docs/zrodla-grafik.md](docs/zrodla-grafik.md).
+The clock fonts (Space Grotesk, Fraunces, Fredoka, Caveat) are licensed under the [SIL Open Font License 1.1](https://openfontlicense.org). Icon sources are listed in [docs/zrodla-grafik.md](docs/zrodla-grafik.md).

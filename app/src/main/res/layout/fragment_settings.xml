@@ -492,6 +492,13 @@
                 android:textSize="12sp"
                 tools:text="launchpad 2026.10.0" />
 
+            <TextView
+                style="@style/SettingsSummary"
+                android:gravity="center"
+                android:maxLines="3"
+                android:text="@string/fork_notice"
+                android:textSize="12sp" />
+
         </LinearLayout>
 
     </ScrollView>

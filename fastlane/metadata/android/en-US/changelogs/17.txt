@@ -1,1 +1,0 @@
-- build: reproducible release for F-Droid (disable ArtProfile, sign with apksigner 34)

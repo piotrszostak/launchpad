@@ -33,11 +33,15 @@ android {
         }
         // Stały klucz debug w projekcie (poza gitem): w sandboksie ~/.android jest niewidoczny i klucz powstawałby
         // przy każdym budowaniu od nowa, a APK z innym kluczem nie zainstaluje się jako aktualizacja.
+        // Bez tego pliku (świeży klon) zostaje domyślny klucz debug Androida.
         debug {
-            storeFile rootProject.file("debug.keystore")
-            storePassword "android"
-            keyAlias "androiddebugkey"
-            keyPassword "android"
+            def projectKeystore = rootProject.file("debug.keystore")
+            if (projectKeystore.exists()) {
+                storeFile projectKeystore
+                storePassword "android"
+                keyAlias "androiddebugkey"
+                keyPassword "android"
+            }
         }
     }
 
