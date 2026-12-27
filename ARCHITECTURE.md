@@ -89,7 +89,7 @@ Porównanie kodu `79ceb6d` (Olauncher) z `8e50298`; historie gita nie są połą
 
 - **Usunięte:** codzienna tapeta (z WorkManagerem oraz uprawnieniami `INTERNET` i `SET_WALLPAPER`), promocja wersji Pro, prośby o ocenę, udostępnienie i wsparcie, linki do innych aplikacji i sieci społecznościowych autora.
 - **Uproszczone:** liczenie czasu ekranu (jeden plik zamiast czterech).
-- **Dodane:** notatka z Markdownem, strony (usunięte w forku), synchronizacja, kopia do pliku, widżet (usunięty w forku), ostatnio używane aplikacje, ikony, wygląd zegara, układ 1–3 kolumn (w forku 1–2), kategorie emoji.
+- **Dodane:** notatka z Markdownem, strony (usunięte w forku), synchronizacja, kopia do pliku, widżet (usunięty w forku), ostatnio używane aplikacje, ikony, wygląd zegara, układ 1–3 kolumn (w forku 1–2), kategorie emoji (usunięte w forku).
 - „Przycisk ekranu głównego pokazuje ostatnie aplikacje” był wyłączony już w Olauncherze; został zakomentowany kod.
 
 ## Testy

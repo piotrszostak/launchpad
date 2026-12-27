@@ -156,7 +156,6 @@
     <string name="home_columns">أعمدة تطبيقات الشاشة الرئيسية</string>
     <string name="date_time_top">الساعة في الأعلى</string>
     <string name="wallpaper_dim">تعتيم الخلفية</string>
-    <string name="emoji_categories">فئات الرموز التعبيرية في قائمة التطبيقات</string>
     <string name="sink">إنزال</string>
     <string name="raise">رفع</string>
     <string name="restricted_settings_hint">إذا كان المفتاح باهتًا (Android 13+): افتح معلومات التطبيق ← ⋮ ← السماح بالإعدادات المقيّدة، ثم حاول مرة أخرى.</string>

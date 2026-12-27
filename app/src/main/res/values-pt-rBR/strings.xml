@@ -159,7 +159,6 @@
     <string name="home_columns">Colunas dos apps da tela inicial</string>
     <string name="date_time_top">Relógio no topo</string>
     <string name="wallpaper_dim">Escurecer o plano de fundo</string>
-    <string name="emoji_categories">Categorias de emoji na gaveta de apps</string>
     <string name="sink">Descer</string>
     <string name="raise">Subir</string>
     <string name="restricted_settings_hint">Se o botão estiver esmaecido (Android 13+): abra Informações do app → ⋮ → Permitir configurações restritas e tente novamente.</string>

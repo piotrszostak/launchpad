@@ -160,7 +160,6 @@
     <string name="home_columns">Kezdőképernyő-alkalmazások oszlopai</string>
     <string name="date_time_top">Óra felül</string>
     <string name="wallpaper_dim">Háttérkép tompítása</string>
-    <string name="emoji_categories">Emoji kategóriák az alkalmazáslistában</string>
     <string name="sink">Le</string>
     <string name="raise">Fel</string>
     <string name="restricted_settings_hint">Ha a kapcsoló szürke (Android 13+): nyisd meg az Alkalmazásinfót → ⋮ → Korlátozott beállítások engedélyezése, majd próbáld újra.</string>

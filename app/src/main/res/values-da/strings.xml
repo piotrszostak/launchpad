@@ -181,7 +181,6 @@
     <string name="home_columns">Kolonner for startapps</string>
     <string name="date_time_top">Ur øverst</string>
     <string name="wallpaper_dim">Dæmp baggrund</string>
-    <string name="emoji_categories">Emoji-kategorier i applisten</string>
     <string name="sink">Ned</string>
     <string name="raise">Op</string>
     <string name="restricted_settings_hint">Hvis kontakten er nedtonet (Android 13+): Åbn Appinfo → ⋮ → Tillad begrænsede indstillinger, og prøv igen.</string>

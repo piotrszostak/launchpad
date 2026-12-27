@@ -158,7 +158,6 @@
     <string name="home_columns">Kolumny aplikacji ekranu głównego</string>
     <string name="date_time_top">Zegar na górze</string>
     <string name="wallpaper_dim">Przyciemnij tapetę</string>
-    <string name="emoji_categories">Kategorie emoji w liście aplikacji</string>
     <string name="sink">W dół</string>
     <string name="raise">W górę</string>
     <string name="restricted_settings_hint">Jeśli przełącznik jest wyszarzony (Android 13+): otwórz Informacje o aplikacji → ⋮ → Zezwól na ustawienia z ograniczonym dostępem i spróbuj ponownie.</string>

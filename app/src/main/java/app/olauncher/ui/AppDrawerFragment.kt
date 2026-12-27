@@ -1,7 +1,6 @@
 package app.olauncher.ui
 
 import android.content.Context
-import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.os.Process
@@ -14,10 +13,6 @@ import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.InputMethodManager
 import android.widget.TextView
 import androidx.appcompat.widget.SearchView
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsAnimationCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -29,9 +24,7 @@ import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.FragmentAppDrawerBinding
-import app.olauncher.helper.AppCategories
 import app.olauncher.helper.deletePinnedShortcut
-import app.olauncher.helper.dpToPx
 import app.olauncher.helper.hideKeyboard
 import app.olauncher.helper.isEinkDisplay
 import app.olauncher.helper.isSystemAnimationsDisabled
@@ -94,37 +87,6 @@ class AppDrawerFragment : BaseFragment() {
         initAdapter()
         initObservers()
         initClickListeners()
-        initCategoryRow()
-    }
-
-    /** Like the note's format toolbar: riding the keyboard's top edge (thumb reach). */
-    private fun initCategoryRow() {
-        val row = binding.categoryRow
-        row.setBackgroundColor(Color.BLACK)
-        fun follow(insets: WindowInsetsCompat) {
-            val bottom = insets.getInsets(
-                WindowInsetsCompat.Type.ime() or WindowInsetsCompat.Type.navigationBars()
-            ).bottom
-            val rowBottom =
-                IntArray(2).also { binding.root.getLocationInWindow(it) }[1] + row.bottom
-            row.translationY = (row.rootView.height - bottom - rowBottom).coerceAtMost(0).toFloat()
-        }
-        ViewCompat.setWindowInsetsAnimationCallback(
-            binding.root,
-            object : WindowInsetsAnimationCompat.Callback(DISPATCH_MODE_CONTINUE_ON_SUBTREE) {
-                override fun onProgress(
-                    insets: WindowInsetsCompat,
-                    runningAnimations: List<WindowInsetsAnimationCompat>
-                ): WindowInsetsCompat {
-                    follow(insets)
-                    return insets
-                }
-            }
-        )
-        ViewCompat.setOnApplyWindowInsetsListener(row) { _, insets ->
-            follow(insets)
-            insets
-        }
     }
 
     private fun initViews() {
@@ -394,44 +356,6 @@ class AppDrawerFragment : BaseFragment() {
         // A list refresh must not auto-launch: a stale one-match query would relaunch the app on every return (upstream #654/#766)
         adapter.allowAutoLaunch = false
         adapter.filter.filter(binding.search.query)
-        updateCategoryRow(apps)
-    }
-
-    // One chip per emoji that starts an app name; tap filters, tap again clears
-    private fun updateCategoryRow(apps: List<AppModel>) {
-        val categories = if (prefs.drawerCategories && flag == Constants.FLAG_LAUNCH_APP) {
-            AppCategories.all(apps.map { it.appLabel })
-        } else {
-            emptyList()
-        }
-        binding.categoryRow.isVisible = categories.isNotEmpty()
-        binding.categoryRow.post {
-            if (_binding !=
-                null
-            ) {
-                ViewCompat.requestApplyInsets(binding.categoryRow)
-            }
-        }
-        if (adapter.category !in categories) adapter.category = null
-        binding.categoryChips.removeAllViews()
-        categories.forEach { emoji ->
-            val chip = TextView(requireContext()).apply {
-                text = emoji
-                textSize = 20f
-                gravity = android.view.Gravity.CENTER
-                minWidth = 48.dpToPx()
-                height = 48.dpToPx()
-                setPadding(12.dpToPx(), 0, 12.dpToPx(), 0)
-                setTextColor(Color.WHITE)
-                alpha = if (adapter.category == null || adapter.category == emoji) 1f else 0.4f
-                setOnClickListener {
-                    adapter.category = if (adapter.category == emoji) null else emoji
-                    adapter.filter.filter(binding.search.query)
-                    updateCategoryRow(apps)
-                }
-            }
-            binding.categoryChips.addView(chip)
-        }
     }
 
     private fun initClickListeners() {

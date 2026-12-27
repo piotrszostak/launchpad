@@ -438,11 +438,6 @@ class SettingsFragment :
                 populateLayoutSettings()
             }
 
-            R.id.drawerCategories -> {
-                prefs.drawerCategories = !prefs.drawerCategories
-                populateLayoutSettings()
-            }
-
             R.id.swipeLeftApp -> pickSwipeAction(isLeft = true)
 
             R.id.swipeRightApp -> pickSwipeAction(isLeft = false)
@@ -518,7 +513,7 @@ class SettingsFragment :
             binding.dateTime, binding.swipeLeftApp, binding.swipeRightApp, binding.swipeDownAction,
             binding.textSizeValue, binding.scratchpadSizeValue, binding.scratchpadLineSpacing, binding.textColour, binding.appIcons,
             binding.recentApps, binding.appSpacingValue, binding.appTextScaleValue, binding.homeBottomMarginValue,
-            binding.homeColumnsValue, binding.wallpaperDimValue, binding.dateTimeTop, binding.drawerCategories
+            binding.homeColumnsValue, binding.wallpaperDimValue, binding.dateTimeTop
         ).forEach { v -> (v.parent as View).setOnClickListener { onClick(v) } }
         listOf(binding.alignment, binding.swipeLeftApp, binding.swipeRightApp, binding.toggleLock)
             .forEach { v -> (v.parent as View).setOnLongClickListener { onLongClick(v) } }
@@ -721,7 +716,6 @@ class SettingsFragment :
         binding.homeColumnsValue.text = "${prefs.homeColumns}"
         binding.wallpaperDimValue.text = "${prefs.wallpaperDim}%"
         binding.dateTimeTop.isChecked = prefs.dateTimeTop
-        binding.drawerCategories.isChecked = prefs.drawerCategories
     }
 
     private fun toggleKeyboardText() {

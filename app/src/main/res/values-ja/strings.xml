@@ -159,7 +159,6 @@
     <string name="home_columns">ホームのアプリの列数</string>
     <string name="date_time_top">時計を上に</string>
     <string name="wallpaper_dim">壁紙を暗くする</string>
-    <string name="emoji_categories">アプリ一覧の絵文字カテゴリ</string>
     <string name="sink">下へ</string>
     <string name="raise">上へ</string>
     <string name="restricted_settings_hint">スイッチがグレー表示の場合 (Android 13 以降): アプリ情報 → ⋮ → 制限付き設定を許可 を開いてから、もう一度お試しください。</string>

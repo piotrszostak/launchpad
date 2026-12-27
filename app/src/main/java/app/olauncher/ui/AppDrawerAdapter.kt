@@ -21,7 +21,6 @@ import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.databinding.AdapterAppDrawerBinding
 import app.olauncher.databinding.AdapterPrivateSpaceHeaderBinding
-import app.olauncher.helper.AppCategories
 import app.olauncher.helper.applyAppLabelStyle
 import app.olauncher.helper.hideKeyboard
 import app.olauncher.helper.isSystemApp
@@ -74,8 +73,6 @@ class AppDrawerAdapter(
     /** Closes the one row whose edit options are open, so only one row is edited at a time. */
     private var openEdit: (() -> Unit)? = null
 
-    /** Emoji category filter (see AppCategories); null shows everything. */
-    var category: String? = null
     private val diacriticsRegex = Regex("\\p{InCombiningDiacriticalMarks}+")
     private val separatorsRegex = Regex("[-_+,.`'\\s\\p{Z}]")
     private val appFilter = createAppFilter()
@@ -168,18 +165,14 @@ class AppDrawerAdapter(
         return object : Filter() {
             override fun performFiltering(charSearch: CharSequence?): FilterResults {
                 isBangSearch = charSearch?.startsWith("!") ?: false
-                // Never on an empty query: picking a one-app category must not launch it
                 autoLaunch =
                     allowAutoLaunch && !charSearch.isNullOrBlank() && !charSearch.startsWith(" ")
 
-                val inCategory =
-                    category?.let { c -> appsList.filter { AppCategories.of(it.appLabel) == c } }
-                        ?: appsList
                 val appFilteredList = (
                     if (charSearch.isNullOrBlank()) {
-                        inCategory.toMutableList()
+                        appsList.toMutableList()
                     } else {
-                        inCategory.filter { app ->
+                        appsList.filter { app ->
                             app !is AppModel.PrivateSpaceHeader &&
                                 appLabelMatches(app.appLabel, charSearch)
                         } as MutableList<AppModel>
