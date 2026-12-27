@@ -7,9 +7,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.SeekBar
 import android.widget.TextView
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updatePadding
 import app.olauncher.R
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.FragmentClockAppearanceBinding
@@ -33,12 +30,7 @@ class ClockAppearanceFragment : BaseFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        ViewCompat.setOnApplyWindowInsetsListener(view) { root, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            root.updatePadding(top = bars.top, bottom = bars.bottom)
-            insets
-        }
-        ViewCompat.requestApplyInsets(view)
+        padForSystemBars(view)
         prefs = Prefs(requireContext())
         refreshers.clear()
         // Same alignment as the home screen.

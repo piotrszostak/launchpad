@@ -2,6 +2,10 @@ package app.olauncher.ui
 
 import android.animation.Animator
 import android.animation.ValueAnimator
+import android.view.View
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import app.olauncher.helper.isEinkDisplay
 import app.olauncher.helper.isSystemAnimationsDisabled
@@ -18,5 +22,15 @@ open class BaseFragment : Fragment() {
             return ValueAnimator.ofFloat(0f, 1f).setDuration(0)
         }
         return null
+    }
+
+    /** Keeps a full-screen view's content clear of the status and navigation bars. */
+    protected fun padForSystemBars(view: View) {
+        ViewCompat.setOnApplyWindowInsetsListener(view) { root, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            root.updatePadding(top = bars.top, bottom = bars.bottom)
+            insets
+        }
+        ViewCompat.requestApplyInsets(view)
     }
 }

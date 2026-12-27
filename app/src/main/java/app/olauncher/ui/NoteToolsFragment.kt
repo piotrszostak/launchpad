@@ -9,9 +9,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isInvisible
-import androidx.core.view.updatePadding
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -38,11 +36,7 @@ class NoteToolsFragment : BaseFragment() {
         prefs = Prefs(requireContext())
         items = NoteTools.parse(prefs.noteTools).toMutableList()
         val binding = FragmentNoteToolsBinding.inflate(inflater, container, false)
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { root, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            root.updatePadding(top = bars.top, bottom = bars.bottom)
-            insets
-        }
+        padForSystemBars(binding.root)
         binding.noteTools.layoutManager = LinearLayoutManager(requireContext())
         binding.noteTools.adapter = adapter
         dragHelper.attachToRecyclerView(binding.noteTools)

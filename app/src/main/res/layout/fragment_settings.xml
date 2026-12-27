@@ -1,22 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/mainActivityLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:animateLayoutChanges="true"
-    android:background="?android:attr/colorBackground">
+    android:background="?attr/primaryShadeDarkColor"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/settings_side_padding">
+
+    <TextView
+        style="@style/TextLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="24dp"
+        android:text="@string/app_name" />
 
     <ScrollView
         android:id="@+id/scrollView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:animateLayoutChanges="true"
-        android:clipChildren="false"
-        android:clipToPadding="false"
         android:fadingEdgeLength="48dp"
         android:overScrollMode="never"
-        android:paddingHorizontal="@dimen/settings_side_padding"
         android:requiresFadingEdge="vertical"
         android:scrollbars="none">
 
@@ -24,19 +31,8 @@
             android:id="@+id/scrollLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:clipChildren="false"
-            android:clipToPadding="false"
             android:orientation="vertical"
-            android:paddingTop="56dp"
             android:paddingBottom="32dp">
-
-            <TextView
-                style="@style/TextLarge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="32dp"
-                android:layout_marginBottom="8dp"
-                android:text="@string/app_name" />
 
             <LinearLayout style="@style/SettingsCard">
 
@@ -529,4 +525,4 @@
 
     </ScrollView>
 
-</FrameLayout>
+</LinearLayout>

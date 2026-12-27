@@ -39,3 +39,4 @@
   stałe │ przewijane, dalej: B  I  ∞  ⌫
   ```
   - Założenia: „Cofnij” da się wyłączyć, ale nie przesunąć; cofanie ma własną historię (słowo albo jeden przycisk na krok), bo systemowa kasowała całe pisanie naraz; wiersz przesuwa się sam, bez podpunktów pod nim; zaznaczone wiersze przesuwają się i usuwają razem; wklejanie bez formatowania; pasek nadal domyślnie wyłączony; nowe ustawienie `NOTE_TOOLS` z kolejnością i wyłączonymi przyciskami, reszta danych bez zmian.
+- **2026-12-27, ustawienia wyglądają jak okno „Przyciski paska”.** Prośba właściciela: półprzezroczyste tło z tapetą zamiast kryjącego i tytuł na stałe u góry. Założenia: bez ikon przy wierszach (w oknie paska ikona pokazuje przycisk, w ustawieniach nie miałaby odpowiednika); kolejność i działanie ustawień bez zmian.

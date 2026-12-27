@@ -71,7 +71,7 @@ class SettingsFragment :
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentSettingsBinding.inflate(inflater, container, false)
-        return binding.root
+        return binding.root.also(::padForSystemBars)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
