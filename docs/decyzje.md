@@ -30,3 +30,12 @@
   - Założenia: `scratchpad.md` to zwykły tekst, więc linia `# Page 2` jest częścią notatki; ze starej kopii z kilkoma stronami wraca pierwsza; nowa kopia nie ma pola `pages`, starsze wersje czytają ją dalej; stare klucze stron zostają w pamięci telefonu nieużywane; pliki `scratchpad-N.md` z wersji 2026.12.2 nie są już dołączane.
 - **2026-12-27, suwak wysokości obejmuje cały dół ekranu (zegar, widżet, aplikacje), 30–70%.** Wybór właściciela; procent wprost mówi, ile zostaje notatce. Odrzucone: zakres od 20% (sam zegar zająłby prawie całą strefę), mierzenie samych aplikacji.
   - Założenia: pozycja zerowa suwaka to „Automatycznie” (rozmiar z treści, najwyżej 70% razem z zegarem u góry, z widżetem 85%, żeby nie znikały aplikacje, które dotąd się mieściły), strefa nigdy nie jest niższa niż widżet z zegarem, krok 5%; nadmiar miejsca zostaje pod aplikacjami; do 8 aplikacji układ 4 + 4 jak dotąd, powyżej po równo; najmniejszy odstęp to 4 dp nad i pod nazwą; jedna kolumna też mieści do 14; przy ostatnio używanych nadal 4 + 4; zapisane 3 kolumny czytane jako 2, dane 15. aplikacji zostają; na tablecie w poziomie suwak nie działa, bo strefa ma pełną wysokość.
+- **2026-12-27, pasek nad klawiaturą: przypięte „Cofnij” z lewej, reszta przewijana w bok.** Wybór właściciela ze szkicu; „Cofnij” ma być zawsze pod kciukiem, bo ratuje po przypadkowym usunięciu wiersza. Odrzucone: jeden ciąg (po przewinięciu „Cofnij” znika), grupy z kreskami (mniej przycisków naraz, ograniczone przeciąganie).
+
+  ```
+  ├───┬────────────────────────┤
+  │ ↶ │ ☑  •  ↑  ↓  ⇥  ⇤  ✕  ⎘ ›
+  ├───┴────────────────────────┤
+  stałe │ przewijane, dalej: B  I  ∞  ⌫
+  ```
+  - Założenia: „Cofnij” da się wyłączyć, ale nie przesunąć; cofanie ma własną historię (słowo albo jeden przycisk na krok), bo systemowa kasowała całe pisanie naraz; wiersz przesuwa się sam, bez podpunktów pod nim; zaznaczone wiersze przesuwają się i usuwają razem; wklejanie bez formatowania; pasek nadal domyślnie wyłączony; nowe ustawienie `NOTE_TOOLS` z kolejnością i wyłączonymi przyciskami, reszta danych bez zmian.
