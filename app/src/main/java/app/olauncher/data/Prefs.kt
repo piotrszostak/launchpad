@@ -600,6 +600,16 @@ class Prefs(context: Context) {
         putString(appPackage, renameLabel)
     }
 
+    /** Swipe left opens the system's recent apps instead of the swipe app. */
+    var swipeLeftRecents: Boolean
+        get() = prefs.getBoolean("SWIPE_LEFT_RECENTS", false)
+        set(value) = prefs.edit { putBoolean("SWIPE_LEFT_RECENTS", value) }
+
+    /** Swipe right opens the system's recent apps instead of the swipe app. */
+    var swipeRightRecents: Boolean
+        get() = prefs.getBoolean("SWIPE_RIGHT_RECENTS", false)
+        set(value) = prefs.edit { putBoolean("SWIPE_RIGHT_RECENTS", value) }
+
     /** Everything except the note and sync folder, which live in their own prefs file. */
     val allSettings: Map<String, *> get() = prefs.all
 

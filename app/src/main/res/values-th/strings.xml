@@ -39,6 +39,7 @@
     <string name="text_colour">สีข้อความ</string>
     <string name="text_colour_preview">หน้าจอหลักของคุณ</string>
     <string name="recent_apps">แอปล่าสุด</string>
+    <string name="choose_app">เลือกแอป…</string>
     <string name="left_column">คอลัมน์ซ้าย</string>
     <string name="right_column">คอลัมน์ขวา</string>
     <string name="recent_apps_permission">อนุญาตการเข้าถึงข้อมูลการใช้งานเพื่อแสดงแอปล่าสุด</string>

@@ -39,6 +39,7 @@
     <string name="text_colour">Tekstin väri</string>
     <string name="text_colour_preview">Aloitusnäyttösi</string>
     <string name="recent_apps">Viimeisimmät sovellukset</string>
+    <string name="choose_app">Valitse sovellus…</string>
     <string name="left_column">Vasen sarake</string>
     <string name="right_column">Oikea sarake</string>
     <string name="recent_apps_permission">Salli käyttötietojen käyttö, jotta viimeisimmät sovellukset voidaan näyttää</string>

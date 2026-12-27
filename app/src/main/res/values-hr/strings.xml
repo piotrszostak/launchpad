@@ -132,6 +132,7 @@
     <string name="text_colour">Boja teksta</string>
     <string name="text_colour_preview">Vaš početni zaslon</string>
     <string name="recent_apps">Nedavne aplikacije</string>
+    <string name="choose_app">Odaberi aplikaciju…</string>
     <string name="left_column">Lijevi stupac</string>
     <string name="right_column">Desni stupac</string>
     <string name="recent_apps_permission">Dopustite pristup podacima o upotrebi za prikaz nedavnih aplikacija</string>

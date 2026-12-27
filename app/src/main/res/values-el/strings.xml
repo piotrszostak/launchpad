@@ -39,6 +39,7 @@
     <string name="text_colour">Χρώμα κειμένου</string>
     <string name="text_colour_preview">Η αρχική σας οθόνη</string>
     <string name="recent_apps">Πρόσφατες εφαρμογές</string>
+    <string name="choose_app">Επιλογή εφαρμογής…</string>
     <string name="left_column">Αριστερή στήλη</string>
     <string name="right_column">Δεξιά στήλη</string>
     <string name="recent_apps_permission">Επιτρέψτε την πρόσβαση χρήσης για εμφάνιση των πρόσφατων εφαρμογών</string>

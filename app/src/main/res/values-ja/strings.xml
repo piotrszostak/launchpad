@@ -134,6 +134,7 @@
     <string name="text_colour">文字の色</string>
     <string name="text_colour_preview">ホーム画面</string>
     <string name="recent_apps">最近使ったアプリ</string>
+    <string name="choose_app">アプリを選択…</string>
     <string name="left_column">左の列</string>
     <string name="right_column">右の列</string>
     <string name="recent_apps_permission">最近使ったアプリを表示するには使用状況へのアクセスを許可してください</string>

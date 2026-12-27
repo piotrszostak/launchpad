@@ -39,6 +39,7 @@
     <string name="text_colour">Tekstfarge</string>
     <string name="text_colour_preview">Startskjermen din</string>
     <string name="recent_apps">Nylige apper</string>
+    <string name="choose_app">Velg app…</string>
     <string name="left_column">Venstre kolonne</string>
     <string name="right_column">Høyre kolonne</string>
     <string name="recent_apps_permission">Gi tilgang til bruksdata for å vise nylige apper</string>

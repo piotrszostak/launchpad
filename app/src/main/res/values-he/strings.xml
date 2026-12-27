@@ -129,6 +129,7 @@
     <string name="text_colour">צבע הטקסט</string>
     <string name="text_colour_preview">מסך הבית שלך</string>
     <string name="recent_apps">אפליקציות אחרונות</string>
+    <string name="choose_app">בחירת אפליקציה…</string>
     <string name="left_column">עמודה שמאלית</string>
     <string name="right_column">עמודה ימנית</string>
     <string name="recent_apps_permission">יש לאפשר גישה לנתוני שימוש כדי להציג אפליקציות אחרונות</string>

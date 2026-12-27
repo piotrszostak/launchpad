@@ -134,6 +134,7 @@
     <string name="text_colour">Metin rengi</string>
     <string name="text_colour_preview">Ana ekranınız</string>
     <string name="recent_apps">Son uygulamalar</string>
+    <string name="choose_app">Uygulama seç…</string>
     <string name="left_column">Sol sütun</string>
     <string name="right_column">Sağ sütun</string>
     <string name="recent_apps_permission">Son uygulamaları göstermek için kullanım erişimine izin verin</string>

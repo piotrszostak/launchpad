@@ -134,6 +134,7 @@
     <string name="text_colour">Textfarbe</string>
     <string name="text_colour_preview">Dein Startbildschirm</string>
     <string name="recent_apps">Zuletzt verwendete Apps</string>
+    <string name="choose_app">App auswählen…</string>
     <string name="left_column">Linke Spalte</string>
     <string name="right_column">Rechte Spalte</string>
     <string name="recent_apps_permission">Nutzungszugriff erlauben, um zuletzt verwendete Apps anzuzeigen</string>

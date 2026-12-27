@@ -39,6 +39,7 @@
     <string name="text_colour">Màu chữ</string>
     <string name="text_colour_preview">Màn hình chính của bạn</string>
     <string name="recent_apps">Ứng dụng gần đây</string>
+    <string name="choose_app">Chọn ứng dụng…</string>
     <string name="left_column">Cột trái</string>
     <string name="right_column">Cột phải</string>
     <string name="recent_apps_permission">Cho phép quyền truy cập dữ liệu sử dụng để hiển thị ứng dụng gần đây</string>

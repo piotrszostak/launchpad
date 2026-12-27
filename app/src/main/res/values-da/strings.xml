@@ -39,6 +39,7 @@
     <string name="text_colour">Tekstfarve</string>
     <string name="text_colour_preview">Din startskærm</string>
     <string name="recent_apps">Seneste apps</string>
+    <string name="choose_app">Vælg app…</string>
     <string name="left_column">Venstre kolonne</string>
     <string name="right_column">Højre kolonne</string>
     <string name="recent_apps_permission">Giv adgang til forbrugsdata for at vise seneste apps</string>

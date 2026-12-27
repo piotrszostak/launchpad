@@ -130,6 +130,7 @@
     <string name="text_colour">Tekstkleur</string>
     <string name="text_colour_preview">Je startscherm</string>
     <string name="recent_apps">Recente apps</string>
+    <string name="choose_app">App kiezen…</string>
     <string name="left_column">Linkerkolom</string>
     <string name="right_column">Rechterkolom</string>
     <string name="recent_apps_permission">Sta gebruikstoegang toe om recente apps te tonen</string>

@@ -16,6 +16,13 @@
     android:layout_height="1dp"
     android:contentDescription="@string/lock_layout_description" />
 
+<!-- Placeholder layout for opening the recent apps screen-->
+<FrameLayout
+    android:id="@+id/recents"
+    android:layout_width="match_parent"
+    android:layout_height="1dp"
+    android:contentDescription="@string/recents_layout_description" />
+
 <!-- Stacked in portrait; side by side in landscape (tablets), see HomeFragment.applyLandscape -->
 <LinearLayout
     android:id="@+id/homeColumns"

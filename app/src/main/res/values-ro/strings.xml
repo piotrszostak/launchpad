@@ -39,6 +39,7 @@
     <string name="text_colour">Culoarea textului</string>
     <string name="text_colour_preview">Ecranul tău de pornire</string>
     <string name="recent_apps">Aplicații recente</string>
+    <string name="choose_app">Alege aplicația…</string>
     <string name="left_column">Coloana din stânga</string>
     <string name="right_column">Coloana din dreapta</string>
     <string name="recent_apps_permission">Permite accesul la datele de utilizare pentru a afișa aplicațiile recente</string>

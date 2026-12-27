@@ -132,6 +132,7 @@
     <string name="text_colour">Textfärg</string>
     <string name="text_colour_preview">Din startskärm</string>
     <string name="recent_apps">Senaste appar</string>
+    <string name="choose_app">Välj app…</string>
     <string name="left_column">Vänster kolumn</string>
     <string name="right_column">Höger kolumn</string>
     <string name="recent_apps_permission">Tillåt användningsåtkomst för att visa senaste appar</string>

@@ -135,6 +135,7 @@
     <string name="text_colour">Szövegszín</string>
     <string name="text_colour_preview">A kezdőképernyőd</string>
     <string name="recent_apps">Legutóbbi alkalmazások</string>
+    <string name="choose_app">Alkalmazás kiválasztása…</string>
     <string name="left_column">Bal oszlop</string>
     <string name="right_column">Jobb oszlop</string>
     <string name="recent_apps_permission">Engedélyezd a használati hozzáférést a legutóbbi alkalmazások megjelenítéséhez</string>

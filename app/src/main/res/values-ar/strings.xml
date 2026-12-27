@@ -131,6 +131,7 @@
     <string name="text_colour">لون النص</string>
     <string name="text_colour_preview">شاشتك الرئيسية</string>
     <string name="recent_apps">التطبيقات الأخيرة</string>
+    <string name="choose_app">اختيار تطبيق…</string>
     <string name="left_column">العمود الأيسر</string>
     <string name="right_column">العمود الأيمن</string>
     <string name="recent_apps_permission">اسمح بالوصول إلى بيانات الاستخدام لعرض التطبيقات الأخيرة</string>

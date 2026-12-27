@@ -61,6 +61,7 @@ import app.olauncher.helper.MarkdownFormatter
 import app.olauncher.helper.MarkdownStyler
 import app.olauncher.helper.RecentApps
 import app.olauncher.helper.ScratchpadSync
+import app.olauncher.helper.SwipeAction
 import app.olauncher.helper.appUsagePermissionGranted
 import app.olauncher.helper.applyAppLabelStyle
 import app.olauncher.helper.dpToPx
@@ -68,6 +69,7 @@ import app.olauncher.helper.expandNotificationDrawer
 import app.olauncher.helper.getColorFromAttr
 import app.olauncher.helper.getUserHandleFromString
 import app.olauncher.helper.hideKeyboard
+import app.olauncher.helper.isAccessServiceEnabled
 import app.olauncher.helper.isPackageInstalled
 import app.olauncher.helper.openAlarmApp
 import app.olauncher.helper.openCalendar
@@ -76,6 +78,7 @@ import app.olauncher.helper.openDialerApp
 import app.olauncher.helper.openSearch
 import app.olauncher.helper.setLeadingIcon
 import app.olauncher.helper.showToast
+import app.olauncher.helper.swipeAction
 import app.olauncher.listener.OnSwipeTouchListener
 import app.olauncher.listener.ViewSwipeTouchListener
 import kotlin.math.abs
@@ -296,10 +299,8 @@ class HomeFragment :
 
     override fun onClick(view: View) {
         when (view.id) {
-            R.id.lock -> {}
+            R.id.lock, R.id.recents -> {}
 
-            // Home button for recents feature disabled
-            // R.id.recents -> {}
             R.id.clock -> openClockApp()
 
             R.id.date -> openCalendarApp()
@@ -432,8 +433,7 @@ class HomeFragment :
 
     private fun initClickListeners() {
         binding.lock.setOnClickListener(this)
-        // Home button for recents feature disabled
-        // binding.recents.setOnClickListener(this)
+        binding.recents.setOnClickListener(this)
         binding.clock.setOnClickListener(this)
         binding.date.setOnClickListener(this)
         binding.clock.setOnLongClickListener(this)
@@ -1135,7 +1135,7 @@ class HomeFragment :
     }
 
     private fun openSwipeRightApp() {
-        if (!prefs.swipeRightEnabled) return
+        if (!opensApp(prefs.swipeRightEnabled, prefs.swipeRightRecents)) return
         launchAppOrShortcut(
             appName = prefs.appNameSwipeRight,
             packageName = prefs.appPackageSwipeRight,
@@ -1148,7 +1148,7 @@ class HomeFragment :
     }
 
     private fun openSwipeLeftApp() {
-        if (!prefs.swipeLeftEnabled) return
+        if (!opensApp(prefs.swipeLeftEnabled, prefs.swipeLeftRecents)) return
         launchAppOrShortcut(
             appName = prefs.appNameSwipeLeft,
             packageName = prefs.appPackageSwipeLeft,
@@ -1158,6 +1158,21 @@ class HomeFragment :
             userString = prefs.appUserSwipeLeft,
             fallback = { openCameraApp(requireContext()) }
         )
+    }
+
+    /** Handles every sideways swipe that doesn't open an app; true when the caller should open one. */
+    private fun opensApp(enabled: Boolean, recents: Boolean): Boolean {
+        when (swipeAction(enabled, recents, isAccessServiceEnabled(requireContext()))) {
+            SwipeAction.NONE -> {}
+
+            SwipeAction.OPEN_APP -> return true
+
+            // The accessibility service hears this click and opens the recent apps screen.
+            SwipeAction.SHOW_RECENTS -> binding.recents.performClick()
+
+            SwipeAction.ASK_FOR_SERVICE -> requireContext().showAccessibilityDisclosure()
+        }
+        return false
     }
 
     private fun showAppList(

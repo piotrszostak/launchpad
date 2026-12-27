@@ -183,6 +183,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
             }
         }
+        if (isLeft) prefs.swipeLeftRecents = false else prefs.swipeRightRecents = false
         updateSwipeApps()
     }
 

@@ -39,6 +39,7 @@
     <string name="text_colour">टेक्स्ट का रंग</string>
     <string name="text_colour_preview">आपकी होम स्क्रीन</string>
     <string name="recent_apps">हाल के ऐप</string>
+    <string name="choose_app">ऐप चुनें…</string>
     <string name="left_column">बायां कॉलम</string>
     <string name="right_column">दायां कॉलम</string>
     <string name="recent_apps_permission">हाल के ऐप दिखाने के लिए उपयोग की पहुंच की अनुमति दें</string>

@@ -506,9 +506,9 @@ class SettingsFragment :
                 populateLayoutSettings()
             }
 
-            R.id.swipeLeftApp -> showAppListIfEnabled(Constants.FLAG_SET_SWIPE_LEFT_APP)
+            R.id.swipeLeftApp -> pickSwipeAction(isLeft = true)
 
-            R.id.swipeRightApp -> showAppListIfEnabled(Constants.FLAG_SET_SWIPE_RIGHT_APP)
+            R.id.swipeRightApp -> pickSwipeAction(isLeft = false)
 
             R.id.swipeDownAction -> pick(
                 R.string.swipe_down_for,
@@ -1007,8 +1007,10 @@ class SettingsFragment :
     }
 
     private fun populateSwipeApps() {
-        binding.swipeLeftApp.text = prefs.appNameSwipeLeft
-        binding.swipeRightApp.text = prefs.appNameSwipeRight
+        val recents = getString(R.string.recent_apps)
+        binding.swipeLeftApp.text = if (prefs.swipeLeftRecents) recents else prefs.appNameSwipeLeft
+        binding.swipeRightApp.text =
+            if (prefs.swipeRightRecents) recents else prefs.appNameSwipeRight
         binding.swipeLeftApp.alpha = if (prefs.swipeLeftEnabled) 1f else 0.5f
         binding.swipeRightApp.alpha = if (prefs.swipeRightEnabled) 1f else 0.5f
     }
@@ -1019,15 +1021,37 @@ class SettingsFragment :
 //                && prefs.hideDigitalWellbeing.not()
 //    }
 
-    private fun showAppListIfEnabled(flag: Int) {
-        if ((flag == Constants.FLAG_SET_SWIPE_LEFT_APP) and !prefs.swipeLeftEnabled) {
+    private fun pickSwipeAction(isLeft: Boolean) {
+        if (!(if (isLeft) prefs.swipeLeftEnabled else prefs.swipeRightEnabled)) {
             requireContext().showToast(getString(R.string.long_press_to_enable))
             return
         }
-        if ((flag == Constants.FLAG_SET_SWIPE_RIGHT_APP) and !prefs.swipeRightEnabled) {
-            requireContext().showToast(getString(R.string.long_press_to_enable))
-            return
+        val flag =
+            if (isLeft) Constants.FLAG_SET_SWIPE_LEFT_APP else Constants.FLAG_SET_SWIPE_RIGHT_APP
+        val recents = if (isLeft) prefs.swipeLeftRecents else prefs.swipeRightRecents
+        // An app already in use isn't pre-selected: picking the same entry again must open the list.
+        requireContext().showChoices(
+            getString(if (isLeft) R.string.swipe_left_app else R.string.swipe_right_app),
+            listOf(getString(R.string.recent_apps), getString(R.string.choose_app)),
+            if (recents) 0 else -1
+        ) { choice ->
+            if (choice == 0) {
+                setSwipeRecents(isLeft)
+            } else {
+                showAppList(flag)
+            }
         }
+    }
+
+    private fun setSwipeRecents(isLeft: Boolean) {
+        if (isLeft) prefs.swipeLeftRecents = true else prefs.swipeRightRecents = true
+        populateSwipeApps()
+        if (!isAccessServiceEnabled(requireContext())) {
+            requireContext().showAccessibilityDisclosure()
+        }
+    }
+
+    private fun showAppList(flag: Int) {
         viewModel.getAppList(true)
         findNavController().navigate(
             R.id.action_settingsFragment_to_appListFragment,

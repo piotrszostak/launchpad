@@ -134,6 +134,7 @@
     <string name="text_colour">Колір тексту</string>
     <string name="text_colour_preview">Ваш головний екран</string>
     <string name="recent_apps">Нещодавні додатки</string>
+    <string name="choose_app">Вибрати застосунок…</string>
     <string name="left_column">Ліва колонка</string>
     <string name="right_column">Права колонка</string>
     <string name="recent_apps_permission">Дозвольте доступ до даних про використання, щоб показувати нещодавні додатки</string>

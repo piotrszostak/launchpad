@@ -134,6 +134,7 @@
     <string name="text_colour">Colore del testo</string>
     <string name="text_colour_preview">La tua schermata Home</string>
     <string name="recent_apps">App recenti</string>
+    <string name="choose_app">Scegli app…</string>
     <string name="left_column">Colonna sinistra</string>
     <string name="right_column">Colonna destra</string>
     <string name="recent_apps_permission">Consenti l\'accesso ai dati di utilizzo per mostrare le app recenti</string>

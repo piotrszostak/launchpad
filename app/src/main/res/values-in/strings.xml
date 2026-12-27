@@ -132,6 +132,7 @@
     <string name="text_colour">Warna teks</string>
     <string name="text_colour_preview">Layar utama Anda</string>
     <string name="recent_apps">Aplikasi terbaru</string>
+    <string name="choose_app">Pilih aplikasi…</string>
     <string name="left_column">Kolom kiri</string>
     <string name="right_column">Kolom kanan</string>
     <string name="recent_apps_permission">Izinkan akses penggunaan untuk menampilkan aplikasi terbaru</string>

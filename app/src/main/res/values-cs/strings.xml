@@ -39,6 +39,7 @@
     <string name="text_colour">Barva textu</string>
     <string name="text_colour_preview">Vaše domovská obrazovka</string>
     <string name="recent_apps">Nedávné aplikace</string>
+    <string name="choose_app">Vybrat aplikaci…</string>
     <string name="left_column">Levý sloupec</string>
     <string name="right_column">Pravý sloupec</string>
     <string name="recent_apps_permission">Povolte přístup k údajům o využití, aby se zobrazovaly nedávné aplikace</string>

@@ -39,6 +39,7 @@
     <string name="text_colour">글자 색상</string>
     <string name="text_colour_preview">내 홈 화면</string>
     <string name="recent_apps">최근 앱</string>
+    <string name="choose_app">앱 선택…</string>
     <string name="left_column">왼쪽 열</string>
     <string name="right_column">오른쪽 열</string>
     <string name="recent_apps_permission">최근 앱을 표시하려면 사용 기록 액세스를 허용하세요</string>

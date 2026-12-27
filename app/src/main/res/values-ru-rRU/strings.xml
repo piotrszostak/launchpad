@@ -134,6 +134,7 @@
     <string name="text_colour">Цвет текста</string>
     <string name="text_colour_preview">Ваш главный экран</string>
     <string name="recent_apps">Недавние приложения</string>
+    <string name="choose_app">Выбрать приложение…</string>
     <string name="left_column">Левая колонка</string>
     <string name="right_column">Правая колонка</string>
     <string name="recent_apps_permission">Разрешите доступ к истории использования, чтобы показывать недавние приложения</string>
