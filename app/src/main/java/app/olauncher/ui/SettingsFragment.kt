@@ -20,7 +20,6 @@ import android.widget.SeekBar
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
@@ -116,7 +115,6 @@ class SettingsFragment :
         populateLockSettings()
         // Home button for recents feature disabled
         // populateHomeButtonRecents()
-        populateAppThemeText()
         populateTextSize()
         populateScratchpadSize()
         populateLayoutSettings()
@@ -197,7 +195,6 @@ class SettingsFragment :
                     prefs.scratchpadText = full?.note ?: text
                     if (full != null) {
                         prefs.replaceSettings(full.settings)
-                        AppCompatDelegate.setDefaultNightMode(prefs.appTheme)
                         requireActivity().recreate()
                     }
                 }
@@ -355,18 +352,6 @@ class SettingsFragment :
                 ),
                 prefs.dateTimeVisibility
             ) { toggleDateTime(it) }
-
-            R.id.appThemeText -> pick(
-                R.string.theme_mode,
-                listOf(
-                    getString(
-                        R.string.system_default
-                    ) to AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM,
-                    getString(R.string.light) to AppCompatDelegate.MODE_NIGHT_NO,
-                    getString(R.string.dark) to AppCompatDelegate.MODE_NIGHT_YES
-                ),
-                prefs.appTheme
-            ) { updateTheme(it) }
 
             R.id.textSizeValue -> pick(
                 R.string.text_size,
@@ -545,7 +530,7 @@ class SettingsFragment :
         listOf(
             binding.autoShowKeyboard, binding.autoLaunchSingle, binding.scratchpadFont, binding.scratchpadAccent, binding.formatToolbarToggle,
             binding.toggleLock, binding.screenTimeOnOff, binding.alignment, binding.statusBar,
-            binding.dateTime, binding.swipeLeftApp, binding.swipeRightApp, binding.swipeDownAction, binding.appThemeText,
+            binding.dateTime, binding.swipeLeftApp, binding.swipeRightApp, binding.swipeDownAction,
             binding.textSizeValue, binding.scratchpadSizeValue, binding.scratchpadLineSpacing, binding.textColour, binding.appIcons, binding.homeWidget,
             binding.recentApps, binding.appSpacingValue, binding.appTextScaleValue, binding.homeBottomMarginValue,
             binding.homeColumnsValue, binding.wallpaperDimValue, binding.dateTimeTop, binding.drawerCategories
@@ -838,20 +823,6 @@ class SettingsFragment :
         } else {
             prefs.autoShowKeyboard = !prefs.autoShowKeyboard
             populateKeyboardText()
-        }
-    }
-
-    private fun updateTheme(appTheme: Int) {
-        prefs.appTheme = appTheme
-        populateAppThemeText(appTheme)
-        requireActivity().recreate()
-    }
-
-    private fun populateAppThemeText(appTheme: Int = prefs.appTheme) {
-        when (appTheme) {
-            AppCompatDelegate.MODE_NIGHT_YES -> binding.appThemeText.text = getString(R.string.dark)
-            AppCompatDelegate.MODE_NIGHT_NO -> binding.appThemeText.text = getString(R.string.light)
-            else -> binding.appThemeText.text = getString(R.string.system_default)
         }
     }
 

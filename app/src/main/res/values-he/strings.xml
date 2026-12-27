@@ -44,10 +44,6 @@
     <string name="show_date_time">Show date time</string>
     <string name="appearance">מראה</string>
     <string name="gestures">מחוות</string>
-    <string name="theme_mode">ערכת נושא</string>
-    <string name="system_default">מערכת</string>
-    <string name="dark">כהה</string>
-    <string name="light">בהירה</string>
     <string name="welcome_to_olauncher_settings">למטה מופיע קישור לעמוד "מידע כללי", ובו אפשר למצוא תשובות לכל השאלות. לא לשכוח :)
         \n\nThank you.</string>
     <string name="keyboard_message">היי, יותר מהיר למצוא ולפתוח יישומים ב־launchpad בעזרת ההקלדה. אולי בכל זאת היית רוצה להשאיר את ההגדרה הזאת ולתת לה עוד הזדמנות?

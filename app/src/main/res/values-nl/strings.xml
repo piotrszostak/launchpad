@@ -45,10 +45,6 @@
     <string name="show_date_time">Datum en tijd weergeven</string>
     <string name="appearance">Uiterlijk</string>
     <string name="gestures">Gebaren</string>
-    <string name="theme_mode">Thema modus</string>
-    <string name="system_default">Systeem</string>
-    <string name="dark">Donker</string>
-    <string name="light">Licht</string>
     <string name="welcome_to_olauncher_settings">Welkom bij de instellingen!
         \n\nOnthoud, als je vragen hebt, heeft onze Over-pagina het antwoord.</string>
     <!--    <string name="share_message">Your monthly reminder - you should use your phone, not the other way round. Stay strong. You\'re doing great!-->

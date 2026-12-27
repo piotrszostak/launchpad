@@ -111,10 +111,6 @@
     <string name="show_date_time">แสดงวันที่และเวลา</string>
     <string name="appearance">รูปลักษณ์</string>
     <string name="gestures">ท่าทาง</string>
-    <string name="theme_mode">โหมดธีม</string>
-    <string name="system_default">ระบบ</string>
-    <string name="dark">มืด</string>
-    <string name="light">สว่าง</string>
     <string name="welcome_to_olauncher_settings">ยินดีต้อนรับสู่การตั้งค่า!
         \n\nโปรดจำไว้ว่าหากคุณมีคำถามใดๆ หน้าเกี่ยวกับเรามีคำตอบให้คุณ</string>
     <string name="keyboard_message">สวัสดี แป้นพิมพ์เป็นวิธีที่เร็วที่สุดในการค้นหาและเปิดแอปใน launchpad เราขอให้คุณเปิดฟีเจอร์นี้ไว้อีกสองสามวันแล้วค่อยตัดสินใจได้ไหม

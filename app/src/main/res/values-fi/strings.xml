@@ -111,10 +111,6 @@
     <string name="show_date_time">Näytä päivämäärä ja kellonaika</string>
     <string name="appearance">Ulkoasu</string>
     <string name="gestures">Eleet</string>
-    <string name="theme_mode">Teematila</string>
-    <string name="system_default">Järjestelmä</string>
-    <string name="dark">Tumma</string>
-    <string name="light">Vaalea</string>
     <string name="welcome_to_olauncher_settings">Tervetuloa asetuksiin!
         \n\nMuista, että jos sinulla on kysyttävää, Tietoja-sivulta löytyy vastaus.</string>
     <string name="keyboard_message">Hei, näppäimistö on nopein tapa löytää ja avata sovelluksia launchpadissa. Voisitko pitää sen päällä vielä muutaman päivän ja päättää sitten?

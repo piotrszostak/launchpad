@@ -111,10 +111,6 @@
     <string name="show_date_time">दिनांक और समय दिखाएं</string>
     <string name="appearance">दिखावट</string>
     <string name="gestures">जेस्चर</string>
-    <string name="theme_mode">थीम मोड</string>
-    <string name="system_default">सिस्टम</string>
-    <string name="dark">डार्क</string>
-    <string name="light">लाइट</string>
     <string name="welcome_to_olauncher_settings">सेटिंग्स में आपका स्वागत है!
         \n\nयाद रखें, अगर आपके कोई सवाल हैं, तो हमारे About पेज पर जवाब मिलेगा।</string>
     <string name="keyboard_message">नमस्ते, launchpad में ऐप्स ढूंढने और खोलने का सबसे तेज़ तरीका कीबोर्ड है। क्या हम आपसे अनुरोध कर सकते हैं कि इसे कुछ और दिनों के लिए ऑन रखें और फिर फ़ैसला करें?

@@ -266,18 +266,6 @@
 
                     <TextView
                         style="@style/SettingsTitle"
-                        android:text="@string/theme_mode" />
-
-                    <TextView
-                        android:id="@+id/appThemeText"
-                        style="@style/SettingsSummary"
-                        android:text="@string/dark" />
-                </LinearLayout>
-
-                <LinearLayout style="@style/SettingsRow">
-
-                    <TextView
-                        style="@style/SettingsTitle"
                         android:text="@string/wallpaper_dim" />
 
                     <TextView

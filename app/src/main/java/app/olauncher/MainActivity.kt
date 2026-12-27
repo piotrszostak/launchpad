@@ -18,26 +18,20 @@ import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.findNavController
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.ActivityMainBinding
-import app.olauncher.helper.getColorFromAttr
 import app.olauncher.helper.hasBeenHours
 import app.olauncher.helper.hasBeenMinutes
 import app.olauncher.helper.hideKeyboard
 import app.olauncher.helper.isDefaultLauncher
-import app.olauncher.helper.isEinkDisplay
 import app.olauncher.helper.isTablet
 import app.olauncher.helper.resetLauncherViaFakeActivity
 import app.olauncher.helper.showLauncherSelector
 import app.olauncher.helper.showToast
 import java.util.Calendar
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
@@ -45,7 +39,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var navController: NavController
     private lateinit var viewModel: MainViewModel
     private lateinit var binding: ActivityMainBinding
-    private var timerJob: Job? = null
     private var isResumed = false
     private var profileReceiver: BroadcastReceiver? = null
 
@@ -64,8 +57,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         prefs = Prefs(this)
-        if (isEinkDisplay()) prefs.appTheme = AppCompatDelegate.MODE_NIGHT_NO
-        AppCompatDelegate.setDefaultNightMode(prefs.appTheme)
+        // The only theme is dark; this keeps system dialogs and widgets dark too.
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -126,7 +119,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        restartLauncherOrCheckTheme()
+        restartLauncherIfStale()
     }
 
     override fun onResume() {
@@ -156,11 +149,6 @@ class MainActivity : AppCompatActivity() {
         // if (alreadyHome && isResumed && prefs.homeButtonShowRecents)
         //     viewModel.showRecentApps.call()
         super.onNewIntent(intent)
-    }
-
-    override fun onConfigurationChanged(newConfig: Configuration) {
-        super.onConfigurationChanged(newConfig)
-        AppCompatDelegate.setDefaultNightMode(prefs.appTheme)
     }
 
     private fun initClickListeners() {
@@ -290,31 +278,11 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun restartLauncherOrCheckTheme(forceRestart: Boolean = false) {
-        if (forceRestart || prefs.launcherRestartTimestamp.hasBeenHours(4)) {
+    private fun restartLauncherIfStale() {
+        if (prefs.launcherRestartTimestamp.hasBeenHours(4)) {
             prefs.launcherRestartTimestamp = System.currentTimeMillis()
             cacheDir.deleteRecursively()
             recreate()
-        } else {
-            checkTheme()
-        }
-    }
-
-    private fun checkTheme() {
-        timerJob?.cancel()
-        timerJob = lifecycleScope.launch {
-            delay(200)
-            if ((
-                    prefs.appTheme == AppCompatDelegate.MODE_NIGHT_YES &&
-                        getColorFromAttr(R.attr.primaryColor) != getColor(R.color.white)
-                    ) ||
-                (
-                    prefs.appTheme == AppCompatDelegate.MODE_NIGHT_NO &&
-                        getColorFromAttr(R.attr.primaryColor) != getColor(R.color.black)
-                    )
-            ) {
-                restartLauncherOrCheckTheme(true)
-            }
         }
     }
 

@@ -111,10 +111,6 @@
     <string name="show_date_time">날짜 및 시간 표시</string>
     <string name="appearance">외형</string>
     <string name="gestures">제스처</string>
-    <string name="theme_mode">테마 모드</string>
-    <string name="system_default">시스템</string>
-    <string name="dark">다크</string>
-    <string name="light">라이트</string>
     <string name="welcome_to_olauncher_settings">설정에 오신 것을 환영합니다!\n\n궁금한 점이 있으면 앱 정보(About) 페이지를 확인하세요.</string>
     <string name="keyboard_message">안내: 키보드는 launchpad에서 앱을 빠르게 찾고 실행하는 가장 빠른 방법입니다. 며칠 동안 켜 두었다가 결정해 보시길 권합니다.\n\n선택은 항상 사용자에게 있습니다.</string>
     <string name="digital_wellbeing_message">특정 앱의 사용 시간을 제한하려면 Android의 Digital Wellbeing(디지털 웰빙) 기능을 사용해 보세요. 휴대폰 설정에서 Digital Wellbeing을 검색해 활성화하세요.</string>

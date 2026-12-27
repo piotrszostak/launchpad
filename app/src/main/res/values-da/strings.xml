@@ -111,10 +111,6 @@
     <string name="show_date_time">Vis dato og klokkeslæt</string>
     <string name="appearance">Udseende</string>
     <string name="gestures">Bevægelser</string>
-    <string name="theme_mode">Tematilstand</string>
-    <string name="system_default">System</string>
-    <string name="dark">Mørkt</string>
-    <string name="light">Lyst</string>
     <string name="welcome_to_olauncher_settings">Velkommen til indstillingerne!
         \n\nHusk, hvis du har spørgsmål, kan du finde svar på vores Om-side.</string>
     <string name="keyboard_message">Hej, tastaturet er den hurtigste måde at finde og åbne apps på i launchpad. Må vi bede dig om at lade det være slået til et par dage endnu og så beslutte dig?

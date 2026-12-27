@@ -32,7 +32,7 @@ MainActivity (nav_graph.xml)
 
 - Lista aplikacji służy też do wybierania. Tryb podaje liczba `FLAG` w argumentach (`data/Constants.kt`): 100 uruchamianie, 101 ukryte, 1–8 i 209–215 miejsca na ekranie głównym, 11–15 gesty, zegar, kalendarz, czas ekranu.
 - `MainActivity.backToHomeScreen()` wraca na ekran główny przy każdym wyjściu z aplikacji. Wyjątki: `isPickingDocument` (wybór pliku, folderu, widżetu) i `isPrivateSpaceToggling`.
-- `restartLauncherOrCheckTheme()` tworzy ekran od nowa, gdy od ostatniego razu minęły 4 godziny, i czyści przy tym pamięć podręczną.
+- `restartLauncherIfStale()` tworzy ekran od nowa, gdy od ostatniego razu minęły 4 godziny, i czyści przy tym pamięć podręczną.
 - `PinItemActivity` przyjmuje przypinane skróty. `FakeHomeActivity`, zwykle wyłączona, wymusza systemowy wybór launchera.
 
 ## Dane

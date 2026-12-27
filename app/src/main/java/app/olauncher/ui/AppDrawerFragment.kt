@@ -1,8 +1,6 @@
 package app.olauncher.ui
 
 import android.content.Context
-import android.content.res.Configuration
-import android.content.res.Resources
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
@@ -99,14 +97,10 @@ class AppDrawerFragment : BaseFragment() {
         initCategoryRow()
     }
 
-    private val systemDark get() =
-        Resources.getSystem().configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
-            Configuration.UI_MODE_NIGHT_YES
-
-    /** Like the note's format toolbar: keyboard colours, riding the keyboard's top edge (thumb reach). */
+    /** Like the note's format toolbar: riding the keyboard's top edge (thumb reach). */
     private fun initCategoryRow() {
         val row = binding.categoryRow
-        row.setBackgroundColor(if (systemDark) Color.BLACK else Color.WHITE)
+        row.setBackgroundColor(Color.BLACK)
         fun follow(insets: WindowInsetsCompat) {
             val bottom = insets.getInsets(
                 WindowInsetsCompat.Type.ime() or WindowInsetsCompat.Type.navigationBars()
@@ -428,7 +422,7 @@ class AppDrawerFragment : BaseFragment() {
                 minWidth = 48.dpToPx()
                 height = 48.dpToPx()
                 setPadding(12.dpToPx(), 0, 12.dpToPx(), 0)
-                setTextColor(if (systemDark) Color.WHITE else Color.BLACK)
+                setTextColor(Color.WHITE)
                 alpha = if (adapter.category == null || adapter.category == emoji) 1f else 0.4f
                 setOnClickListener {
                     adapter.category = if (adapter.category == emoji) null else emoji

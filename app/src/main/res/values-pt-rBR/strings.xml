@@ -46,10 +46,6 @@
     <string name="show_date_time">Mostrar data e hora</string>
     <string name="appearance">Aparência</string>
     <string name="gestures">Gestos</string>
-    <string name="theme_mode">Modo de tema</string>
-    <string name="system_default">Sistema</string>
-    <string name="dark">Escuro</string>
-    <string name="light">Claro</string>
     <string name="welcome_to_olauncher_settings">Bem-vindo às configurações!
         \n\nLembre-se, se você tiver alguma dúvida, nossa página Sobre tem a resposta.</string>
     <string name="keyboard_message">Olá, o teclado é a maneira mais rápida de encontrar e iniciar aplicativos no launchpad. Podemos pedir-lhe que mantenha isto ligado por mais alguns dias para depois decidir?

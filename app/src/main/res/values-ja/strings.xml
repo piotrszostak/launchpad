@@ -77,10 +77,6 @@
     <string name="show_date_time">日付時刻を表示する</string>
     <string name="appearance">外観</string>
     <string name="gestures">ジェスチャー</string>
-    <string name="theme_mode">テーマモード</string>
-    <string name="system_default">システム</string>
-    <string name="dark">ダーク</string>
-    <string name="light">ライト</string>
     <string name="welcome_to_olauncher_settings">設定へようこそ！
         \n\n質問がある場合は、私たちの「About」ページに答えがありますので、覚えておいてください。</string>
     <string name="keyboard_message">こんにちは、キーボードは launchpad でアプリを見つけて起動する最も速い方法です。もう数日間これをオンにしてから判断していただくようお願いできますか?選択は常にあなた次第です。</string>

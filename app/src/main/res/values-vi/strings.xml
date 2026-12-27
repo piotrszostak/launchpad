@@ -111,10 +111,6 @@
     <string name="show_date_time">Hiện ngày giờ</string>
     <string name="appearance">Giao diện</string>
     <string name="gestures">Cử chỉ</string>
-    <string name="theme_mode">Chế độ giao diện</string>
-    <string name="system_default">Hệ thống</string>
-    <string name="dark">Tối</string>
-    <string name="light">Sáng</string>
     <string name="welcome_to_olauncher_settings">Chào mừng bạn đến với phần cài đặt!
         \n\nHãy nhớ rằng, nếu bạn có bất kỳ câu hỏi nào, trang Giới thiệu sẽ có câu trả lời.</string>
     <string name="keyboard_message">Xin chào, bàn phím là cách nhanh nhất để tìm và mở ứng dụng trong launchpad. Chúng tôi có thể xin bạn giữ tính năng này bật thêm vài ngày rồi quyết định sau không?

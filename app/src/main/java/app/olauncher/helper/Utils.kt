@@ -8,8 +8,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.LauncherApps
-import android.content.res.Configuration
-import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import android.net.Uri
 import android.os.Build
 import android.os.UserHandle
@@ -28,7 +26,6 @@ import android.widget.Toast
 import androidx.annotation.AttrRes
 import androidx.annotation.ColorInt
 import androidx.annotation.RequiresApi
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.net.toUri
 import app.olauncher.BuildConfig
 import app.olauncher.R
@@ -388,9 +385,6 @@ fun isTablet(context: Context): Boolean {
     if (diagonalInches >= 7.0) return true
     return false
 }
-
-fun Context.isDarkThemeOn(): Boolean = resources.configuration.uiMode and
-    Configuration.UI_MODE_NIGHT_MASK == UI_MODE_NIGHT_YES
 
 fun Context.copyToClipboard(text: String) {
     val clipboardManager = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager

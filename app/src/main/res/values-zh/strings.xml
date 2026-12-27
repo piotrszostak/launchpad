@@ -77,10 +77,6 @@
     <string name="show_date_time">显示日期时间</string>
     <string name="appearance">外观</string>
     <string name="gestures">手势</string>
-    <string name="theme_mode">主题模式</string>
-    <string name="system_default">系统</string>
-    <string name="dark">黑暗</string>
-    <string name="light">光</string>
     <string name="welcome_to_olauncher_settings">欢迎来到设置！
         \n\n请记住，如果您有任何问题，我们的“关于”页面有答案。</string>
     <string name="keyboard_message">您好，键盘是在 launchpad 中查找和启动应用程序的最快方式。我们可以要求您再保留几天?

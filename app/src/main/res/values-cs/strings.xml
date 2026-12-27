@@ -111,10 +111,6 @@
     <string name="show_date_time">Zobrazit datum a čas</string>
     <string name="appearance">Vzhled</string>
     <string name="gestures">Gesta</string>
-    <string name="theme_mode">Motiv</string>
-    <string name="system_default">Systémový</string>
-    <string name="dark">Tmavý</string>
-    <string name="light">Světlý</string>
     <string name="welcome_to_olauncher_settings">Vítejte v nastavení!
         \n\nPamatujte, pokud máte jakékoli otázky, na stránce O aplikaci najdete odpovědi.</string>
     <string name="keyboard_message">Ahoj, klávesnice je nejrychlejší způsob, jak v launchpadu najít a spustit aplikace. Můžeme vás požádat, abyste ji nechali zapnutou ještě pár dní a pak se rozhodli?

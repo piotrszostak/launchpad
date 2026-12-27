@@ -8,7 +8,6 @@ import android.content.Intent
 import android.content.pm.LauncherActivityInfo
 import android.content.pm.LauncherApps
 import android.content.res.Configuration
-import android.content.res.Resources
 import android.graphics.Color
 import android.graphics.Typeface
 import android.os.BatteryManager
@@ -30,7 +29,6 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.RequiresApi
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.widget.TooltipCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.os.bundleOf
@@ -763,18 +761,13 @@ class HomeFragment :
     private fun initFormatToolbar() {
         val toolbar = binding.formatToolbar
         if (!prefs.formatToolbar) return
-        // Follow the system light/dark setting (like the keyboard), not the launcher's own theme mode
-        val systemDark =
-            Resources.getSystem().configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
-                Configuration.UI_MODE_NIGHT_YES
-        toolbar.setBackgroundColor(if (systemDark) 0xFF000000.toInt() else 0xFFFFFFFF.toInt())
-        val textColor = if (systemDark) Color.WHITE else Color.BLACK
+        toolbar.setBackgroundColor(Color.BLACK)
         val (undo, tools) = NoteTools.parse(prefs.noteTools)
             .filter { it.enabled }.map { it.tool }.partition { it == NoteTool.UNDO }
         if (undo.isEmpty() && tools.isEmpty()) return
         binding.formatUndo.isVisible = undo.isNotEmpty()
         binding.formatDivider.isVisible = undo.isNotEmpty() && tools.isNotEmpty()
-        binding.formatDivider.setBackgroundColor(ColorUtils.setAlphaComponent(textColor, 0x33))
+        binding.formatDivider.setBackgroundColor(ColorUtils.setAlphaComponent(Color.WHITE, 0x33))
         val buttons = tools.associateWith { tool ->
             val button = layoutInflater.inflate(R.layout.note_tool, binding.formatTools, false)
             (button as ImageView).setImageResource(tool.icon)
@@ -783,7 +776,7 @@ class HomeFragment :
             button
         } + (NoteTool.UNDO to binding.formatUndo)
         buttons.forEach { (tool, button) ->
-            button.setColorFilter(textColor)
+            button.setColorFilter(Color.WHITE)
             TooltipCompat.setTooltipText(button, button.contentDescription) // long-press names it
             button.setOnClickListener { useNoteTool(tool) }
         }

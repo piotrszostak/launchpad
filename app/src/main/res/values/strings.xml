@@ -67,10 +67,6 @@
     <string name="show_date_time">Show date time</string>
     <string name="appearance">Appearance</string>
     <string name="gestures">Gestures</string>
-    <string name="theme_mode">Theme mode</string>
-    <string name="system_default">System</string>
-    <string name="dark">Dark</string>
-    <string name="light">Light</string>
     <string name="welcome_to_olauncher_settings">Welcome to the settings!
         \n\nRemember, if you have any questions, our About page has the answer.</string>
     <string name="keyboard_message">Hi, keyboard is the fastest way to find and launch apps in launchpad. Can we request you to keep this On for a few more days and then decide?

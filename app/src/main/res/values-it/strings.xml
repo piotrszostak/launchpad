@@ -46,10 +46,6 @@
     <string name="show_date_time">Mostra data e ora</string>
     <string name="appearance">Aspetto</string>
     <string name="gestures">Gesti</string>
-    <string name="theme_mode">Modalità tema</string>
-    <string name="system_default">di sistema</string>
-    <string name="dark">Scuro</string>
-    <string name="light">Chiaro</string>
     <string name="welcome_to_olauncher_settings">Benvenuto nelle impostazioni!
         \n\nRicorda, se hai domande, la nostra pagina Informazioni ha la risposta.</string>
     <string name="keyboard_message">Ciao, la tastiera è il modo più veloce per trovare e avviare le app in launchpad. Possiamo chiederti di metterlo alla prova ancora per qualche giorno e poi decidere?

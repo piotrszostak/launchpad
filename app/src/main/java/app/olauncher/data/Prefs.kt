@@ -3,10 +3,9 @@ package app.olauncher.data
 import android.content.Context
 import android.content.SharedPreferences
 import android.view.Gravity
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.edit
 
-/** Mid-tone link blue, readable on both the dark and light theme. */
+/** Mid-tone link blue, readable on the dark theme. */
 const val RECENTS_OFF = 0
 const val RECENTS_LEFT = 1
 const val RECENTS_RIGHT = 2
@@ -38,7 +37,6 @@ class Prefs(context: Context) {
     private val HIDDEN_APPS = "HIDDEN_APPS"
     private val HIDDEN_APPS_UPDATED = "HIDDEN_APPS_UPDATED"
     private val SHOW_HINT_COUNTER = "SHOW_HINT_COUNTER"
-    private val APP_THEME = "APP_THEME"
     private val ABOUT_CLICKED = "ABOUT_CLICKED"
     private val RATE_CLICKED = "RATE_CLICKED"
     private val SHARE_SHOWN_TIME = "SHARE_SHOWN_TIME"
@@ -196,10 +194,6 @@ class Prefs(context: Context) {
     var swipeRightEnabled: Boolean
         get() = prefs.getBoolean(SWIPE_RIGHT_ENABLED, true)
         set(value) = prefs.edit { putBoolean(SWIPE_RIGHT_ENABLED, value).apply() }
-
-    var appTheme: Int
-        get() = prefs.getInt(APP_THEME, AppCompatDelegate.MODE_NIGHT_YES)
-        set(value) = prefs.edit { putInt(APP_THEME, value).apply() }
 
     var textSizeScale: Float
         get() = prefs.getFloat(TEXT_SIZE_SCALE, 1.0f)

@@ -45,10 +45,6 @@
     <string name="show_date_time">Dátum és idő megjelenítése</string>
     <string name="appearance">Megjelenés</string>
     <string name="gestures">Mozdulatok</string>
-    <string name="theme_mode">Téma mód</string>
-    <string name="system_default">Rendszer</string>
-    <string name="dark">Sötét</string>
-    <string name="light">Világos</string>
     <string name="welcome_to_olauncher_settings">Üdvözöljük a beállításokban!
         \n\nNe feledje, ha bármilyen kérdése van, az „Rólunk” oldalunk tartalmazza a választ.</string>
     <!--    <string name="share_message">Az Ön havi emlékeztetője - használja Ön a telefonját, és ne a telefonja Önt! Csak így tovább! Nagyszerűen csinálja!-->

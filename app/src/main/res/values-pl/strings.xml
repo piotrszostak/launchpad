@@ -76,10 +76,6 @@
     <string name="show_date_time">Pokaż datę i godzinę</string>
     <string name="appearance">Wygląd</string>
     <string name="gestures">Gesty</string>
-    <string name="theme_mode">Temat</string>
-    <string name="system_default">System</string>
-    <string name="dark">Ciemny</string>
-    <string name="light">Jasny</string>
     <string name="welcome_to_olauncher_settings">Witamy w ustawieniach!
         \n\nPamiętaj, jeśli masz jakiekolwiek pytania, nasza strona „O nas” ma odpowiedź.</string>
     <string name="keyboard_message">Cześć, klawiatura to najszybszy sposób znajdowania i uruchamiania aplikacji w launcherze launchpad. Czy możemy poprosić o pozostawienie tego włączonego jeszcze przez kilka dni, a następnie podjęcie decyzji?\n\nWybór zawsze należy do Ciebie.</string>

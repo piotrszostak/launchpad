@@ -46,10 +46,6 @@
     <string name="show_date_time">Показувати дату та час</string>
     <string name="appearance">Поява</string>
     <string name="gestures">Жести</string>
-    <string name="theme_mode">Тема</string>
-    <string name="system_default">Системна</string>
-    <string name="dark">Темна</string>
-    <string name="light">Світла</string>
     <string name="welcome_to_olauncher_settings">Ласкаво просимо до налаштувань!
         \n\nПам\'ятайте, якщо у вас є питання, на нашій сторінці «Про нас» є відповідь.</string>
     <string name="keyboard_message">Привіт, клавіатура - це найшвидший спосіб знайти та запустити програми в launchpad. Чи можемо ми попросити вас залишити це увімкненим ще на кілька днів, а потім прийняти рішення?
