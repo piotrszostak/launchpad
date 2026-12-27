@@ -24,3 +24,4 @@
   - Włączenie usługi dostępności nie może już samo włączać blokady dwuklikiem.
 - **2026-12-27, jedna strona startowa i jeden scratchpad.** Wybór właściciela: kilku stron aplikacji ani kilku stron notatki nie będzie. Usunięcie ich z aplikacji i ustawień to osobny krok po geście, z własnym planem; do ustalenia, co z tekstem i aplikacjami zapisanymi na dalszych stronach.
 - **2026-12-27, aktualizacja z centrali.** Aktualizacja z centrali 805c8bf → 1f46bdb (naniesiona z sesji centrali na prośbę użytkownika). Naniesione w `CLAUDE.md`: krótka instrukcja użycia w raporcie, gdy narzędzie jest gotowe; wynik komendy uruchamianej przez użytkownika agent czyta z pliku.
+- **2026-12-27, aktualizacja z centrali.** Aktualizacja z centrali 1f46bdb → 72aa629 (naniesiona z sesji centrali na prośbę użytkownika). Naniesione w `CLAUDE.md`: po „dalej” agent zaczyna ustalony krok bez osobnego „ok”.
