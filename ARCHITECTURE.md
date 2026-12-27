@@ -24,9 +24,9 @@ MainActivity (nav_graph.xml)
 
 | Ekran | Plik (linie) | Co robi |
 |---|---|---|
-| Główny | `ui/HomeFragment.kt` (1378) | notatka, zegar, data, bateria, czas ekranu, widżet, do 15 aplikacji na stronę, gesty, pasek formatowania |
+| Główny | `ui/HomeFragment.kt` (1296) | notatka, zegar, data, bateria, czas ekranu, widżet, do 15 aplikacji, gesty, pasek formatowania |
 | Lista aplikacji | `ui/AppDrawerFragment.kt` (536), `AppDrawerAdapter.kt` (449) | wyszukiwanie, uruchamianie, zmiana nazwy, ukrywanie, odinstalowanie, wybór aplikacji do miejsca lub gestu |
-| Ustawienia | `ui/SettingsFragment.kt` (1078) | wszystkie opcje, kopia i przywracanie, folder synchronizacji, widżet |
+| Ustawienia | `ui/SettingsFragment.kt` (1036) | wszystkie opcje, kopia i przywracanie, folder synchronizacji, widżet |
 | Wygląd zegara | `ui/ClockAppearanceFragment.kt` (187) | font, rozmiar, odstępy i format zegara oraz daty |
 
 - Lista aplikacji służy też do wybierania. Tryb podaje liczba `FLAG` w argumentach (`data/Constants.kt`): 100 uruchamianie, 101 ukryte, 1–8 i 209–215 miejsca na ekranie głównym, 11–15 gesty, zegar, kalendarz, czas ekranu.
@@ -39,12 +39,12 @@ MainActivity (nav_graph.xml)
 | Plik preferencji | Zawartość | Kopia w chmurze |
 |---|---|---|
 | `app.scratchpad.launcher` | ustawienia, aplikacje na ekranie, ukryte, nazwy nadane przez użytkownika | tak |
-| `app.scratchpad.launcher.scratchpad` | strony notatki, folder i stan synchronizacji | wykluczona (`xml/backup_rules.xml`, `data_extraction_rules.xml`) |
+| `app.scratchpad.launcher.scratchpad` | notatka, folder i stan synchronizacji | wykluczona (`xml/backup_rules.xml`, `data_extraction_rules.xml`) |
 
 - Dostęp tylko przez `data/Prefs.kt`: każde pole czyta i zapisuje preferencje wprost, bez powiadamiania o zmianach. Nazw plików nie zmieniać (dane i wyjątek z kopii w chmurze).
-- Miejsce aplikacji to numer = miejsce + strona × 15; klucze `APP_NAME_n`, `APP_PACKAGE_n`, `APP_USER_n` i podobne. Nazwa nadana aplikacji ma za klucz sam identyfikator pakietu.
-- **Notatka:** do 5 stron. Zapis 300 ms po ostatnim znaku oraz przy wyjściu z ekranu.
-- **Synchronizacja** (`helper/ScratchpadSync.kt`, `PageSync.kt`): jeden `scratchpad.md` w folderze wybranym przez użytkownika, scalanie trójstronne strona po stronie. Folder nie zgłasza zmian, więc ekran główny sprawdza go co 3 s.
+- Miejsce aplikacji to numer 1–15; klucze `APP_NAME_n`, `APP_PACKAGE_n`, `APP_USER_n` i podobne. Nazwa nadana aplikacji ma za klucz sam identyfikator pakietu.
+- **Notatka:** jedna. Zapis 300 ms po ostatnim znaku oraz przy wyjściu z ekranu.
+- **Synchronizacja** (`helper/ScratchpadSync.kt`, `NoteSync.kt`): jeden `scratchpad.md` w folderze wybranym przez użytkownika, scalanie trójstronne. Folder nie zgłasza zmian, więc ekran główny sprawdza go co 3 s.
 - **Kopia do pliku** (`helper/Backup.kt`): JSON z typem przy każdej wartości; bez folderu synchronizacji.
 
 ## Lista aplikacji i profile
@@ -61,9 +61,7 @@ MainActivity (nav_graph.xml)
 |---|---|
 | w górę | lista aplikacji |
 | w dół | powiadomienia albo wyszukiwarka |
-| w bok na dolnej połowie | strona aplikacji, a przy jednej stronie wybrana aplikacja |
-| w bok na zegarze i dacie | zawsze wybrana aplikacja |
-| w bok na notatce | strona notatki, a przy jednej stronie wybrana aplikacja |
+| w bok | wybrana aplikacja albo ostatnie aplikacje |
 | dwukrotne stuknięcie | blokada ekranu (gdy włączona) |
 | przytrzymanie | ustawienia; na aplikacji, zegarze i dacie wybór aplikacji |
 | szczypanie na notatce | rozmiar tekstu |
@@ -90,12 +88,12 @@ Porównanie kodu `79ceb6d` (Olauncher) z `8e50298`; historie gita nie są połą
 
 - **Usunięte:** codzienna tapeta (z WorkManagerem oraz uprawnieniami `INTERNET` i `SET_WALLPAPER`), promocja wersji Pro, prośby o ocenę, udostępnienie i wsparcie, linki do innych aplikacji i sieci społecznościowych autora.
 - **Uproszczone:** liczenie czasu ekranu (jeden plik zamiast czterech).
-- **Dodane:** notatka z Markdownem, strony, synchronizacja, kopia do pliku, widżet, ostatnio używane aplikacje, ikony, wygląd zegara, układ 1–3 kolumn, kategorie emoji.
+- **Dodane:** notatka z Markdownem, strony (usunięte w forku), synchronizacja, kopia do pliku, widżet, ostatnio używane aplikacje, ikony, wygląd zegara, układ 1–3 kolumn, kategorie emoji.
 - „Przycisk ekranu głównego pokazuje ostatnie aplikacje” był wyłączony już w Olauncherze; został zakomentowany kod.
 
 ## Testy
 
-Testy jednostkowe obejmują czystą logikę: Markdown, scalanie stron, kopię, miejsca aplikacji, czas ekranu, ostatnie aplikacje. Ekrany, `Prefs`, lista aplikacji i gesty nie mają testów; sprawdza je tylko telefon (`scripts/smoke.sh`).
+Testy jednostkowe obejmują czystą logikę: Markdown, scalanie notatki, kopię, miejsca aplikacji, czas ekranu, ostatnie aplikacje. Ekrany, `Prefs`, lista aplikacji i gesty nie mają testów; sprawdza je tylko telefon (`scripts/smoke.sh`).
 
 ## Słabe miejsca zauważone przy analizie
 
