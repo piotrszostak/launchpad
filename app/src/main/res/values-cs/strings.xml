@@ -186,4 +186,7 @@
     <string name="restricted_settings_hint">Pokud je přepínač šedý (Android 13+): otevřete Informace o aplikaci → ⋮ → Povolit omezená nastavení a zkuste to znovu.</string>
     <string name="home_zone_height">Výška oblasti hodin a aplikací</string>
     <string name="home_zone_auto">Automaticky</string>
+    <string name="settings_app_list">Seznam aplikací</string>
+    <string name="settings_clock">Hodiny a datum</string>
+    <string name="settings_backup">Záloha a synchronizace</string>
 </resources>

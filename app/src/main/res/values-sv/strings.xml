@@ -186,4 +186,7 @@
     <string name="move_down">Flytta ned</string>
     <string name="home_zone_height">Höjd på klocka och appar</string>
     <string name="home_zone_auto">Automatisk</string>
+    <string name="settings_app_list">Applista</string>
+    <string name="settings_clock">Klocka och datum</string>
+    <string name="settings_backup">Säkerhetskopia och synk</string>
 </resources><!-- Swedish -->

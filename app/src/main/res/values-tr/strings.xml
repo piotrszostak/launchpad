@@ -188,4 +188,7 @@
     <string name="move_down">Aşağı taşı</string>
     <string name="home_zone_height">Saat ve uygulama alanının yüksekliği</string>
     <string name="home_zone_auto">Otomatik</string>
+    <string name="settings_app_list">Uygulama listesi</string>
+    <string name="settings_clock">Saat ve tarih</string>
+    <string name="settings_backup">Yedekleme ve senkronizasyon</string>
 </resources><!-- Turkish -->

@@ -186,4 +186,7 @@
     <string name="move_down">Bajar</string>
     <string name="home_zone_height">Altura del reloj y las apps</string>
     <string name="home_zone_auto">Automática</string>
+    <string name="settings_app_list">Cajón de apps</string>
+    <string name="settings_clock">Reloj y fecha</string>
+    <string name="settings_backup">Respaldo y sincronización</string>
 </resources><!-- Spanish -->

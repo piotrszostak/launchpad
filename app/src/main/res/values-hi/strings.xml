@@ -186,4 +186,7 @@
     <string name="restricted_settings_hint">अगर स्विच धूसर है (Android 13+): ऐप की जानकारी → ⋮ → प्रतिबंधित सेटिंग की अनुमति दें खोलें, फिर दोबारा कोशिश करें।</string>
     <string name="home_zone_height">घड़ी और ऐप्स की ऊंचाई</string>
     <string name="home_zone_auto">अपने आप</string>
+    <string name="settings_app_list">ऐप सूची</string>
+    <string name="settings_clock">घड़ी और तारीख</string>
+    <string name="settings_backup">बैकअप और सिंक</string>
 </resources>

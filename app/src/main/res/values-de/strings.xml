@@ -188,4 +188,7 @@
     <string name="move_down">Nach unten</string>
     <string name="home_zone_height">Höhe von Uhr und Apps</string>
     <string name="home_zone_auto">Automatisch</string>
+    <string name="settings_app_list">App-Liste</string>
+    <string name="settings_clock">Uhr und Datum</string>
+    <string name="settings_backup">Sicherung und Sync</string>
 </resources>

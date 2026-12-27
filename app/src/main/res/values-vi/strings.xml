@@ -186,4 +186,7 @@
     <string name="restricted_settings_hint">Nếu công tắc bị mờ (Android 13+): mở Thông tin ứng dụng → ⋮ → Cho phép chế độ cài đặt hạn chế, rồi thử lại.</string>
     <string name="home_zone_height">Chiều cao của đồng hồ và ứng dụng</string>
     <string name="home_zone_auto">Tự động</string>
+    <string name="settings_app_list">Danh sách ứng dụng</string>
+    <string name="settings_clock">Đồng hồ và ngày</string>
+    <string name="settings_backup">Sao lưu và đồng bộ</string>
 </resources>

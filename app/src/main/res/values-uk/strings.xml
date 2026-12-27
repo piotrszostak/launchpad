@@ -188,4 +188,7 @@
     <string name="move_down">Вниз</string>
     <string name="home_zone_height">Висота годинника й додатків</string>
     <string name="home_zone_auto">Автоматично</string>
+    <string name="settings_app_list">Список додатків</string>
+    <string name="settings_clock">Годинник і дата</string>
+    <string name="settings_backup">Копія та синхронізація</string>
 </resources><!-- Ukrainian -->

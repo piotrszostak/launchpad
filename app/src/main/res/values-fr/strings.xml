@@ -187,4 +187,7 @@
     <string name="move_down">Descendre</string>
     <string name="home_zone_height">Hauteur de l\'horloge et des applis</string>
     <string name="home_zone_auto">Automatique</string>
+    <string name="settings_app_list">Liste d\'applis</string>
+    <string name="settings_clock">Horloge et date</string>
+    <string name="settings_backup">Sauvegarde et synchro</string>
 </resources><!-- French -->

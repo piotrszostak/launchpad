@@ -186,4 +186,7 @@
     <string name="restricted_settings_hint">Dacă comutatorul este inactiv (Android 13+): deschide Informații despre aplicație → ⋮ → Permite setările restricționate, apoi încearcă din nou.</string>
     <string name="home_zone_height">Înălțimea ceasului și a aplicațiilor</string>
     <string name="home_zone_auto">Automată</string>
+    <string name="settings_app_list">Lista de aplicații</string>
+    <string name="settings_clock">Ceas și dată</string>
+    <string name="settings_backup">Backup și sincronizare</string>
 </resources>

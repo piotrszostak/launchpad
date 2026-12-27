@@ -188,4 +188,7 @@
     <string name="move_down">Sposta giù</string>
     <string name="home_zone_height">Altezza di orologio e app</string>
     <string name="home_zone_auto">Automatica</string>
+    <string name="settings_app_list">Elenco app</string>
+    <string name="settings_clock">Orologio e data</string>
+    <string name="settings_backup">Backup e sincronizzazione</string>
 </resources><!-- Italian -->

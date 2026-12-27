@@ -188,4 +188,7 @@
     <string name="move_down">Вниз</string>
     <string name="home_zone_height">Высота часов и приложений</string>
     <string name="home_zone_auto">Автоматически</string>
+    <string name="settings_app_list">Список приложений</string>
+    <string name="settings_clock">Часы и дата</string>
+    <string name="settings_backup">Копия и синхронизация</string>
 </resources><!-- Russian -->

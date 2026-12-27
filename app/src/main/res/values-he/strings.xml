@@ -183,4 +183,7 @@
     <string name="move_down">הזזה למטה</string>
     <string name="home_zone_height">גובה אזור השעון והאפליקציות</string>
     <string name="home_zone_auto">אוטומטי</string>
+    <string name="settings_app_list">רשימת האפליקציות</string>
+    <string name="settings_clock">שעון ותאריך</string>
+    <string name="settings_backup">גיבוי וסנכרון</string>
 </resources>

@@ -187,4 +187,7 @@
     <string name="move_down">Przesuń w dół</string>
     <string name="home_zone_height">Wysokość strefy aplikacji</string>
     <string name="home_zone_auto">Automatycznie</string>
+    <string name="settings_app_list">Lista aplikacji</string>
+    <string name="settings_clock">Zegar i data</string>
+    <string name="settings_backup">Kopia i synchronizacja</string>
 </resources><!-- Polish -->

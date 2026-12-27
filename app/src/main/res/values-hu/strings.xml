@@ -189,4 +189,7 @@
     <string name="move_down">Lejjebb</string>
     <string name="home_zone_height">Az óra és az alkalmazások magassága</string>
     <string name="home_zone_auto">Automatikus</string>
+    <string name="settings_app_list">Alkalmazáslista</string>
+    <string name="settings_clock">Óra és dátum</string>
+    <string name="settings_backup">Biztonsági mentés és szinkronizálás</string>
 </resources><!-- Hungarian -->

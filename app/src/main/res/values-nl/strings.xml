@@ -188,4 +188,7 @@
     <string name="move_down">Omlaag</string>
     <string name="home_zone_height">Hoogte van klok en apps</string>
     <string name="home_zone_auto">Automatisch</string>
+    <string name="settings_app_list">App-lijst</string>
+    <string name="settings_clock">Klok en datum</string>
+    <string name="settings_backup">Back-up en synchronisatie</string>
 </resources><!-- Dutch -->

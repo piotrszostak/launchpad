@@ -182,4 +182,7 @@
     <string name="restricted_settings_hint">스위치가 회색으로 표시되면 (Android 13+): 앱 정보 → ⋮ → 제한된 설정 허용을 연 다음 다시 시도하세요.</string>
     <string name="home_zone_height">시계와 앱 영역 높이</string>
     <string name="home_zone_auto">자동</string>
+    <string name="settings_app_list">앱 목록</string>
+    <string name="settings_clock">시계 및 날짜</string>
+    <string name="settings_backup">백업 및 동기화</string>
 </resources>

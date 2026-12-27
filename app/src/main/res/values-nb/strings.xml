@@ -185,4 +185,7 @@
     <string name="restricted_settings_hint">Hvis bryteren er nedtonet (Android 13+): Åpne Appinfo → ⋮ → Tillat begrensede innstillinger, og prøv igjen.</string>
     <string name="home_zone_height">Høyde på klokke og apper</string>
     <string name="home_zone_auto">Automatisk</string>
+    <string name="settings_app_list">Appliste</string>
+    <string name="settings_clock">Klokke og dato</string>
+    <string name="settings_backup">Sikkerhetskopi og synkronisering</string>
 </resources>

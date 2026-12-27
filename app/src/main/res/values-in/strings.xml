@@ -186,4 +186,7 @@
     <string name="move_down">Turunkan</string>
     <string name="home_zone_height">Tinggi jam dan aplikasi</string>
     <string name="home_zone_auto">Otomatis</string>
+    <string name="settings_app_list">Daftar aplikasi</string>
+    <string name="settings_clock">Jam dan tanggal</string>
+    <string name="settings_backup">Cadangan dan sinkronisasi</string>
 </resources><!-- Indonesian -->

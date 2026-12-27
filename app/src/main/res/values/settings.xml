@@ -14,4 +14,7 @@
     <string name="right_column">Right column</string>
     <string name="recent_apps_permission">Allow usage access to show recent apps</string>
     <string name="scratchpad_line_height">Scratchpad line height</string>
+    <string name="settings_app_list">App list</string>
+    <string name="settings_clock">Clock and date</string>
+    <string name="settings_backup">Backup and sync</string>
 </resources>

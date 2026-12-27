@@ -185,4 +185,7 @@
     <string name="move_down">نقل لأسفل</string>
     <string name="home_zone_height">ارتفاع منطقة الساعة والتطبيقات</string>
     <string name="home_zone_auto">تلقائي</string>
+    <string name="settings_app_list">قائمة التطبيقات</string>
+    <string name="settings_clock">الساعة والتاريخ</string>
+    <string name="settings_backup">النسخ الاحتياطي والمزامنة</string>
 </resources>

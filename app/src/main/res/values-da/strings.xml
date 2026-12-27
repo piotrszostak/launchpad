@@ -185,4 +185,7 @@
     <string name="restricted_settings_hint">Hvis kontakten er nedtonet (Android 13+): Åbn Appinfo → ⋮ → Tillad begrænsede indstillinger, og prøv igen.</string>
     <string name="home_zone_height">Højde på ur og apps</string>
     <string name="home_zone_auto">Automatisk</string>
+    <string name="settings_app_list">Appliste</string>
+    <string name="settings_clock">Ur og dato</string>
+    <string name="settings_backup">Sikkerhedskopi og synkronisering</string>
 </resources>
