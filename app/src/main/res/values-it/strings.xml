@@ -158,7 +158,6 @@
     <string name="home_bottom_margin">Spazio sotto le app della Home</string>
     <string name="home_columns">Colonne delle app della Home</string>
     <string name="date_time_top">Orologio in alto</string>
-    <string name="wallpaper_dim">Scurisci lo sfondo</string>
     <string name="sink">Sposta giù</string>
     <string name="raise">Sposta su</string>
     <string name="restricted_settings_hint">Se l\'interruttore è disattivato (Android 13+): apri Info app → ⋮ → Consenti impostazioni con limitazioni, poi riprova.</string>

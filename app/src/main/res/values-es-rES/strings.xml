@@ -158,7 +158,6 @@
     <string name="home_bottom_margin">Espacio bajo las apps de inicio</string>
     <string name="home_columns">Columnas de apps de inicio</string>
     <string name="date_time_top">Reloj arriba</string>
-    <string name="wallpaper_dim">Oscurecer fondo de pantalla</string>
     <string name="sink">Bajar</string>
     <string name="raise">Subir</string>
     <string name="restricted_settings_hint">Si el interruptor está atenuado (Android 13+): abre Información de la app → ⋮ → Permitir ajustes restringidos y vuelve a intentarlo.</string>

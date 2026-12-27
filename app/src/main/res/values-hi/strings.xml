@@ -181,7 +181,6 @@
     <string name="home_bottom_margin">होम ऐप के नीचे जगह</string>
     <string name="home_columns">होम ऐप के कॉलम</string>
     <string name="date_time_top">घड़ी ऊपर</string>
-    <string name="wallpaper_dim">वॉलपेपर धुंधला करें</string>
     <string name="sink">नीचे करें</string>
     <string name="raise">ऊपर करें</string>
     <string name="restricted_settings_hint">अगर स्विच धूसर है (Android 13+): ऐप की जानकारी → ⋮ → प्रतिबंधित सेटिंग की अनुमति दें खोलें, फिर दोबारा कोशिश करें।</string>

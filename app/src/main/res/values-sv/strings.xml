@@ -156,7 +156,6 @@
     <string name="home_bottom_margin">Utrymme under startapparna</string>
     <string name="home_columns">Kolumner för startappar</string>
     <string name="date_time_top">Klocka överst</string>
-    <string name="wallpaper_dim">Dämpa bakgrundsbilden</string>
     <string name="sink">Sänk</string>
     <string name="raise">Höj</string>
     <string name="restricted_settings_hint">Om reglaget är gråtonat (Android 13+): öppna Appinfo → ⋮ → Tillåt begränsade inställningar och försök igen.</string>

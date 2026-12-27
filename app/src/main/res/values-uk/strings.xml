@@ -158,7 +158,6 @@
     <string name="home_bottom_margin">Відступ під додатками головного екрана</string>
     <string name="home_columns">Колонки додатків головного екрана</string>
     <string name="date_time_top">Годинник угорі</string>
-    <string name="wallpaper_dim">Затемнити шпалери</string>
     <string name="sink">Донизу</string>
     <string name="raise">Догори</string>
     <string name="restricted_settings_hint">Якщо перемикач неактивний (Android 13+): відкрийте «Про додаток» → ⋮ → «Дозволити обмежені налаштування», а потім спробуйте ще раз.</string>

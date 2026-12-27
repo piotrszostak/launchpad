@@ -410,18 +410,6 @@ class SettingsFragment :
                 populateLayoutSettings()
             }
 
-            R.id.wallpaperDimValue -> pick(
-                R.string.wallpaper_dim,
-                listOf(0, 20, 40, 60, 80).map {
-                    "$it%" to
-                        it
-                },
-                prefs.wallpaperDim
-            ) {
-                prefs.wallpaperDim = it
-                populateLayoutSettings()
-            }
-
             R.id.homeColumnsValue -> pick(
                 R.string.home_columns,
                 (1..2).map {
@@ -513,7 +501,7 @@ class SettingsFragment :
             binding.dateTime, binding.swipeLeftApp, binding.swipeRightApp, binding.swipeDownAction,
             binding.textSizeValue, binding.scratchpadSizeValue, binding.scratchpadLineSpacing, binding.textColour, binding.appIcons,
             binding.recentApps, binding.appSpacingValue, binding.appTextScaleValue, binding.homeBottomMarginValue,
-            binding.homeColumnsValue, binding.wallpaperDimValue, binding.dateTimeTop
+            binding.homeColumnsValue, binding.dateTimeTop
         ).forEach { v -> (v.parent as View).setOnClickListener { onClick(v) } }
         listOf(binding.alignment, binding.swipeLeftApp, binding.swipeRightApp, binding.toggleLock)
             .forEach { v -> (v.parent as View).setOnLongClickListener { onLongClick(v) } }
@@ -714,7 +702,6 @@ class SettingsFragment :
             if (it == 0) getString(R.string.home_zone_auto) else "$it%"
         }
         binding.homeColumnsValue.text = "${prefs.homeColumns}"
-        binding.wallpaperDimValue.text = "${prefs.wallpaperDim}%"
         binding.dateTimeTop.isChecked = prefs.dateTimeTop
     }
 

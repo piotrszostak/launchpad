@@ -180,7 +180,6 @@
     <string name="home_bottom_margin">Tila aloitusnäytön sovellusten alla</string>
     <string name="home_columns">Aloitusnäytön sovellusten sarakkeet</string>
     <string name="date_time_top">Kello ylhäällä</string>
-    <string name="wallpaper_dim">Himmennä taustakuva</string>
     <string name="sink">Alas</string>
     <string name="raise">Ylös</string>
     <string name="restricted_settings_hint">Jos kytkin on harmaana (Android 13+): avaa Sovelluksen tiedot → ⋮ → Salli rajoitetut asetukset ja yritä uudelleen.</string>

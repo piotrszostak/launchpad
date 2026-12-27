@@ -158,7 +158,6 @@
     <string name="home_bottom_margin">Отступ под приложениями главного экрана</string>
     <string name="home_columns">Колонки приложений главного экрана</string>
     <string name="date_time_top">Часы сверху</string>
-    <string name="wallpaper_dim">Затемнить обои</string>
     <string name="sink">Вниз</string>
     <string name="raise">Вверх</string>
     <string name="restricted_settings_hint">Если переключатель неактивен (Android 13+): откройте «О приложении» → ⋮ → «Разрешить доступ к настройкам», затем повторите попытку.</string>

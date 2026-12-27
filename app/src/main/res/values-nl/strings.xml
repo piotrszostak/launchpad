@@ -158,7 +158,6 @@
     <string name="home_bottom_margin">Ruimte onder de start-apps</string>
     <string name="home_columns">Kolommen van start-apps</string>
     <string name="date_time_top">Klok bovenaan</string>
-    <string name="wallpaper_dim">Achtergrond dimmen</string>
     <string name="sink">Omlaag</string>
     <string name="raise">Omhoog</string>
     <string name="restricted_settings_hint">Als de schakelaar grijs is (Android 13+): open App-info → ⋮ → Beperkte instellingen toestaan en probeer het opnieuw.</string>

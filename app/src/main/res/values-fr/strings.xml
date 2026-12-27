@@ -157,7 +157,6 @@
     <string name="home_bottom_margin">Espace sous les applis d\'accueil</string>
     <string name="home_columns">Colonnes des applis d\'accueil</string>
     <string name="date_time_top">Horloge en haut</string>
-    <string name="wallpaper_dim">Assombrir le fond d\'écran</string>
     <string name="sink">Descendre</string>
     <string name="raise">Remonter</string>
     <string name="restricted_settings_hint">Si l\'interrupteur est grisé (Android 13+) : ouvrez Infos sur l\'appli → ⋮ → Autoriser les paramètres restreints, puis réessayez.</string>

@@ -158,7 +158,6 @@
     <string name="home_bottom_margin">Ana ekran uygulamalarının altındaki boşluk</string>
     <string name="home_columns">Ana ekran uygulama sütunları</string>
     <string name="date_time_top">Saat üstte</string>
-    <string name="wallpaper_dim">Duvar kağıdını karart</string>
     <string name="sink">Aşağı al</string>
     <string name="raise">Yukarı al</string>
     <string name="restricted_settings_hint">Anahtar griyse (Android 13+): Uygulama bilgisi → ⋮ → Kısıtlanmış ayarlara izin ver\'i açın ve tekrar deneyin.</string>

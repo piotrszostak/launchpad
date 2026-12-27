@@ -181,7 +181,6 @@
     <string name="home_bottom_margin">Χώρος κάτω από τις εφαρμογές αρχικής οθόνης</string>
     <string name="home_columns">Στήλες εφαρμογών αρχικής οθόνης</string>
     <string name="date_time_top">Ρολόι επάνω</string>
-    <string name="wallpaper_dim">Σκίαση ταπετσαρίας</string>
     <string name="sink">Κάτω</string>
     <string name="raise">Πάνω</string>
     <string name="restricted_settings_hint">Αν ο διακόπτης είναι γκριζαρισμένος (Android 13+): ανοίξτε Πληροφορίες εφαρμογής → ⋮ → Να επιτρέπονται οι περιορισμένες ρυθμίσεις και δοκιμάστε ξανά.</string>

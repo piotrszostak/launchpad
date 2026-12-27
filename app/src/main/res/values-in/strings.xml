@@ -156,7 +156,6 @@
     <string name="home_bottom_margin">Ruang di bawah aplikasi layar utama</string>
     <string name="home_columns">Kolom aplikasi layar utama</string>
     <string name="date_time_top">Jam di atas</string>
-    <string name="wallpaper_dim">Redupkan wallpaper</string>
     <string name="sink">Turunkan</string>
     <string name="raise">Naikkan</string>
     <string name="restricted_settings_hint">Jika tombol berwarna abu-abu (Android 13+): buka Info aplikasi → ⋮ → Izinkan setelan terbatas, lalu coba lagi.</string>

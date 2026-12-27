@@ -181,7 +181,6 @@
     <string name="home_bottom_margin">Místo pod aplikacemi na ploše</string>
     <string name="home_columns">Sloupce aplikací na ploše</string>
     <string name="date_time_top">Hodiny nahoře</string>
-    <string name="wallpaper_dim">Ztlumit tapetu</string>
     <string name="sink">Dolů</string>
     <string name="raise">Nahoru</string>
     <string name="restricted_settings_hint">Pokud je přepínač šedý (Android 13+): otevřete Informace o aplikaci → ⋮ → Povolit omezená nastavení a zkuste to znovu.</string>

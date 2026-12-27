@@ -139,7 +139,6 @@
     <string name="home_bottom_margin">Space below home apps</string>
     <string name="home_columns">Home app columns</string>
     <string name="date_time_top">Clock at top</string>
-    <string name="wallpaper_dim">Dim wallpaper</string>
     <string name="sink">Sink</string>
     <string name="raise">Raise</string>
     <string name="restricted_settings_hint">If the switch is greyed out (Android 13+): open App info → ⋮ → Allow restricted settings, then try again.</string>
