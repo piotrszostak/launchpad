@@ -179,4 +179,6 @@
     <string name="sink">Hạ xuống</string>
     <string name="raise">Đưa lên</string>
     <string name="restricted_settings_hint">Nếu công tắc bị mờ (Android 13+): mở Thông tin ứng dụng → ⋮ → Cho phép chế độ cài đặt hạn chế, rồi thử lại.</string>
+    <string name="home_zone_height">Chiều cao của đồng hồ và ứng dụng</string>
+    <string name="home_zone_auto">Tự động</string>
 </resources>

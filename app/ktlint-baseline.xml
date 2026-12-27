@@ -107,17 +107,14 @@
     <file name="app/src/main/java/app/olauncher/ui/AppDrawerFragment.kt">
         <error line="174" column="29" source="standard:mixed-condition-operators" />
     </file>
-    <file name="app/src/main/java/app/olauncher/ui/HomeFragment.kt">
-        <error line="761" column="101" source="standard:max-line-length" />
-    </file>
     <file name="app/src/main/java/app/olauncher/ui/SettingsFragment.kt">
-        <error line="537" column="101" source="standard:max-line-length" />
-        <error line="539" column="101" source="standard:max-line-length" />
-        <error line="540" column="101" source="standard:max-line-length" />
         <error line="541" column="101" source="standard:max-line-length" />
-        <error line="542" column="101" source="standard:max-line-length" />
-        <error line="584" column="101" source="standard:max-line-length" />
-        <error line="594" column="101" source="standard:max-line-length" />
+        <error line="543" column="101" source="standard:max-line-length" />
+        <error line="544" column="101" source="standard:max-line-length" />
+        <error line="545" column="101" source="standard:max-line-length" />
+        <error line="546" column="101" source="standard:max-line-length" />
+        <error line="588" column="101" source="standard:max-line-length" />
+        <error line="598" column="101" source="standard:max-line-length" />
     </file>
     <file name="app/src/test/java/app/olauncher/helper/BackupTest.kt">
         <error line="26" column="101" source="standard:max-line-length" />

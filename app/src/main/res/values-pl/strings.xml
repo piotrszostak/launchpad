@@ -180,4 +180,6 @@
     <string name="scratchpad_accent_preview">Link w Twojej notatce</string>
     <string name="format_done">Gotowe</string>
     <string name="format_clear_done">Wyczyść ✓</string>
+    <string name="home_zone_height">Wysokość strefy aplikacji</string>
+    <string name="home_zone_auto">Automatycznie</string>
 </resources><!-- Polish -->

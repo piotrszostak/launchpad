@@ -22,6 +22,7 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewTreeObserver
 import android.view.WindowInsets
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -40,6 +41,7 @@ import androidx.core.view.children
 import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
 import androidx.core.view.setPadding
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.Observer
@@ -50,12 +52,14 @@ import app.olauncher.MainViewModel
 import app.olauncher.R
 import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
+import app.olauncher.data.MAX_HOME_APPS
 import app.olauncher.data.Prefs
 import app.olauncher.data.RECENTS_LEFT
 import app.olauncher.data.RECENTS_OFF
 import app.olauncher.databinding.FragmentHomeBinding
 import app.olauncher.helper.ClockAppearance
 import app.olauncher.helper.Debouncer
+import app.olauncher.helper.HOME_ZONE_MAX_PERCENT
 import app.olauncher.helper.MarkdownAction
 import app.olauncher.helper.MarkdownFormatter
 import app.olauncher.helper.MarkdownStyler
@@ -66,6 +70,7 @@ import app.olauncher.helper.appUsagePermissionGranted
 import app.olauncher.helper.applyAppLabelStyle
 import app.olauncher.helper.dpToPx
 import app.olauncher.helper.expandNotificationDrawer
+import app.olauncher.helper.fitHomeGrid
 import app.olauncher.helper.getColorFromAttr
 import app.olauncher.helper.getUserHandleFromString
 import app.olauncher.helper.hideKeyboard
@@ -106,7 +111,10 @@ class HomeFragment :
     private val recentsOn get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
         prefs.recentAppsColumn != RECENTS_OFF
 
-    /** Slots 9-15, only in the three-column layout. */
+    /** Rows per column the grid was last built with. */
+    private var arrangedRows = 0
+
+    /** Slots 9-14, absent while recent apps fill the second column. */
     private var extraSlots: List<TextView> = emptyList()
     private val slots get() = with(binding) {
         listOf(homeApp1, homeApp2, homeApp3, homeApp4, homeApp5, homeApp6, homeApp7, homeApp8)
@@ -203,10 +211,24 @@ class HomeFragment :
                 prefs.wallpaperDim * 255 / 100
             )
         )
-        // Recent apps fill slots 5-8, so they keep the original two columns of four.
-        val columns = if (recentsOn) 2 else prefs.homeColumns
+        // Recent apps fill slots 5-8, so they keep the two columns of four from the layout file.
         extraSlots = emptyList() // a recreated view must not keep the old binding's slots
-        if (columns != 2) arrangeColumns(columns)
+        if (!recentsOn) {
+            extraSlots = (9..MAX_HOME_APPS).map { n ->
+                val slot = layoutInflater.inflate(
+                    R.layout.home_app_slot,
+                    binding.homeAppsGrid,
+                    false
+                )
+                (slot as TextView).apply { tag = "$n" }
+            }
+            arrangeColumns(MAX_HOME_APPS / 2)
+        }
+        listOf(binding.homeColumns, binding.widgetFrame, binding.dateTimeLayout).forEach {
+            it.addOnLayoutChangeListener { _, _, top, _, bottom, _, oldTop, _, oldBottom ->
+                if (bottom - top != oldBottom - oldTop && _binding != null) fitBeforeDraw()
+            }
+        }
         if (prefs.dateTimeTop &&
             resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE
         ) {
@@ -226,21 +248,18 @@ class HomeFragment :
         }
     }
 
-    /** Rebuilds the grid as columns filled top to bottom: one column of 8, or three of 5 (15 apps). */
-    private fun arrangeColumns(columns: Int) {
+    /** Rebuilds the grid as columns filled top to bottom, [perColumn] apps in all but the last. */
+    private fun arrangeColumns(perColumn: Int) {
+        arrangedRows = perColumn
         val grid = binding.homeAppsGrid
-        if (columns == 3) {
-            extraSlots = (9..15).map { n ->
-                (layoutInflater.inflate(R.layout.home_app_slot, grid, false) as TextView).apply {
-                    tag =
-                        "$n"
-                }
-            }
-        }
         val all = slots
         all.forEach { (it.parent as? ViewGroup)?.removeView(it) }
         grid.removeAllViews()
-        all.chunked(if (columns == 3) 5 else all.size).forEach { column ->
+        val columns = when (prefs.homeColumns) {
+            1 -> listOf(all)
+            else -> listOf(all.take(perColumn), all.drop(perColumn))
+        }
+        columns.forEach { column ->
             grid.addView(
                 LinearLayout(requireContext()).apply {
                     orientation = LinearLayout.VERTICAL
@@ -259,6 +278,90 @@ class HomeFragment :
         }
     }
 
+    /** Runs [fitHomeZone] once sizes are known, before the user sees a frame that doesn't fit. */
+    private fun fitBeforeDraw() {
+        val root = binding.mainLayout
+        root.viewTreeObserver.addOnPreDrawListener(object : ViewTreeObserver.OnPreDrawListener {
+            override fun onPreDraw(): Boolean {
+                root.viewTreeObserver.removeOnPreDrawListener(this)
+                return _binding?.mainLayout !== root || !fitHomeZone()
+            }
+        })
+        root.invalidate()
+    }
+
+    /** Sizes the zone under the note and shows as many apps as fit. True if anything changed. */
+    private fun fitHomeZone(): Boolean {
+        val landscape =
+            resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        val screen = binding.homeColumns.height
+        val percent = prefs.homeZonePercent
+        val layout = binding.homeAppsLayout
+        val used = layout.paddingTop + layout.paddingBottom +
+            layout.children.filter { it.isVisible && it !== binding.homeAppsGridContainer }
+                .sumOf { it.height }
+        // Sizing itself, the zone leaves the note its share also when the clock sits above the note.
+        val clockOnTop = binding.dateTimeLayout.takeIf {
+            it.isVisible && it.parent === binding.homeColumns
+        }?.height ?: 0
+        val autoPercent =
+            if (binding.widgetFrame.isVisible) AUTO_ZONE_WIDGET_PERCENT else HOME_ZONE_MAX_PERCENT
+        // Never lower than the widget and clock, which would be cut off.
+        val zone = when {
+            landscape -> screen
+            percent == 0 -> screen * autoPercent / 100 - clockOnTop
+            else -> (screen * percent / 100).coerceAtLeast(used).coerceAtMost(screen)
+        }
+        var changed = false
+        val height = if (percent == 0) ViewGroup.LayoutParams.WRAP_CONTENT else zone
+        if (!landscape && binding.homeControls.layoutParams.height != height) {
+            binding.homeControls.updateLayoutParams { this.height = height }
+            changed = true
+        }
+
+        val columns = if (recentsOn) 2 else prefs.homeColumns
+        val pinned = prefs.homeAppsNum.coerceAtMost(if (recentsOn) RECENTS_FROM else MAX_HOME_APPS)
+        // Same width as in the layout, so measuring leaves the text laid out as it is drawn.
+        val width = View.MeasureSpec.makeMeasureSpec(
+            binding.homeAppsGrid.width / columns,
+            View.MeasureSpec.EXACTLY
+        )
+        val textHeight = slots.maxOf {
+            it.measure(width, View.MeasureSpec.UNSPECIFIED)
+            it.measuredHeight - it.paddingTop - it.paddingBottom
+        }
+        val grid = fitHomeGrid(
+            apps = if (recentsOn) 2 * RECENTS_FROM else pinned,
+            columns = columns,
+            available = zone - used,
+            textHeight = textHeight,
+            padding = (resources.getDimension(R.dimen.home_app_padding_vertical) * prefs.appSpacing)
+                .toInt(),
+            minPadding = MIN_APP_PADDING_DP.dpToPx()
+        )
+
+        if (!recentsOn && grid.perColumn != arrangedRows) {
+            arrangeColumns(grid.perColumn)
+            changed = true
+        }
+        slots.forEachIndexed { i, slot ->
+            val visible = when {
+                !recentsOn -> i < grid.visible
+                i < RECENTS_FROM -> i < minOf(pinned, grid.perColumn)
+                else -> i - RECENTS_FROM < minOf(recentApps.size, grid.perColumn)
+            }
+            if (slot.isVisible != visible) {
+                slot.isVisible = visible
+                changed = true
+            }
+            if (slot.paddingTop != grid.padding) {
+                slot.updatePadding(top = grid.padding, bottom = grid.padding)
+                changed = true
+            }
+        }
+        return changed
+    }
+
     /** Custom text colour over every home label except the format toolbar, which follows the keyboard. */
     private fun applyHomeTextColor() {
         val color = prefs.homeTextColor.takeIf { it != 0 } ?: return
@@ -275,7 +378,7 @@ class HomeFragment :
 
     override fun onResume() {
         super.onResume()
-        populateHomeScreen(false)
+        populateHomeScreen()
         viewModel.isOlauncherDefault()
         syncNote()
         if (prefs.showStatusBar) {
@@ -386,7 +489,7 @@ class HomeFragment :
         }
 
         viewModel.refreshHome.observe(viewLifecycleOwner) {
-            populateHomeScreen(it)
+            populateHomeScreen()
         }
         viewModel.isOlauncherDefault.observe(
             viewLifecycleOwner,
@@ -758,7 +861,8 @@ class HomeFragment :
     }
 
     private fun setHomeAlignment(horizontalGravity: Int = prefs.homeAlignment) {
-        val verticalGravity = if (prefs.homeBottomAlignment) Gravity.BOTTOM else Gravity.CENTER_VERTICAL
+        val verticalGravity =
+            if (prefs.homeBottomAlignment) Gravity.BOTTOM else Gravity.CENTER_VERTICAL
         binding.homeAppsLayout.gravity = horizontalGravity
         binding.homeAppsGridContainer.gravity = horizontalGravity or verticalGravity
         binding.dateTimeLayout.gravity = horizontalGravity
@@ -808,8 +912,7 @@ class HomeFragment :
         binding.tvScreenTime.visibility = View.VISIBLE
     }
 
-    private fun populateHomeScreen(appCountUpdated: Boolean) {
-        if (appCountUpdated) hideHomeApps()
+    private fun populateHomeScreen() {
         populateDateTime()
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -819,11 +922,10 @@ class HomeFragment :
         val homeAppsNum = if (recentsOn) prefs.homeAppsNum.coerceAtMost(4) else prefs.homeAppsNum
         if (recentsOn) populateRecentApps()
         slots.forEach { it.applyAppLabelStyle(prefs, R.dimen.home_app_padding_vertical) }
-        if (homeAppsNum == 0) return
+        fitBeforeDraw() // decides which slots are visible
 
         slots.take(homeAppsNum).forEachIndexed { i, view ->
             val location = i + 1
-            view.visibility = View.VISIBLE
             if (!setHomeAppText(
                     view,
                     prefs.getAppName(location),
@@ -894,7 +996,7 @@ class HomeFragment :
         // Regular app check
         if (isPackageInstalled(requireContext(), packageName, userString)) {
             textView.text = appName
-            // ponytail: icons load on the main thread each resume; fine for <=8 apps, cache if it ever stutters.
+            // ponytail: icons load on the main thread each resume; fine for <=14 apps, cache if it ever stutters.
             if (prefs.showAppIcons) {
                 textView.setLeadingIcon(
                     runCatching {
@@ -939,11 +1041,11 @@ class HomeFragment :
             recentApps = apps.map { it.first }
             slots.forEachIndexed { i, slot ->
                 val (app, icon) = apps.getOrNull(i) ?: (null to null)
-                slot.isVisible = app != null
                 slot.text = app?.label
                 slot.alpha = RECENT_APP_ALPHA
                 slot.setLeadingIcon(icon)
             }
+            fitBeforeDraw()
         }
     }
 
@@ -956,8 +1058,6 @@ class HomeFragment :
             app.user.toString()
         )
     }
-
-    private fun hideHomeApps() = slots.forEach { it.visibility = View.GONE }
 
     private fun launchAppOrShortcut(
         appName: String,
@@ -1291,6 +1391,15 @@ class HomeFragment :
 
 /** Matches OnSwipeTouchListener's distance threshold. */
 private const val SWIPE_MIN_PX = 100
+
+/** Pinned apps next to the recents column; recents start after them. */
+private const val RECENTS_FROM = 4
+
+/** A widget takes much of the zone, so sizing itself it may leave the note less. */
+private const val AUTO_ZONE_WIDGET_PERCENT = 85
+
+/** Tightest space above and below an app label; keeps rows tappable. */
+private const val MIN_APP_PADDING_DP = 4
 
 /** Recents read as a quieter column next to the pinned apps. */
 private const val RECENT_APP_ALPHA = 0.6f

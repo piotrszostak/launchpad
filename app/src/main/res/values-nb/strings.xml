@@ -178,4 +178,6 @@
     <string name="sink">Ned</string>
     <string name="raise">Opp</string>
     <string name="restricted_settings_hint">Hvis bryteren er nedtonet (Android 13+): Åpne Appinfo → ⋮ → Tillat begrensede innstillinger, og prøv igjen.</string>
+    <string name="home_zone_height">Høyde på klokke og apper</string>
+    <string name="home_zone_auto">Automatisk</string>
 </resources>

@@ -91,6 +91,23 @@
 
                     <TextView
                         style="@style/SettingsTitle"
+                        android:text="@string/home_zone_height" />
+
+                    <TextView
+                        android:id="@+id/homeZoneValue"
+                        style="@style/SettingsSummary" />
+
+                    <SeekBar
+                        android:id="@+id/homeZoneBar"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:contentDescription="@string/home_zone_height" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/SettingsRow">
+
+                    <TextView
+                        style="@style/SettingsTitle"
                         android:text="@string/widget" />
 
                     <TextView

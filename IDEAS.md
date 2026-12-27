@@ -5,7 +5,7 @@ Wynik wywiadu z właścicielem (Etap 2, 2026-12-27) i słabych miejsc z `ARCHITE
 | # | Pomysł | Ważność | Trudność | Wymaga Compose |
 |---|---|---|---|---|
 | 1 | Gest: ostatnie aplikacje | must | mała | nie |
-| 2 | Strefa aplikacji: wysokość i liczba | must | średnia | nie |
+| 2 | Strefa aplikacji: wysokość i liczba | zrobione 2026-12-27 | średnia | nie |
 | 3 | Pasek nad klawiaturą od nowa | must | średnia/duża | nie |
 | 7 | Jedna strona startowa i jeden scratchpad | zrobione 2026-12-27 | średnia | nie |
 | 4 | Synchronizacja: widoczne błędy, praca poza głównym wątkiem | później | średnia | nie |
@@ -23,10 +23,10 @@ Wygląd poza punktami 2 i 3 zostaje bez zmian.
 - Pozostałość po Olauncherze (zakomentowany kod przycisku ekranu głównego) pokazuje sposób; samego przycisku nie przywracamy.
 
 ### 2. Strefa aplikacji
-- Suwak wysokości w ustawieniach; notatka zajmuje resztę ekranu. Dokładny zakres do ustalenia przy budowie (w wywiadzie padło 20–70%).
+- Suwak wysokości w ustawieniach: automatycznie albo 30–70% ekranu dla zegara, widżetu i aplikacji razem; notatka zajmuje resztę.
 - Najwyżej 2 kolumny i 14 aplikacji (dziś 8). Układ 3 kolumn znika z ustawień.
 - Gdy jest za ciasno: najpierw mniejsze odstępy, potem mniej widocznych aplikacji. Przypisania niewidocznych aplikacji nie giną.
-- Format danych bez zmian: jest już 15 miejsc. Do rozstrzygnięcia przy budowie: co widzi ktoś z zapisanymi 3 kolumnami i 15. aplikacją.
+- Format danych bez zmian: jest 15 miejsc. Zapisane 3 kolumny widać jako 2; 15. aplikacja zostaje w danych, ale jej nie widać.
 
 ### 3. Pasek nad klawiaturą
 - Zaprojektowany od nowa: jeden rząd przewijany w bok, bez przycisku „Gotowe” (z notatki wychodzi Wstecz).

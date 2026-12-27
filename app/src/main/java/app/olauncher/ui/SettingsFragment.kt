@@ -29,15 +29,19 @@ import app.olauncher.MainViewModel
 import app.olauncher.R
 import app.olauncher.data.Constants
 import app.olauncher.data.DEFAULT_LINK_COLOR
+import app.olauncher.data.MAX_HOME_APPS
 import app.olauncher.data.Prefs
 import app.olauncher.data.RECENTS_LEFT
 import app.olauncher.data.RECENTS_OFF
 import app.olauncher.data.RECENTS_RIGHT
 import app.olauncher.databinding.FragmentSettingsBinding
 import app.olauncher.helper.Backup
+import app.olauncher.helper.HOME_ZONE_STEPS
 import app.olauncher.helper.ScratchpadSync
 import app.olauncher.helper.appUsagePermissionGranted
 import app.olauncher.helper.getColorFromAttr
+import app.olauncher.helper.homeZonePercent
+import app.olauncher.helper.homeZoneStep
 import app.olauncher.helper.isAccessServiceEnabled
 import app.olauncher.helper.isTablet
 import app.olauncher.helper.openAppInfo
@@ -90,6 +94,17 @@ class SettingsFragment :
             override fun onStopTrackingTouch(bar: SeekBar?) = Unit
         })
         updateHomeAppsNum(prefs.homeAppsNum, save = false)
+        binding.homeZoneBar.max = HOME_ZONE_STEPS
+        binding.homeZoneBar.progress = homeZoneStep(prefs.homeZonePercent)
+        binding.homeZoneBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(bar: SeekBar?, value: Int, fromUser: Boolean) {
+                if (!fromUser) return
+                prefs.homeZonePercent = homeZonePercent(value)
+                populateLayoutSettings()
+            }
+            override fun onStartTrackingTouch(bar: SeekBar?) = Unit
+            override fun onStopTrackingTouch(bar: SeekBar?) = Unit
+        })
         populateKeyboardText()
         populateScratchpadOptions()
         populateTextColour()
@@ -434,23 +449,12 @@ class SettingsFragment :
 
             R.id.homeColumnsValue -> pick(
                 R.string.home_columns,
-                (1..3).map {
+                (1..2).map {
                     "$it" to it
                 },
                 prefs.homeColumns
             ) {
                 prefs.homeColumns = it
-                updateHomeAppsNum(
-                    prefs.homeAppsNum.coerceAtMost(
-                        if (it <
-                            3
-                        ) {
-                            8
-                        } else {
-                            Constants.HOME_SLOTS
-                        }
-                    )
-                )
                 populateLayoutSettings()
             }
 
@@ -782,13 +786,7 @@ class SettingsFragment :
         // Recent apps take slots 5-8 (HomeFragment.populateHomeScreen), so only 4 pinned apps fit; the saved count is kept for when they're off.
         val recentsOn =
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && prefs.recentAppsColumn != RECENTS_OFF
-        val max = if (recentsOn) {
-            4
-        } else if (prefs.homeColumns == 3) {
-            Constants.HOME_SLOTS
-        } else {
-            8
-        }
+        val max = if (recentsOn) 4 else MAX_HOME_APPS
         binding.homeAppsNum.text = num.coerceAtMost(max).toString()
         binding.homeAppsNumBar.max = max
         binding.homeAppsNumBar.progress = num
@@ -818,6 +816,9 @@ class SettingsFragment :
         binding.appSpacingValue.text = String.format("%.1f", prefs.appSpacing)
         binding.appTextScaleValue.text = String.format("%.1f", prefs.appTextScale)
         binding.homeBottomMarginValue.text = "${prefs.homeBottomMargin} dp"
+        binding.homeZoneValue.text = prefs.homeZonePercent.let {
+            if (it == 0) getString(R.string.home_zone_auto) else "$it%"
+        }
         binding.homeColumnsValue.text = "${prefs.homeColumns}"
         binding.wallpaperDimValue.text = "${prefs.wallpaperDim}%"
         binding.dateTimeTop.isChecked = prefs.dateTimeTop

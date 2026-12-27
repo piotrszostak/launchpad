@@ -182,4 +182,6 @@
     <string name="scratchpad_accent_preview">便签中的一个链接</string>
     <string name="format_done">完成</string>
     <string name="format_clear_done">清除 ✓</string>
+    <string name="home_zone_height">时钟和应用区域高度</string>
+    <string name="home_zone_auto">自动</string>
 </resources><!-- Chinese -->

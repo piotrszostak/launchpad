@@ -67,7 +67,7 @@ object Constants {
     const val FLAG_SET_HOME_APP_7 = 7
     const val FLAG_SET_HOME_APP_8 = 8
 
-    /** Home slots: three columns of five. */
+    /** Saved home slots; the home screen shows up to MAX_HOME_APPS of them. */
     const val HOME_SLOTS = 15
 
     /** Picker flag for home slot 1-15. Flags 11-15 are taken, so slots 9+ use 200 + slot. */

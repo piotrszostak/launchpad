@@ -181,4 +181,6 @@
     <string name="scratchpad_accent_preview">メモ内のリンク</string>
     <string name="format_done">完了</string>
     <string name="format_clear_done">クリア ✓</string>
+    <string name="home_zone_height">時計とアプリの高さ</string>
+    <string name="home_zone_auto">自動</string>
 </resources> <!-- Japanese -->

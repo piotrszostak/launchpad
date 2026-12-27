@@ -178,4 +178,6 @@
     <string name="sink">Alas</string>
     <string name="raise">Ylös</string>
     <string name="restricted_settings_hint">Jos kytkin on harmaana (Android 13+): avaa Sovelluksen tiedot → ⋮ → Salli rajoitetut asetukset ja yritä uudelleen.</string>
+    <string name="home_zone_height">Kellon ja sovellusten korkeus</string>
+    <string name="home_zone_auto">Automaattinen</string>
 </resources>

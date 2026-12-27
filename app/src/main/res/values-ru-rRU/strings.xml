@@ -181,4 +181,6 @@
     <string name="scratchpad_accent_preview">Ссылка в вашей заметке</string>
     <string name="format_done">Готово</string>
     <string name="format_clear_done">Очистить ✓</string>
+    <string name="home_zone_height">Высота часов и приложений</string>
+    <string name="home_zone_auto">Автоматически</string>
 </resources><!-- Russian -->

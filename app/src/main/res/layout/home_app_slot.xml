@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Home slots 9-15, added in code for the three-column layout; matches homeApp1-8 in fragment_home.xml -->
+<!-- Home slots 9-14, added in code; matches homeApp1-8 in fragment_home.xml -->
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/TextLarge"
     android:fontFamily="sans-serif"

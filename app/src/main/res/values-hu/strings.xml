@@ -182,4 +182,6 @@
     <string name="scratchpad_accent_preview">Egy link a jegyzetedben</string>
     <string name="format_done">Kész</string>
     <string name="format_clear_done">Törlés ✓</string>
+    <string name="home_zone_height">Az óra és az alkalmazások magassága</string>
+    <string name="home_zone_auto">Automatikus</string>
 </resources><!-- Hungarian -->

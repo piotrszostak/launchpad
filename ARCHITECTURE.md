@@ -24,7 +24,7 @@ MainActivity (nav_graph.xml)
 
 | Ekran | Plik (linie) | Co robi |
 |---|---|---|
-| Główny | `ui/HomeFragment.kt` (1296) | notatka, zegar, data, bateria, czas ekranu, widżet, do 15 aplikacji, gesty, pasek formatowania |
+| Główny | `ui/HomeFragment.kt` (1410) | notatka, zegar, data, bateria, czas ekranu, widżet, do 14 aplikacji (dopasowanie do wysokości: `helper/HomeGrid.kt`), gesty, pasek formatowania |
 | Lista aplikacji | `ui/AppDrawerFragment.kt` (536), `AppDrawerAdapter.kt` (449) | wyszukiwanie, uruchamianie, zmiana nazwy, ukrywanie, odinstalowanie, wybór aplikacji do miejsca lub gestu |
 | Ustawienia | `ui/SettingsFragment.kt` (1036) | wszystkie opcje, kopia i przywracanie, folder synchronizacji, widżet |
 | Wygląd zegara | `ui/ClockAppearanceFragment.kt` (187) | font, rozmiar, odstępy i format zegara oraz daty |
@@ -42,7 +42,7 @@ MainActivity (nav_graph.xml)
 | `app.scratchpad.launcher.scratchpad` | notatka, folder i stan synchronizacji | wykluczona (`xml/backup_rules.xml`, `data_extraction_rules.xml`) |
 
 - Dostęp tylko przez `data/Prefs.kt`: każde pole czyta i zapisuje preferencje wprost, bez powiadamiania o zmianach. Nazw plików nie zmieniać (dane i wyjątek z kopii w chmurze).
-- Miejsce aplikacji to numer 1–15; klucze `APP_NAME_n`, `APP_PACKAGE_n`, `APP_USER_n` i podobne. Nazwa nadana aplikacji ma za klucz sam identyfikator pakietu.
+- Miejsce aplikacji to numer 1–15 (ekran pokazuje 1–14); klucze `APP_NAME_n`, `APP_PACKAGE_n`, `APP_USER_n` i podobne. Nazwa nadana aplikacji ma za klucz sam identyfikator pakietu.
 - **Notatka:** jedna. Zapis 300 ms po ostatnim znaku oraz przy wyjściu z ekranu.
 - **Synchronizacja** (`helper/ScratchpadSync.kt`, `NoteSync.kt`): jeden `scratchpad.md` w folderze wybranym przez użytkownika, scalanie trójstronne. Folder nie zgłasza zmian, więc ekran główny sprawdza go co 3 s.
 - **Kopia do pliku** (`helper/Backup.kt`): JSON z typem przy każdej wartości; bez folderu synchronizacji.
@@ -88,7 +88,7 @@ Porównanie kodu `79ceb6d` (Olauncher) z `8e50298`; historie gita nie są połą
 
 - **Usunięte:** codzienna tapeta (z WorkManagerem oraz uprawnieniami `INTERNET` i `SET_WALLPAPER`), promocja wersji Pro, prośby o ocenę, udostępnienie i wsparcie, linki do innych aplikacji i sieci społecznościowych autora.
 - **Uproszczone:** liczenie czasu ekranu (jeden plik zamiast czterech).
-- **Dodane:** notatka z Markdownem, strony (usunięte w forku), synchronizacja, kopia do pliku, widżet, ostatnio używane aplikacje, ikony, wygląd zegara, układ 1–3 kolumn, kategorie emoji.
+- **Dodane:** notatka z Markdownem, strony (usunięte w forku), synchronizacja, kopia do pliku, widżet, ostatnio używane aplikacje, ikony, wygląd zegara, układ 1–3 kolumn (w forku 1–2), kategorie emoji.
 - „Przycisk ekranu głównego pokazuje ostatnie aplikacje” był wyłączony już w Olauncherze; został zakomentowany kod.
 
 ## Testy

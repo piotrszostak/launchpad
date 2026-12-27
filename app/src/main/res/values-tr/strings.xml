@@ -181,4 +181,6 @@
     <string name="scratchpad_accent_preview">Notunuzdaki bir bağlantı</string>
     <string name="format_done">Bitti</string>
     <string name="format_clear_done">Temizle ✓</string>
+    <string name="home_zone_height">Saat ve uygulama alanının yüksekliği</string>
+    <string name="home_zone_auto">Otomatik</string>
 </resources><!-- Turkish -->

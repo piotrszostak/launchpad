@@ -179,4 +179,6 @@
     <string name="sink">เลื่อนลง</string>
     <string name="raise">เลื่อนขึ้น</string>
     <string name="restricted_settings_hint">หากสวิตช์เป็นสีเทา (Android 13+): เปิดข้อมูลแอป → ⋮ → อนุญาตการตั้งค่าที่จำกัด แล้วลองอีกครั้ง</string>
+    <string name="home_zone_height">ความสูงของนาฬิกาและแอป</string>
+    <string name="home_zone_auto">อัตโนมัติ</string>
 </resources>

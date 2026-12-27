@@ -181,4 +181,6 @@
     <string name="scratchpad_accent_preview">Ein Link in deiner Notiz</string>
     <string name="format_done">Fertig</string>
     <string name="format_clear_done">Leeren ✓</string>
+    <string name="home_zone_height">Höhe von Uhr und Apps</string>
+    <string name="home_zone_auto">Automatisch</string>
 </resources>

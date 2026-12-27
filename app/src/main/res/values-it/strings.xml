@@ -181,4 +181,6 @@
     <string name="scratchpad_accent_preview">Un link nella tua nota</string>
     <string name="format_done">Fatto</string>
     <string name="format_clear_done">Cancella ✓</string>
+    <string name="home_zone_height">Altezza di orologio e app</string>
+    <string name="home_zone_auto">Automatica</string>
 </resources><!-- Italian -->

@@ -181,4 +181,6 @@
     <string name="scratchpad_accent_preview">Een link in je notitie</string>
     <string name="format_done">Klaar</string>
     <string name="format_clear_done">Wissen ✓</string>
+    <string name="home_zone_height">Hoogte van klok en apps</string>
+    <string name="home_zone_auto">Automatisch</string>
 </resources><!-- Dutch -->

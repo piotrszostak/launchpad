@@ -179,4 +179,6 @@
     <string name="scratchpad_accent_preview">Tautan di catatan Anda</string>
     <string name="format_done">Selesai</string>
     <string name="format_clear_done">Bersihkan ✓</string>
+    <string name="home_zone_height">Tinggi jam dan aplikasi</string>
+    <string name="home_zone_auto">Otomatis</string>
 </resources><!-- Indonesian -->

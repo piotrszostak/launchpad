@@ -181,4 +181,6 @@
     <string name="scratchpad_accent_preview">Посилання у вашій нотатці</string>
     <string name="format_done">Готово</string>
     <string name="format_clear_done">Очистити ✓</string>
+    <string name="home_zone_height">Висота годинника й додатків</string>
+    <string name="home_zone_auto">Автоматично</string>
 </resources><!-- Ukrainian -->

@@ -179,4 +179,6 @@
     <string name="scratchpad_accent_preview">En länk i din anteckning</string>
     <string name="format_done">Klar</string>
     <string name="format_clear_done">Rensa ✓</string>
+    <string name="home_zone_height">Höjd på klocka och appar</string>
+    <string name="home_zone_auto">Automatisk</string>
 </resources><!-- Swedish -->

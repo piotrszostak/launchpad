@@ -176,4 +176,6 @@
     <string name="scratchpad_accent_preview">קישור בהערה שלך</string>
     <string name="format_done">סיום</string>
     <string name="format_clear_done">ניקוי ✓</string>
+    <string name="home_zone_height">גובה אזור השעון והאפליקציות</string>
+    <string name="home_zone_auto">אוטומטי</string>
 </resources>

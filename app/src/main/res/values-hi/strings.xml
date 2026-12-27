@@ -179,4 +179,6 @@
     <string name="sink">नीचे करें</string>
     <string name="raise">ऊपर करें</string>
     <string name="restricted_settings_hint">अगर स्विच धूसर है (Android 13+): ऐप की जानकारी → ⋮ → प्रतिबंधित सेटिंग की अनुमति दें खोलें, फिर दोबारा कोशिश करें।</string>
+    <string name="home_zone_height">घड़ी और ऐप्स की ऊंचाई</string>
+    <string name="home_zone_auto">अपने आप</string>
 </resources>

@@ -166,7 +166,7 @@ class Prefs(context: Context) {
         set(value) = scratchpadPrefs.edit { putString(SCRATCHPAD_TEXT, value).apply() }
 
     var homeAppsNum: Int
-        get() = prefs.getInt(HOME_APPS_NUM, 3)
+        get() = prefs.getInt(HOME_APPS_NUM, 3).coerceAtMost(MAX_HOME_APPS)
         set(value) = prefs.edit { putInt(HOME_APPS_NUM, value).apply() }
 
     var homeAlignment: Int
@@ -328,12 +328,12 @@ class Prefs(context: Context) {
 
     /** Home apps stacked in one column instead of two side by side. */
 
-    /** 1-3; 3 columns hold up to 15 apps. Defaults from the earlier one-column switch. */
+    /** 1 or 2; a saved 3 from older versions reads as 2. Defaults from the earlier one-column switch. */
     var homeColumns: Int
         get() = prefs.getInt(
             "HOME_COLUMNS",
             if (prefs.getBoolean("HOME_ONE_COLUMN", false)) 1 else 2
-        )
+        ).coerceAtMost(2)
         set(value) = prefs.edit { putInt("HOME_COLUMNS", value) }
 
     /** Clock and date above the note instead of under it. */
@@ -555,6 +555,11 @@ class Prefs(context: Context) {
         get() = prefs.getBoolean("SWIPE_RIGHT_RECENTS", false)
         set(value) = prefs.edit { putBoolean("SWIPE_RIGHT_RECENTS", value) }
 
+    /** Height of the clock and apps zone in percent of the screen; 0 sizes it to its content. */
+    var homeZonePercent: Int
+        get() = prefs.getInt("HOME_ZONE_PERCENT", 0)
+        set(value) = prefs.edit { putInt("HOME_ZONE_PERCENT", value) }
+
     /** Everything except the note and sync folder, which live in their own prefs file. */
     val allSettings: Map<String, *> get() = prefs.all
 
@@ -572,3 +577,6 @@ class Prefs(context: Context) {
         }
     }
 }
+
+/** Most apps the home screen shows; the saved slots go up to [Constants.HOME_SLOTS]. */
+const val MAX_HOME_APPS = 14

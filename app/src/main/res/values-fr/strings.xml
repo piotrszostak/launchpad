@@ -180,4 +180,6 @@
     <string name="scratchpad_accent_preview">Un lien dans votre note</string>
     <string name="format_done">OK</string>
     <string name="format_clear_done">Effacer ✓</string>
+    <string name="home_zone_height">Hauteur de l\'horloge et des applis</string>
+    <string name="home_zone_auto">Automatique</string>
 </resources><!-- French -->

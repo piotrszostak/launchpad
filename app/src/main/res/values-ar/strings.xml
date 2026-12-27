@@ -178,4 +178,6 @@
     <string name="scratchpad_accent_preview">رابط في ملاحظتك</string>
     <string name="format_done">تم</string>
     <string name="format_clear_done">مسح ✓</string>
+    <string name="home_zone_height">ارتفاع منطقة الساعة والتطبيقات</string>
+    <string name="home_zone_auto">تلقائي</string>
 </resources>

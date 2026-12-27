@@ -179,4 +179,6 @@
     <string name="sink">Κάτω</string>
     <string name="raise">Πάνω</string>
     <string name="restricted_settings_hint">Αν ο διακόπτης είναι γκριζαρισμένος (Android 13+): ανοίξτε Πληροφορίες εφαρμογής → ⋮ → Να επιτρέπονται οι περιορισμένες ρυθμίσεις και δοκιμάστε ξανά.</string>
+    <string name="home_zone_height">Ύψος ρολογιού και εφαρμογών</string>
+    <string name="home_zone_auto">Αυτόματα</string>
 </resources>
