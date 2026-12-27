@@ -1,27 +1,33 @@
 package app.olauncher.ui
 
-import android.content.Context
 import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 
-/** Standard single-choice settings picker; [onPick] gets the chosen index (skipped if unchanged). */
-fun Context.showChoices(
+/** Standard single-choice settings picker; [onPick] gets the chosen index (skipped if unchanged).
+ *  Closes with the screen: Home pops it, and a pick made later would crash on the missing view. */
+fun Fragment.showChoices(
     title: CharSequence,
     labels: List<String>,
     checked: Int,
     onPick: (Int) -> Unit
 ) {
-    AlertDialog.Builder(this)
+    val dialog = AlertDialog.Builder(requireContext())
         .setTitle(title)
-        .setSingleChoiceItems(labels.toTypedArray(), checked) { dialog, i ->
-            dialog.dismiss()
+        .setSingleChoiceItems(labels.toTypedArray(), checked) { shown, i ->
+            shown.dismiss()
             if (i != checked) onPick(i)
         }
         .setNegativeButton(android.R.string.cancel, null)
         .show()
+    viewLifecycleOwner.lifecycle.addObserver(object : DefaultLifecycleObserver {
+        override fun onDestroy(owner: LifecycleOwner) = dialog.dismiss()
+    })
 }
 
 /** Pick one of [options] (label to value), pre-selecting [current]. */
-fun <T> Context.showChoices(
+fun <T> Fragment.showChoices(
     title: CharSequence,
     options: List<Pair<String, T>>,
     current: T,

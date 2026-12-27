@@ -844,7 +844,7 @@ class SettingsFragment :
         options: List<Pair<String, T>>,
         current: T,
         onPick: (T) -> Unit
-    ) = requireContext().showChoices(getString(title), options, current, onPick)
+    ) = showChoices(getString(title), options, current, onPick)
 
     /** 0.5 up to [max] in 0.1 steps, labelled like the row summary. */
     private fun scales(max: Float) = (5..Math.round(max * 10)).map {
@@ -1030,7 +1030,7 @@ class SettingsFragment :
             if (isLeft) Constants.FLAG_SET_SWIPE_LEFT_APP else Constants.FLAG_SET_SWIPE_RIGHT_APP
         val recents = if (isLeft) prefs.swipeLeftRecents else prefs.swipeRightRecents
         // An app already in use isn't pre-selected: picking the same entry again must open the list.
-        requireContext().showChoices(
+        showChoices(
             getString(if (isLeft) R.string.swipe_left_app else R.string.swipe_right_app),
             listOf(getString(R.string.recent_apps), getString(R.string.choose_app)),
             if (recents) 0 else -1

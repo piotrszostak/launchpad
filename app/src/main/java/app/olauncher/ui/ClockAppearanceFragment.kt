@@ -154,7 +154,7 @@ class ClockAppearanceFragment : BaseFragment() {
     ) {
         refreshers += { text = options.firstOrNull { it.second == current() }?.first }
         (parent as View).setOnClickListener {
-            requireContext().showChoices(getString(title), options, current()) {
+            showChoices(getString(title), options, current()) {
                 save(it)
                 refresh()
             }
