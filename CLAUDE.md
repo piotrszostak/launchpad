@@ -109,6 +109,8 @@ run-as działa tylko w buildach debug. Kolejność: backup z wersji debug → od
 - Sandbox nie widzi `~/Android/Sdk`, `~/.gradle` ani `~/.android` (ustawienia projektu nie otwierają katalogu domowego). SDK jest w `.narzedzia/android-sdk` (`local.properties` tam wskazuje), pamięć Gradle w `.narzedzia/gradle`. Folderu `.narzedzia/` nie kasuj bez potrzeby: pobieranie od nowa trwa kilka minut.
 - Debug podpisuje stały klucz `debug.keystore` w katalogu projektu (poza gitem, hasło standardowe `android`). Nie usuwaj go: APK z innym kluczem nie zainstaluje się jako aktualizacja, a odinstalowanie kasuje dane. Podpis release idzie ze zmiennych `RELEASE_KEYSTORE_*` w `app/build.gradle`.
 - Ostrzeżenie Gradle „Unable to tunnel through proxy… 407” przy liście pakietów SDK jest nieszkodliwe (Gradle sprawdza aktualizacje SDK bez logowania do proxy).
+- Stare uwagi ktlinta w `app/ktlint-baseline.xml` są zapisane po numerach linii. Linie dodane w środku `Prefs.kt` albo `SettingsFragment.kt` potrafią je „obudzić”; nowe ustawienia dopisuj na końcu klasy `Prefs` zamiast odświeżać stan wyjściowy.
+- Nowy napis musi mieć tłumaczenie we wszystkich `values-*`, inaczej lint zatrzyma commit („is not translated in…”).
 - „Panel podglądu” w zasadach niżej oznacza tu telefon przez adb (zrzut `screencap` i `uiautomator dump`).
 
 # Jak ze mną pracować
