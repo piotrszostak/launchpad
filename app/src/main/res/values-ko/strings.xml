@@ -58,9 +58,6 @@
     <string name="right_column">오른쪽 열</string>
     <string name="recent_apps_permission">최근 앱을 표시하려면 사용 기록 액세스를 허용하세요</string>
     <string name="scratchpad_line_height">메모장 줄 높이</string>
-    <string name="widget">위젯</string>
-    <string name="widget_choose">위젯 선택</string>
-    <string name="widget_unavailable">이 기기에는 위젯 선택기가 없습니다</string>
     <string name="app">앱</string>
     <string name="set_as_default_launcher">기본 런처로 설정</string>
     <string name="set_as_default_launcher_u"><u>기본 런처로 설정</u></string>

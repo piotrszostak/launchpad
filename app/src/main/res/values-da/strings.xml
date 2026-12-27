@@ -58,9 +58,6 @@
     <string name="right_column">Højre kolonne</string>
     <string name="recent_apps_permission">Giv adgang til forbrugsdata for at vise seneste apps</string>
     <string name="scratchpad_line_height">Linjehøjde i kladdeblokken</string>
-    <string name="widget">Widget</string>
-    <string name="widget_choose">Vælg widget</string>
-    <string name="widget_unavailable">Ingen widgetvælger på denne enhed</string>
     <string name="app">App</string>
     <string name="set_as_default_launcher">Angiv som standardlauncher</string>
     <string name="set_as_default_launcher_u"><u>Angiv som standardlauncher</u></string>

@@ -58,9 +58,6 @@
     <string name="right_column">Coloana din dreapta</string>
     <string name="recent_apps_permission">Permite accesul la datele de utilizare pentru a afișa aplicațiile recente</string>
     <string name="scratchpad_line_height">Înălțimea rândului în carnețel</string>
-    <string name="widget">Widget</string>
-    <string name="widget_choose">Alege widgetul</string>
-    <string name="widget_unavailable">Nu există selector de widgeturi pe acest dispozitiv</string>
     <string name="app">Aplicație</string>
     <string name="set_as_default_launcher">Setează ca launcher implicit</string>
     <string name="set_as_default_launcher_u"><u>Setează ca launcher implicit</u></string>

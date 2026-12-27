@@ -134,9 +134,6 @@
     <string name="right_column">Rechte Spalte</string>
     <string name="recent_apps_permission">Nutzungszugriff erlauben, um zuletzt verwendete Apps anzuzeigen</string>
     <string name="scratchpad_line_height">Zeilenhöhe des Notizblocks</string>
-    <string name="widget">Widget</string>
-    <string name="widget_choose">Widget auswählen</string>
-    <string name="widget_unavailable">Keine Widget-Auswahl auf diesem Gerät</string>
     <string name="clock_appearance">Uhr- &amp; Datumsdarstellung</string>
     <string name="clock">Uhr</string>
     <string name="font">Schriftart</string>

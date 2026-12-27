@@ -130,9 +130,6 @@
     <string name="right_column">Rechterkolom</string>
     <string name="recent_apps_permission">Sta gebruikstoegang toe om recente apps te tonen</string>
     <string name="scratchpad_line_height">Regelhoogte van het kladblok</string>
-    <string name="widget">Widget</string>
-    <string name="widget_choose">Widget kiezen</string>
-    <string name="widget_unavailable">Geen widgetkiezer op dit apparaat</string>
     <string name="clock_appearance">Weergave van klok en datum</string>
     <string name="clock">Klok</string>
     <string name="font">Lettertype</string>

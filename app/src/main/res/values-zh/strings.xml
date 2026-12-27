@@ -135,9 +135,6 @@
     <string name="right_column">右列</string>
     <string name="recent_apps_permission">允许使用情况访问权限以显示最近使用的应用</string>
     <string name="scratchpad_line_height">便签行高</string>
-    <string name="widget">小部件</string>
-    <string name="widget_choose">选择小部件</string>
-    <string name="widget_unavailable">此设备上没有小部件选择器</string>
     <string name="clock_appearance">时钟和日期外观</string>
     <string name="clock">时钟</string>
     <string name="font">字体</string>

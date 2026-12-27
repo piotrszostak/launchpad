@@ -1,8 +1,6 @@
 package app.olauncher.ui
 
 import android.app.admin.DevicePolicyManager
-import android.appwidget.AppWidgetHost
-import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherActivityInfo
@@ -36,7 +34,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsAnimationCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.children
-import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
 import androidx.core.view.setPadding
 import androidx.core.view.updateLayoutParams
@@ -108,9 +105,6 @@ class HomeFragment :
     private val noteHistory = NoteHistory()
     private var usingNoteTool = false
     private var undoing = false
-    private val widgetHost by lazy {
-        AppWidgetHost(requireContext().applicationContext, Constants.WIDGET_HOST_ID)
-    }
     private var syncPollJob: Job? = null
     private var recentApps: List<LauncherActivityInfo> = emptyList()
     private val recentsOn get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
@@ -156,44 +150,6 @@ class HomeFragment :
         initSwipeTouchListener()
         initClickListeners()
         applyHomeTextColor()
-        populateWidget()
-    }
-
-    override fun onStart() {
-        super.onStart()
-        widgetHost.startListening()
-    }
-
-    override fun onStop() {
-        super.onStop()
-        widgetHost.stopListening()
-    }
-
-    private fun populateWidget() {
-        val context = requireContext()
-        val info = AppWidgetManager.getInstance(context).getAppWidgetInfo(prefs.homeWidgetId)
-        binding.widgetFrame.isVisible = info != null
-        if (info == null) return
-        val widget = widgetHost.createView(context.applicationContext, prefs.homeWidgetId, info)
-        // Give it the height of the home-screen rows it asks for, not its bare minimum (which looks squashed).
-        // ponytail: fixed 100dp row, launcher cells vary ~90-120dp; measure a real grid if widgets look off.
-        val rows = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-            info.targetCellHeight > 0
-        ) {
-            info.targetCellHeight
-        } else {
-            (info.minHeight / resources.displayMetrics.density + 30).toInt() / 70
-        }
-        val height = maxOf(info.minHeight, (rows.coerceAtLeast(1) * 100).dpToPx())
-        binding.widgetFrame.addView(widget, ViewGroup.LayoutParams.MATCH_PARENT, height)
-        // Widgets lay out for the size the host reports (dp); unreported, they shrink to their minimum width.
-        widget.doOnLayout {
-            val density = resources.displayMetrics.density
-            val w = (it.width / density).toInt()
-            val h = (it.height / density).toInt()
-            @Suppress("DEPRECATION")
-            widget.updateAppWidgetSize(null, w, h, w, h)
-        }
     }
 
     /** Only tablets rotate (phones are locked to portrait): note on the left, clock and apps bottom right. */
@@ -229,7 +185,7 @@ class HomeFragment :
             }
             arrangeColumns(MAX_HOME_APPS / 2)
         }
-        listOf(binding.homeColumns, binding.widgetFrame, binding.dateTimeLayout).forEach {
+        listOf(binding.homeColumns, binding.dateTimeLayout).forEach {
             it.addOnLayoutChangeListener { _, _, top, _, bottom, _, oldTop, _, oldBottom ->
                 if (bottom - top != oldBottom - oldTop && _binding != null) fitBeforeDraw()
             }
@@ -309,12 +265,10 @@ class HomeFragment :
         val clockOnTop = binding.dateTimeLayout.takeIf {
             it.isVisible && it.parent === binding.homeColumns
         }?.height ?: 0
-        val autoPercent =
-            if (binding.widgetFrame.isVisible) AUTO_ZONE_WIDGET_PERCENT else HOME_ZONE_MAX_PERCENT
-        // Never lower than the widget and clock, which would be cut off.
+        // Never lower than the clock, which would be cut off.
         val zone = when {
             landscape -> screen
-            percent == 0 -> screen * autoPercent / 100 - clockOnTop
+            percent == 0 -> screen * HOME_ZONE_MAX_PERCENT / 100 - clockOnTop
             else -> (screen * percent / 100).coerceAtLeast(used).coerceAtMost(screen)
         }
         var changed = false
@@ -371,7 +325,7 @@ class HomeFragment :
     private fun applyHomeTextColor() {
         val color = prefs.homeTextColor.takeIf { it != 0 } ?: return
         fun walk(view: View) {
-            if (view === binding.formatToolbar || view === binding.widgetFrame) return
+            if (view === binding.formatToolbar) return
             if (view is TextView) {
                 view.setTextColor(color)
                 view.setHintTextColor(ColorUtils.setAlphaComponent(color, 0x80))
@@ -526,7 +480,6 @@ class HomeFragment :
     private fun initSwipeTouchListener() {
         val context = requireContext()
         binding.mainLayout.setOnTouchListener(getSwipeGestureListener(context))
-        binding.widgetFrame.onSwipeDown = ::swipeDownAction
         (slots + listOf(binding.clock, binding.date, binding.tvScreenTime))
             .forEach { it.setOnTouchListener(getViewSwipeTouchListener(context, it)) }
     }
@@ -1449,9 +1402,6 @@ private const val SWIPE_MIN_PX = 100
 
 /** Pinned apps next to the recents column; recents start after them. */
 private const val RECENTS_FROM = 4
-
-/** A widget takes much of the zone, so sizing itself it may leave the note less. */
-private const val AUTO_ZONE_WIDGET_PERCENT = 85
 
 /** Tightest space above and below an app label; keeps rows tappable. */
 private const val MIN_APP_PADDING_DP = 4

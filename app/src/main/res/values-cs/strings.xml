@@ -58,9 +58,6 @@
     <string name="right_column">Pravý sloupec</string>
     <string name="recent_apps_permission">Povolte přístup k údajům o využití, aby se zobrazovaly nedávné aplikace</string>
     <string name="scratchpad_line_height">Výška řádku zápisníku</string>
-    <string name="widget">Widget</string>
-    <string name="widget_choose">Vybrat widget</string>
-    <string name="widget_unavailable">Toto zařízení nemá výběr widgetů</string>
     <string name="app">Aplikace</string>
     <string name="set_as_default_launcher">Nastavit jako výchozí spouštěč</string>
     <string name="set_as_default_launcher_u"><u>Nastavit jako výchozí spouštěč</u></string>

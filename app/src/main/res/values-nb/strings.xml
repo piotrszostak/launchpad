@@ -58,9 +58,6 @@
     <string name="right_column">Høyre kolonne</string>
     <string name="recent_apps_permission">Gi tilgang til bruksdata for å vise nylige apper</string>
     <string name="scratchpad_line_height">Linjehøyde i kladdeblokken</string>
-    <string name="widget">Modul</string>
-    <string name="widget_choose">Velg modul</string>
-    <string name="widget_unavailable">Ingen modulvelger på denne enheten</string>
     <string name="app">App</string>
     <string name="set_as_default_launcher">Angi som standard launcher</string>
     <string name="set_as_default_launcher_u"><u>Angi som standard launcher</u></string>

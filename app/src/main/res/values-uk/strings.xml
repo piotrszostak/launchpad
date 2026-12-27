@@ -134,9 +134,6 @@
     <string name="right_column">Права колонка</string>
     <string name="recent_apps_permission">Дозвольте доступ до даних про використання, щоб показувати нещодавні додатки</string>
     <string name="scratchpad_line_height">Міжрядковий інтервал блокнота</string>
-    <string name="widget">Віджет</string>
-    <string name="widget_choose">Вибрати віджет</string>
-    <string name="widget_unavailable">На цьому пристрої немає вибору віджетів</string>
     <string name="clock_appearance">Вигляд годинника й дати</string>
     <string name="clock">Годинник</string>
     <string name="font">Шрифт</string>

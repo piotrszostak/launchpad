@@ -132,9 +132,6 @@
     <string name="right_column">Columna derecha</string>
     <string name="recent_apps_permission">Permite el acceso al uso para mostrar las apps recientes</string>
     <string name="scratchpad_line_height">Interlineado del bloc de notas</string>
-    <string name="widget">Widget</string>
-    <string name="widget_choose">Elegir widget</string>
-    <string name="widget_unavailable">No hay selector de widgets en este dispositivo</string>
     <string name="clock_appearance">Apariencia del reloj y la fecha</string>
     <string name="clock">Reloj</string>
     <string name="font">Fuente</string>

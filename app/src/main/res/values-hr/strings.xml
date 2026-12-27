@@ -132,9 +132,6 @@
     <string name="right_column">Desni stupac</string>
     <string name="recent_apps_permission">Dopustite pristup podacima o upotrebi za prikaz nedavnih aplikacija</string>
     <string name="scratchpad_line_height">Visina retka bilježnice</string>
-    <string name="widget">Widget</string>
-    <string name="widget_choose">Odaberi widget</string>
-    <string name="widget_unavailable">Na ovom uređaju nema odabira widgeta</string>
     <string name="clock_appearance">Izgled sata i datuma</string>
     <string name="clock">Sat</string>
     <string name="font">Font</string>

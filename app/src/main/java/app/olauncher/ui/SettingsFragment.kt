@@ -1,9 +1,6 @@
 package app.olauncher.ui
 
-import android.app.Activity
 import android.app.admin.DevicePolicyManager
-import android.appwidget.AppWidgetHost
-import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -109,7 +106,6 @@ class SettingsFragment :
         populateScratchpadOptions()
         populateTextColour()
         binding.appIcons.isChecked = prefs.showAppIcons
-        populateWidget()
         populateRecentApps()
         populateScreenTimeOnOff()
         populateLockSettings()
@@ -308,17 +304,6 @@ class SettingsFragment :
                     )
                     startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
                 }
-            }
-
-            R.id.homeWidget -> pick(
-                R.string.widget,
-                listOf(
-                    getString(R.string.off) to false,
-                    getString(R.string.widget_choose) to true
-                ),
-                null
-            ) {
-                if (it == true) chooseWidget() else setWidget(AppWidgetManager.INVALID_APPWIDGET_ID)
             }
 
             R.id.appIcons -> {
@@ -531,7 +516,7 @@ class SettingsFragment :
             binding.autoShowKeyboard, binding.autoLaunchSingle, binding.scratchpadFont, binding.scratchpadAccent, binding.formatToolbarToggle,
             binding.toggleLock, binding.screenTimeOnOff, binding.alignment, binding.statusBar,
             binding.dateTime, binding.swipeLeftApp, binding.swipeRightApp, binding.swipeDownAction,
-            binding.textSizeValue, binding.scratchpadSizeValue, binding.scratchpadLineSpacing, binding.textColour, binding.appIcons, binding.homeWidget,
+            binding.textSizeValue, binding.scratchpadSizeValue, binding.scratchpadLineSpacing, binding.textColour, binding.appIcons,
             binding.recentApps, binding.appSpacingValue, binding.appTextScaleValue, binding.homeBottomMarginValue,
             binding.homeColumnsValue, binding.wallpaperDimValue, binding.dateTimeTop, binding.drawerCategories
         ).forEach { v -> (v.parent as View).setOnClickListener { onClick(v) } }
@@ -694,83 +679,6 @@ class SettingsFragment :
         } catch (e: Exception) {
             e.printStackTrace()
         }
-    }
-
-    private val widgetHost by lazy {
-        AppWidgetHost(requireContext().applicationContext, Constants.WIDGET_HOST_ID)
-    }
-    private var pendingWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID
-
-    // The system picker binds the widget for us, so no BIND_APPWIDGET permission is needed.
-    private val pickWidget =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            val id = pendingWidgetId
-            if (result.resultCode !=
-                Activity.RESULT_OK
-            ) {
-                return@registerForActivityResult widgetHost.deleteAppWidgetId(id)
-            }
-            val configure =
-                AppWidgetManager.getInstance(requireContext()).getAppWidgetInfo(id)?.configure
-                    ?: return@registerForActivityResult setWidget(id)
-            // Posted past the activity's onResume, which clears isPickingDocument
-            binding.root.post {
-                try {
-                    viewModel.isPickingDocument = true
-                    configureWidget.launch(
-                        Intent(
-                            AppWidgetManager.ACTION_APPWIDGET_CONFIGURE
-                        ).setComponent(configure).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
-                    )
-                } catch (e: Exception) { // non-exported config activity: use the widget's defaults
-                    setWidget(id)
-                }
-            }
-        }
-
-    private val configureWidget =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            if (result.resultCode ==
-                Activity.RESULT_OK
-            ) {
-                setWidget(pendingWidgetId)
-            } else {
-                widgetHost.deleteAppWidgetId(pendingWidgetId)
-            }
-        }
-
-    private fun chooseWidget() {
-        pendingWidgetId = widgetHost.allocateAppWidgetId()
-        try {
-            viewModel.isPickingDocument = true // stay in settings while the picker is open
-            pickWidget.launch(
-                Intent(
-                    AppWidgetManager.ACTION_APPWIDGET_PICK
-                ).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, pendingWidgetId)
-            )
-        } catch (e: Exception) {
-            widgetHost.deleteAppWidgetId(pendingWidgetId)
-            requireContext().showToast(getString(R.string.widget_unavailable))
-        }
-    }
-
-    /** Replaces the home widget; INVALID_APPWIDGET_ID removes it. */
-    private fun setWidget(id: Int) {
-        if (prefs.homeWidgetId !=
-            AppWidgetManager.INVALID_APPWIDGET_ID
-        ) {
-            widgetHost.deleteAppWidgetId(prefs.homeWidgetId)
-        }
-        prefs.homeWidgetId = id
-        populateWidget()
-    }
-
-    private fun populateWidget() {
-        val info = AppWidgetManager.getInstance(
-            requireContext()
-        ).getAppWidgetInfo(prefs.homeWidgetId)
-        binding.homeWidget.text =
-            info?.loadLabel(requireContext().packageManager) ?: getString(R.string.off)
     }
 
     private fun updateHomeAppsNum(num: Int, save: Boolean = true) {

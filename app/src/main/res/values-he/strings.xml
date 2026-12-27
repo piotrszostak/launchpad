@@ -129,9 +129,6 @@
     <string name="right_column">עמודה ימנית</string>
     <string name="recent_apps_permission">יש לאפשר גישה לנתוני שימוש כדי להציג אפליקציות אחרונות</string>
     <string name="scratchpad_line_height">גובה השורה בפנקס</string>
-    <string name="widget">ווידג\'ט</string>
-    <string name="widget_choose">בחירת ווידג\'ט</string>
-    <string name="widget_unavailable">אין בורר ווידג\'טים במכשיר הזה</string>
     <string name="clock_appearance">מראה השעון והתאריך</string>
     <string name="clock">שעון</string>
     <string name="font">גופן</string>

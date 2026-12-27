@@ -58,9 +58,6 @@
     <string name="right_column">Cột phải</string>
     <string name="recent_apps_permission">Cho phép quyền truy cập dữ liệu sử dụng để hiển thị ứng dụng gần đây</string>
     <string name="scratchpad_line_height">Chiều cao dòng của sổ nháp</string>
-    <string name="widget">Tiện ích</string>
-    <string name="widget_choose">Chọn tiện ích</string>
-    <string name="widget_unavailable">Thiết bị này không có trình chọn tiện ích</string>
     <string name="app">Ứng dụng</string>
     <string name="set_as_default_launcher">Đặt làm trình khởi chạy mặc định</string>
     <string name="set_as_default_launcher_u"><u>Đặt làm trình khởi chạy mặc định</u></string>

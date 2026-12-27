@@ -58,9 +58,6 @@
     <string name="right_column">दायां कॉलम</string>
     <string name="recent_apps_permission">हाल के ऐप दिखाने के लिए उपयोग की पहुंच की अनुमति दें</string>
     <string name="scratchpad_line_height">नोटपैड की पंक्ति ऊंचाई</string>
-    <string name="widget">विजेट</string>
-    <string name="widget_choose">विजेट चुनें</string>
-    <string name="widget_unavailable">इस डिवाइस पर कोई विजेट पिकर नहीं है</string>
     <string name="app">ऐप</string>
     <string name="set_as_default_launcher">डिफ़ॉल्ट लॉन्चर के रूप में सेट करें</string>
     <string name="set_as_default_launcher_u"><u>डिफ़ॉल्ट लॉन्चर के रूप में सेट करें</u></string>

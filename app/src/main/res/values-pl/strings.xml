@@ -133,9 +133,6 @@
     <string name="right_column">Prawa kolumna</string>
     <string name="recent_apps_permission">Zezwól na dostęp do danych o użyciu, aby pokazywać ostatnie aplikacje</string>
     <string name="scratchpad_line_height">Wysokość linii notatnika</string>
-    <string name="widget">Widżet</string>
-    <string name="widget_choose">Wybierz widżet</string>
-    <string name="widget_unavailable">Brak wyboru widżetów na tym urządzeniu</string>
     <string name="clock_appearance">Wygląd zegara i daty</string>
     <string name="clock">Zegar</string>
     <string name="font">Czcionka</string>

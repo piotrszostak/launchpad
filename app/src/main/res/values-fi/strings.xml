@@ -58,9 +58,6 @@
     <string name="right_column">Oikea sarake</string>
     <string name="recent_apps_permission">Salli käyttötietojen käyttö, jotta viimeisimmät sovellukset voidaan näyttää</string>
     <string name="scratchpad_line_height">Muistion riviväli</string>
-    <string name="widget">Widget</string>
-    <string name="widget_choose">Valitse widget</string>
-    <string name="widget_unavailable">Tässä laitteessa ei ole widget-valitsinta</string>
     <string name="app">Sovellus</string>
     <string name="set_as_default_launcher">Aseta oletuskäynnistimeksi</string>
     <string name="set_as_default_launcher_u"><u>Aseta oletuskäynnistimeksi</u></string>

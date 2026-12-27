@@ -24,14 +24,14 @@ MainActivity (nav_graph.xml)
 
 | Ekran | Plik (linie) | Co robi |
 |---|---|---|
-| Główny | `ui/HomeFragment.kt` (1410) | notatka, zegar, data, bateria, czas ekranu, widżet, do 14 aplikacji (dopasowanie do wysokości: `helper/HomeGrid.kt`), gesty, pasek nad klawiaturą (przyciski: `helper/NoteTools.kt`, cofanie: `helper/NoteHistory.kt`) |
+| Główny | `ui/HomeFragment.kt` (1410) | notatka, zegar, data, bateria, czas ekranu, do 14 aplikacji (dopasowanie do wysokości: `helper/HomeGrid.kt`), gesty, pasek nad klawiaturą (przyciski: `helper/NoteTools.kt`, cofanie: `helper/NoteHistory.kt`) |
 | Lista aplikacji | `ui/AppDrawerFragment.kt` (536), `AppDrawerAdapter.kt` (449) | wyszukiwanie, uruchamianie, zmiana nazwy, ukrywanie, odinstalowanie, wybór aplikacji do miejsca lub gestu |
-| Ustawienia | `ui/SettingsFragment.kt` (1036) | wszystkie opcje, kopia i przywracanie, folder synchronizacji, widżet |
+| Ustawienia | `ui/SettingsFragment.kt` (1036) | wszystkie opcje, kopia i przywracanie, folder synchronizacji |
 | Wygląd zegara | `ui/ClockAppearanceFragment.kt` (187) | font, rozmiar, odstępy i format zegara oraz daty |
 | Przyciski paska | `ui/NoteToolsFragment.kt` | włączanie i kolejność przycisków paska nad klawiaturą |
 
 - Lista aplikacji służy też do wybierania. Tryb podaje liczba `FLAG` w argumentach (`data/Constants.kt`): 100 uruchamianie, 101 ukryte, 1–8 i 209–215 miejsca na ekranie głównym, 11–15 gesty, zegar, kalendarz, czas ekranu.
-- `MainActivity.backToHomeScreen()` wraca na ekran główny przy każdym wyjściu z aplikacji. Wyjątki: `isPickingDocument` (wybór pliku, folderu, widżetu) i `isPrivateSpaceToggling`.
+- `MainActivity.backToHomeScreen()` wraca na ekran główny przy każdym wyjściu z aplikacji. Wyjątki: `isPickingDocument` (wybór pliku, folderu) i `isPrivateSpaceToggling`.
 - `restartLauncherIfStale()` tworzy ekran od nowa, gdy od ostatniego razu minęły 4 godziny, i czyści przy tym pamięć podręczną.
 - `PinItemActivity` przyjmuje przypinane skróty. `FakeHomeActivity`, zwykle wyłączona, wymusza systemowy wybór launchera.
 
@@ -67,7 +67,7 @@ MainActivity (nav_graph.xml)
 | przytrzymanie | ustawienia; na aplikacji, zegarze i dacie wybór aplikacji |
 | szczypanie na notatce | rozmiar tekstu |
 
-Gesty obsługują trzy osobne miejsca z progiem 100 pikseli: `listener/OnSwipeTouchListener.kt` (tło), `listener/ViewSwipeTouchListener.kt` (elementy) i detektor notatki w `HomeFragment.initScratchpad()`. Notatka oddaje gest tylko wtedy, gdy nie jest edytowana i nie może się dalej przewinąć. `ui/WidgetFrame.kt` przejmuje przesunięcie w dół nad widżetem.
+Gesty obsługują trzy osobne miejsca z progiem 100 pikseli: `listener/OnSwipeTouchListener.kt` (tło), `listener/ViewSwipeTouchListener.kt` (elementy) i detektor notatki w `HomeFragment.initScratchpad()`. Notatka oddaje gest tylko wtedy, gdy nie jest edytowana i nie może się dalej przewinąć.
 
 ## Uprawnienia i usługi
 
@@ -89,7 +89,7 @@ Porównanie kodu `79ceb6d` (Olauncher) z `8e50298`; historie gita nie są połą
 
 - **Usunięte:** codzienna tapeta (z WorkManagerem oraz uprawnieniami `INTERNET` i `SET_WALLPAPER`), promocja wersji Pro, prośby o ocenę, udostępnienie i wsparcie, linki do innych aplikacji i sieci społecznościowych autora.
 - **Uproszczone:** liczenie czasu ekranu (jeden plik zamiast czterech).
-- **Dodane:** notatka z Markdownem, strony (usunięte w forku), synchronizacja, kopia do pliku, widżet, ostatnio używane aplikacje, ikony, wygląd zegara, układ 1–3 kolumn (w forku 1–2), kategorie emoji.
+- **Dodane:** notatka z Markdownem, strony (usunięte w forku), synchronizacja, kopia do pliku, widżet (usunięty w forku), ostatnio używane aplikacje, ikony, wygląd zegara, układ 1–3 kolumn (w forku 1–2), kategorie emoji.
 - „Przycisk ekranu głównego pokazuje ostatnie aplikacje” był wyłączony już w Olauncherze; został zakomentowany kod.
 
 ## Testy
@@ -114,7 +114,6 @@ Compose to nowszy sposób budowania ekranów Androida; dziś aplikacja go nie u�
 |---|---|---|
 | Edytor notatki (`MarkdownEditText`, `MarkdownStyler`) | duża | ukrywanie znaczników, pola wyboru i linki rysują klasy `Span`, których pola tekstowe Compose nie przyjmują; realnie zostaje jako `AndroidView` |
 | Gesty notatki i klawiatura | duża | przewijanie, edycja, szczypanie i animacja klawiatury zależą od siebie i od kolejności zdarzeń |
-| Widżet systemowy | średnia | `AppWidgetHostView` to zwykły widok, zostaje w `AndroidView` |
 | Lista aplikacji | średnia | filtr, automatyczne uruchamianie i edycja nazwy siedzą w adapterze; logikę trzeba najpierw wydzielić |
 | Zegar dopasowany do szerokości | średnia | własny pomiar na `TextClock` |
 | `Prefs` bez powiadomień | średnia | Compose odświeża się po zmianie stanu, więc potrzebna warstwa ze `StateFlow` |

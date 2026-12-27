@@ -32,7 +32,7 @@ It's for anyone who keeps a shopping list, a phone number, or today's three task
 
 ### The look
 
-- **Clock and date** — their own fonts and sizes, at the top or hidden; optional app widget and screen-time counter.
+- **Clock and date** — their own fonts and sizes, at the top or hidden; optional screen-time counter.
 - **Easy to read** — separate sizes for the note and the launcher, white text on a dark background, any home text colour.
 - **Any wallpaper** — optional wallpaper dim keeps the note legible over busy backgrounds.
 - **E-ink friendly** — e-reader screens are detected and animations dropped.

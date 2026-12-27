@@ -132,9 +132,6 @@
     <string name="right_column">Kolom kanan</string>
     <string name="recent_apps_permission">Izinkan akses penggunaan untuk menampilkan aplikasi terbaru</string>
     <string name="scratchpad_line_height">Tinggi baris catatan</string>
-    <string name="widget">Widget</string>
-    <string name="widget_choose">Pilih widget</string>
-    <string name="widget_unavailable">Tidak ada pemilih widget di perangkat ini</string>
     <string name="clock_appearance">Tampilan jam &amp; tanggal</string>
     <string name="clock">Jam</string>
     <string name="font">Font</string>

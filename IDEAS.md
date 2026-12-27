@@ -23,7 +23,7 @@ Wygląd poza punktami 2 i 3 zostaje bez zmian.
 - Pozostałość po Olauncherze (zakomentowany kod przycisku ekranu głównego) pokazuje sposób; samego przycisku nie przywracamy.
 
 ### 2. Strefa aplikacji
-- Suwak wysokości w ustawieniach: automatycznie albo 30–70% ekranu dla zegara, widżetu i aplikacji razem; notatka zajmuje resztę.
+- Suwak wysokości w ustawieniach: automatycznie albo 30–70% ekranu dla zegara i aplikacji razem; notatka zajmuje resztę.
 - Najwyżej 2 kolumny i 14 aplikacji (dziś 8). Układ 3 kolumn znika z ustawień.
 - Gdy jest za ciasno: najpierw mniejsze odstępy, potem mniej widocznych aplikacji. Przypisania niewidocznych aplikacji nie giną.
 - Format danych bez zmian: jest 15 miejsc. Zapisane 3 kolumny widać jako 2; 15. aplikacja zostaje w danych, ale jej nie widać.

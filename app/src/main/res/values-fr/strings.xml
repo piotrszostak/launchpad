@@ -133,9 +133,6 @@
     <string name="right_column">Colonne de droite</string>
     <string name="recent_apps_permission">Autoriser l\'accès aux données d\'utilisation pour afficher les applis récentes</string>
     <string name="scratchpad_line_height">Interligne du bloc-notes</string>
-    <string name="widget">Widget</string>
-    <string name="widget_choose">Choisir un widget</string>
-    <string name="widget_unavailable">Aucun sélecteur de widget sur cet appareil</string>
     <string name="clock_appearance">Apparence de l\'horloge et de la date</string>
     <string name="clock">Horloge</string>
     <string name="font">Police</string>

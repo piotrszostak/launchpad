@@ -134,9 +134,6 @@
     <string name="right_column">Colonna destra</string>
     <string name="recent_apps_permission">Consenti l\'accesso ai dati di utilizzo per mostrare le app recenti</string>
     <string name="scratchpad_line_height">Interlinea del blocco note</string>
-    <string name="widget">Widget</string>
-    <string name="widget_choose">Scegli widget</string>
-    <string name="widget_unavailable">Nessun selettore di widget su questo dispositivo</string>
     <string name="clock_appearance">Aspetto di orologio e data</string>
     <string name="clock">Orologio</string>
     <string name="font">Carattere</string>

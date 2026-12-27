@@ -132,9 +132,6 @@
     <string name="right_column">Höger kolumn</string>
     <string name="recent_apps_permission">Tillåt användningsåtkomst för att visa senaste appar</string>
     <string name="scratchpad_line_height">Radhöjd i anteckningsblocket</string>
-    <string name="widget">Widget</string>
-    <string name="widget_choose">Välj widget</string>
-    <string name="widget_unavailable">Ingen widgetväljare på den här enheten</string>
     <string name="clock_appearance">Utseende för klocka och datum</string>
     <string name="clock">Klocka</string>
     <string name="font">Typsnitt</string>

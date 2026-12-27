@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <baseline version="1.0">
     <file name="app/src/main/java/app/olauncher/data/Constants.kt">
-        <error line="100" column="101" source="standard:max-line-length" />
+        <error line="98" column="101" source="standard:max-line-length" />
+        <error line="103" column="101" source="standard:max-line-length" />
         <error line="105" column="101" source="standard:max-line-length" />
-        <error line="107" column="101" source="standard:max-line-length" />
     </file>
     <file name="app/src/main/java/app/olauncher/data/Prefs.kt">
         <error line="16" column="17" source="standard:property-naming" />
@@ -61,7 +61,7 @@
         <error line="69" column="17" source="standard:property-naming" />
         <error line="70" column="17" source="standard:property-naming" />
         <error line="71" column="17" source="standard:property-naming" />
-        <error line="72" column="17" source="standard:property-naming" />
+        <error line="75" column="17" source="standard:property-naming" />
         <error line="76" column="17" source="standard:property-naming" />
         <error line="77" column="17" source="standard:property-naming" />
         <error line="78" column="17" source="standard:property-naming" />
@@ -78,12 +78,11 @@
         <error line="89" column="17" source="standard:property-naming" />
         <error line="90" column="17" source="standard:property-naming" />
         <error line="91" column="17" source="standard:property-naming" />
-        <error line="92" column="17" source="standard:property-naming" />
+        <error line="93" column="17" source="standard:property-naming" />
         <error line="94" column="17" source="standard:property-naming" />
         <error line="95" column="17" source="standard:property-naming" />
         <error line="96" column="17" source="standard:property-naming" />
-        <error line="97" column="17" source="standard:property-naming" />
-        <error line="323" column="5" source="standard:kdoc" />
+        <error line="317" column="5" source="standard:kdoc" />
     </file>
     <file name="app/src/main/java/app/olauncher/helper/ScratchpadSync.kt">
         <error line="5" column="1" source="standard:no-wildcard-imports" />
@@ -104,12 +103,12 @@
         <error line="168" column="29" source="standard:mixed-condition-operators" />
     </file>
     <file name="app/src/main/java/app/olauncher/ui/SettingsFragment.kt">
-        <error line="531" column="101" source="standard:max-line-length" />
-        <error line="534" column="101" source="standard:max-line-length" />
-        <error line="535" column="101" source="standard:max-line-length" />
-        <error line="536" column="101" source="standard:max-line-length" />
-        <error line="579" column="101" source="standard:max-line-length" />
-        <error line="589" column="101" source="standard:max-line-length" />
+        <error line="516" column="101" source="standard:max-line-length" />
+        <error line="519" column="101" source="standard:max-line-length" />
+        <error line="520" column="101" source="standard:max-line-length" />
+        <error line="521" column="101" source="standard:max-line-length" />
+        <error line="564" column="101" source="standard:max-line-length" />
+        <error line="574" column="101" source="standard:max-line-length" />
     </file>
     <file name="app/src/test/java/app/olauncher/helper/BackupTest.kt">
         <error line="26" column="101" source="standard:max-line-length" />

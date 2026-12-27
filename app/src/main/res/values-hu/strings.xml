@@ -135,9 +135,6 @@
     <string name="right_column">Jobb oszlop</string>
     <string name="recent_apps_permission">Engedélyezd a használati hozzáférést a legutóbbi alkalmazások megjelenítéséhez</string>
     <string name="scratchpad_line_height">A jegyzettömb sormagassága</string>
-    <string name="widget">Widget</string>
-    <string name="widget_choose">Widget kiválasztása</string>
-    <string name="widget_unavailable">Ezen az eszközön nincs widgetválasztó</string>
     <string name="clock_appearance">Óra és dátum megjelenése</string>
     <string name="clock">Óra</string>
     <string name="font">Betűtípus</string>

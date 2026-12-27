@@ -58,9 +58,6 @@
     <string name="right_column">Δεξιά στήλη</string>
     <string name="recent_apps_permission">Επιτρέψτε την πρόσβαση χρήσης για εμφάνιση των πρόσφατων εφαρμογών</string>
     <string name="scratchpad_line_height">Ύψος γραμμής σημειωματάριου</string>
-    <string name="widget">Γραφικό στοιχείο</string>
-    <string name="widget_choose">Επιλογή γραφικού στοιχείου</string>
-    <string name="widget_unavailable">Δεν υπάρχει επιλογέας γραφικών στοιχείων σε αυτή τη συσκευή</string>
     <string name="app">Εφαρμογή</string>
     <string name="set_as_default_launcher">Ορισμός ως προεπιλεγμένου launcher</string>
     <string name="set_as_default_launcher_u"><u>Ορισμός ως προεπιλεγμένου launcher</u></string>

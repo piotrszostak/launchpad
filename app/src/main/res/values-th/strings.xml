@@ -58,9 +58,6 @@
     <string name="right_column">คอลัมน์ขวา</string>
     <string name="recent_apps_permission">อนุญาตการเข้าถึงข้อมูลการใช้งานเพื่อแสดงแอปล่าสุด</string>
     <string name="scratchpad_line_height">ความสูงบรรทัดของกระดาษทด</string>
-    <string name="widget">วิดเจ็ต</string>
-    <string name="widget_choose">เลือกวิดเจ็ต</string>
-    <string name="widget_unavailable">อุปกรณ์นี้ไม่มีตัวเลือกวิดเจ็ต</string>
     <string name="app">แอป</string>
     <string name="set_as_default_launcher">ตั้งเป็นตัวเปิดใช้งานเริ่มต้น</string>
     <string name="set_as_default_launcher_u"><u>ตั้งเป็นตัวเปิดใช้งานเริ่มต้น</u></string>

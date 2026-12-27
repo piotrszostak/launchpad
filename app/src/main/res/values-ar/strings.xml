@@ -131,9 +131,6 @@
     <string name="right_column">العمود الأيمن</string>
     <string name="recent_apps_permission">اسمح بالوصول إلى بيانات الاستخدام لعرض التطبيقات الأخيرة</string>
     <string name="scratchpad_line_height">ارتفاع السطر في المفكرة</string>
-    <string name="widget">أداة</string>
-    <string name="widget_choose">اختيار أداة</string>
-    <string name="widget_unavailable">لا يوجد منتقي أدوات على هذا الجهاز</string>
     <string name="clock_appearance">مظهر الساعة والتاريخ</string>
     <string name="clock">الساعة</string>
     <string name="font">الخط</string>
