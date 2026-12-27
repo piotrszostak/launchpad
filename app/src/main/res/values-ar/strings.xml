@@ -32,7 +32,6 @@
     <string name="double_tap_lock">النقر المزدوج للقفل</string>
     <string name="home_button_show_recents">زر الرئيسية للتطبيقات الأخيرة</string>
     <string name="enable">تشغيل</string>
-    <string name="disable">إيقاف</string>
     <string name="not_working">لا يعمل؟</string>
     <string name="info">معلومات</string>
     <string name="delete">يمسح</string>

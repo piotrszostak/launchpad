@@ -129,7 +129,6 @@
     <string name="permission">Tilladelse</string>
     <string name="double_tap_lock">Dobbelttryk for at låse</string>
     <string name="enable">Aktivér</string>
-    <string name="disable">Deaktivér</string>
     <string name="not_working"><u>Virker det ikke?</u></string>
     <string name="info">Info</string>
     <string name="delete">Afinstaller</string>

@@ -30,7 +30,6 @@
     <string name="double_tap_lock">Kilitlemek için iki kez dokunun</string>
     <string name="home_button_show_recents">Ana ekran düğmesi son uygulamalar için</string>
     <string name="enable">Etkinleştir</string>
-    <string name="disable">Devre dışı bırak</string>
     <string name="not_working"><u>Çalışmıyor mu?</u></string>
     <string name="info">Bilgi</string>
     <string name="delete">Sil</string>

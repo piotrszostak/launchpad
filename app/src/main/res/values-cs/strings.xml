@@ -130,7 +130,6 @@
     <string name="permission">Oprávnění</string>
     <string name="double_tap_lock">Dvojité klepnutí pro zamknutí</string>
     <string name="enable">Povolit</string>
-    <string name="disable">Zakázat</string>
     <string name="not_working"><u>Nefunguje to?</u></string>
     <string name="info">Informace</string>
     <string name="delete">Odinstalovat</string>

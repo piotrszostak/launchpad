@@ -24,13 +24,12 @@
     <string name="swipe_down_for">Przesuń w dół, aby</string>
     <string name="search">Szukaj</string>
     <string name="notifications">Powiadomienia</string>
-    <string name="accessibility_disclosure">Włącz usługę ułatwień dostępu aplikacji launchpad w ustawieniach swojego urządzenia, aby włączyć gesty podwójnego dotknięcia do zablokowania lub przycisku ekranu głównego dla ostatnich aplikacji.\n\nZwróć uwagę, że ta usługa jest używana tylko do tych gestów. Nasza usługa ułatwień dostępu nie zbiera ani nie udostępnia żadnych danych.</string>
+    <string name="accessibility_disclosure">Włącz usługę ułatwień dostępu aplikacji launchpad w ustawieniach telefonu. Bez niej nie działa blokowanie ekranu podwójnym dotknięciem ani otwieranie ostatnich aplikacji przesunięciem.\n\nUsługa służy tylko do tych gestów. Nie zbiera ani nie udostępnia żadnych danych.</string>
     <string name="accept">Akceptuj</string>
     <string name="permission">Uprawnienie</string>
     <string name="double_tap_lock">Kliknij dwukrotnie, aby zablokować</string>
     <string name="home_button_show_recents">Przycisk ekranu głównego dla ostatnich</string>
     <string name="enable">Włącz</string>
-    <string name="disable">Wyłącz</string>
     <string name="not_working"><u>Nie działa?</u></string>
     <string name="info">Informacje</string>
     <string name="delete">Usuń</string>
@@ -88,7 +87,7 @@
         \n\nWyszukaj opcję Cyfrowa równowaga w ustawieniach telefonu i włącz ją.</string>
     <string name="app_usage_message">Aby wyświetlić/ukryć czas ekranu na ekranie głównym, pozwól lub zabroń aplikacji na dostęp do danych o użyciu.
         \n\nUwaga: Nie są gromadzone żadne dane o użyciu aplikacji. Wszystko jest przetwarzane na Twoim urządzeniu.</string>
-    <string name="accessibility_service_description">Uprawnienia dostępu są wymagane, aby włączyć podwójne dotknięcie do zablokowania i przycisk ekranu głównego do wyświetlania ostatnich aplikacji. Wszelkie dane pozyskane przez launchpad za pośrednictwem tej usługi nie opuszczą Twojego urządzenia.</string>
+    <string name="accessibility_service_description">Usługa ułatwień dostępu jest potrzebna do dwóch gestów: podwójnego dotknięcia, które blokuje ekran, i przesunięcia, które otwiera ostatnie aplikacje. Dane, które widzi launchpad dzięki tej usłudze, nie opuszczają telefonu.</string>
     <string name="open">Otwórz łącze</string>
     <string name="copy">Kopiuj</string>
     <string name="close">Zamknij</string>
