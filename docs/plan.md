@@ -9,7 +9,7 @@ Kierunek i stan kroków. Zakres funkcji jest w `IDEAS.md`, powody wyborów w `do
 - **2 Wywiad i zakres funkcji** (`IDEAS.md`): zrobiony
 - **4 Funkcje „must”**: zrobione przed Etapem 3 (decyzja z 2026-12-27)
 - **3 Próba Compose**: zrobiona, wybrane B: zostają widoki
-- **Porządkowanie na ViewModel i StateFlow**: stopniowo, plan do ustalenia z użytkownikiem
+- **Porządkowanie na ViewModel i StateFlow**: w toku, kroki niżej
 - **4 Funkcje „później”**: później
 - **Pierwsze wydanie** (tag, numer wersji, ikona): później
 
@@ -25,6 +25,18 @@ Cel: na jednym ekranie (ustawienia) sprawdzić, ile Compose kosztuje, i dopiero 
 | 4 | Ustawienia w Compose, wygląd i działanie bez zmian | zrobiony 2026-12-28 (`983b718`) |
 | 5 | Te same pomiary po zmianie i porównanie z progami | zrobiony 2026-12-28: progi zachowane (start +2%, APK +0,70 MB, pamięć +1% do +5%), tabela w `ARCHITECTURE.md` |
 | 6 | Wybór: A migracja ekran po ekranie albo B zostają widoki z ViewModelami i StateFlow | zrobiony 2026-12-28: wybrane B (`docs/decyzje.md`) |
+
+## Porządkowanie na ViewModel i StateFlow
+
+Cel: dane ekranów w jednym wzorze i synchronizacja notatki poza głównym wątkiem. Wygląd i działanie bez zmian. `Prefs`, format danych, edytor Markdown, gesty i ekran ustawień zostają.
+
+| # | Krok | Stan |
+|---|---|---|
+| 1 | Lista aplikacji: jeden wspólny stan | zrobiony 2026-12-28 |
+| 2 | Ekran główny na StateFlow | |
+| 3 | Notatka: własny ViewModel, synchronizacja w tle | |
+| 4 | Bez LiveData i `lifecycle-extensions` | |
+| 5 | Pełny test na telefonie i pomiar | |
 
 ## Drobne sprawy poza etapem
 

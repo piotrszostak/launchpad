@@ -83,9 +83,6 @@
         <error line="59" column="100" source="standard:max-line-length" />
         <error line="319" column="101" source="standard:max-line-length" />
     </file>
-    <file name="app/src/main/java/app/olauncher/ui/AppDrawerFragment.kt">
-        <error line="130" column="29" source="standard:mixed-condition-operators" />
-    </file>
     <file name="app/src/main/java/app/olauncher/ui/SettingsFragment.kt">
         <error line="493" column="101" source="standard:max-line-length" />
         <error line="496" column="101" source="standard:max-line-length" />

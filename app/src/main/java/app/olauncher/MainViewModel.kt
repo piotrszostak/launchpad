@@ -11,9 +11,11 @@ import android.os.UserManager
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import app.olauncher.data.AppListState
 import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
+import app.olauncher.data.PrivateSpace
 import app.olauncher.helper.SingleLiveEvent
 import app.olauncher.helper.formattedTimeSpent
 import app.olauncher.helper.getAppsList
@@ -28,6 +30,9 @@ import app.olauncher.helper.usageStats.getScreenTime
 import java.util.Calendar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -39,17 +44,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val refreshHome = MutableLiveData<Boolean>()
     val toggleDateTime = MutableLiveData<Unit>()
     val updateSwipeApps = MutableLiveData<Any>()
-    val appList = MutableLiveData<List<AppModel>?>()
-    val hiddenApps = MutableLiveData<List<AppModel>?>()
+    private val _appList = MutableStateFlow(AppListState())
+    val appList = _appList.asStateFlow()
+    private var appListJob: Job? = null
+    private val _hiddenApps = MutableStateFlow<List<AppModel>?>(null)
+    val hiddenApps = _hiddenApps.asStateFlow()
     val isOlauncherDefault = MutableLiveData<Boolean>()
     val launcherResetFailed = MutableLiveData<Boolean>()
     val homeAppAlignment = MutableLiveData<Int>()
     val screenTimeValue = MutableLiveData<String>()
     private var screenTimeJob: Job? = null
-
-    val privateSpaceApps = MutableLiveData<List<AppModel>?>()
-    val privateSpaceLocked = MutableLiveData<Boolean>()
-    val privateSpaceAvailable = MutableLiveData<Boolean>()
 
     // Suppress backToHomeScreen during Private Space lock/unlock auth
     var isPrivateSpaceToggling = false
@@ -260,16 +264,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun getAppList(includeHiddenApps: Boolean = false) {
-        viewModelScope.launch {
+        // Only the latest request counts: an older, slower one must not overwrite it
+        appListJob?.cancel()
+        appListJob = viewModelScope.launch {
             val apps = getAppsList(appContext, prefs, includeRegularApps = true, includeHiddenApps)
-            appList.value = apps
+            _appList.update { it.with(apps) }
         }
         getPrivateSpaceAppList()
     }
 
     fun getHiddenApps() {
         viewModelScope.launch {
-            hiddenApps.value =
+            _hiddenApps.value =
                 getAppsList(appContext, prefs, includeRegularApps = false, includeHiddenApps = true)
         }
     }
@@ -315,14 +321,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun getPrivateSpaceAppList() {
         viewModelScope.launch {
             val handle = getPrivateSpaceUserHandle(appContext)
-            privateSpaceAvailable.value = handle != null
-            if (handle != null) {
-                privateSpaceLocked.value = isPrivateSpaceLocked(appContext, handle)
-                privateSpaceApps.value = getPrivateSpaceApps(appContext, prefs)
-            } else {
-                privateSpaceLocked.value = true
-                privateSpaceApps.value = emptyList()
+            val space = handle?.let {
+                PrivateSpace(
+                    isPrivateSpaceLocked(appContext, it),
+                    getPrivateSpaceApps(appContext, prefs)
+                )
             }
+            _appList.update { it.with(space) }
         }
     }
 

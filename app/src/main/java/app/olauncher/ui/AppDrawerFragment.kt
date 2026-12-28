@@ -20,10 +20,12 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.Recycler
 import app.olauncher.MainViewModel
 import app.olauncher.R
+import app.olauncher.data.AppListState
 import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.FragmentAppDrawerBinding
+import app.olauncher.helper.collectWhileStarted
 import app.olauncher.helper.deletePinnedShortcut
 import app.olauncher.helper.hideKeyboard
 import app.olauncher.helper.isEinkDisplay
@@ -56,10 +58,6 @@ class AppDrawerFragment : BaseFragment() {
             else -> ""
         }.isNotBlank()
     }
-    private var currentAppList: List<AppModel>? = null
-    private var currentPrivateSpaceApps: List<AppModel>? = null
-    private var currentPrivateSpaceLocked: Boolean = true
-    private var currentPrivateSpaceAvailable: Boolean = false
 
     private val viewModel: MainViewModel by activityViewModels()
     private var _binding: FragmentAppDrawerBinding? = null
@@ -127,8 +125,8 @@ class AppDrawerFragment : BaseFragment() {
                     adapter.allowAutoLaunch = prefs.autoLaunchSingleResult && !isSearchComposing()
                     adapter.filter.filter(newText)
                     binding.appRename.visibility =
-                        if (canRename && newText.isNotBlank() ||
-                            canReset && newText.isBlank()
+                        if ((canRename && newText.isNotBlank()) ||
+                            (canReset && newText.isBlank())
                         ) {
                             View.VISIBLE
                         } else {
@@ -311,48 +309,18 @@ class AppDrawerFragment : BaseFragment() {
     }
 
     private fun initObservers() {
-        viewModel.firstOpen.observe(viewLifecycleOwner) {
-        }
         if (flag == Constants.FLAG_HIDDEN_APPS) {
-            viewModel.hiddenApps.observe(viewLifecycleOwner) {
-                it?.let {
-                    adapter.setAppList(it.toMutableList())
-                }
+            viewModel.hiddenApps.collectWhileStarted(viewLifecycleOwner) {
+                it?.let { adapter.setAppList(it.toMutableList()) }
             }
         } else {
-            viewModel.appList.observe(viewLifecycleOwner) {
-                currentAppList = it
-                updateCombinedAppList()
-            }
-            if (flag == Constants.FLAG_LAUNCH_APP) {
-                viewModel.privateSpaceAvailable.observe(viewLifecycleOwner) {
-                    currentPrivateSpaceAvailable = it
-                    updateCombinedAppList()
-                }
-                viewModel.privateSpaceLocked.observe(viewLifecycleOwner) {
-                    currentPrivateSpaceLocked = it
-                    updateCombinedAppList()
-                }
-                viewModel.privateSpaceApps.observe(viewLifecycleOwner) {
-                    currentPrivateSpaceApps = it
-                    updateCombinedAppList()
-                }
-            }
+            viewModel.appList.collectWhileStarted(viewLifecycleOwner, ::showAppList)
         }
     }
 
-    private fun updateCombinedAppList() {
-        val apps = currentAppList ?: return
-        val combined = apps.toMutableList()
-
-        if (flag == Constants.FLAG_LAUNCH_APP && currentPrivateSpaceAvailable) {
-            combined.add(AppModel.PrivateSpaceHeader(isLocked = currentPrivateSpaceLocked))
-            if (!currentPrivateSpaceLocked) {
-                currentPrivateSpaceApps?.let { combined.addAll(it) }
-            }
-        }
-
-        adapter.setAppList(combined)
+    private fun showAppList(state: AppListState) {
+        val rows = state.rows(showPrivateSpace = flag == Constants.FLAG_LAUNCH_APP) ?: return
+        adapter.setAppList(rows.toMutableList())
         // A list refresh must not auto-launch: a stale one-match query would relaunch the app on every return (upstream #654/#766)
         adapter.allowAutoLaunch = false
         adapter.filter.filter(binding.search.query)
