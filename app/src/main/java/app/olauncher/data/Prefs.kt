@@ -129,9 +129,9 @@ class Prefs(context: Context) {
         get() = scratchpadPrefs.getString("SYNC_WRITING", null)
         set(value) = scratchpadPrefs.edit { putString("SYNC_WRITING", value) }
 
-    /** The note and the pending write reach disk together, before the file is touched. */
-    fun commitNote(text: String, writing: String?) = scratchpadPrefs.edit(commit = true) {
-        putString(SCRATCHPAD_TEXT, text)
+    /** Waits until the pending write is on disk, before the file is touched. */
+    fun commitSyncWriting(writing: String?) = scratchpadPrefs.edit(commit = true) {
+        // The note saved so far goes to disk with it: a commit writes the whole file.
         putString("SYNC_WRITING", writing)
     }
 

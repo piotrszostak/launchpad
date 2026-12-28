@@ -38,10 +38,12 @@ import androidx.core.view.setPadding
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.core.widget.addTextChangedListener
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import app.olauncher.MainViewModel
+import app.olauncher.NoteViewModel
 import app.olauncher.PINNED_WITH_RECENTS
 import app.olauncher.R
 import app.olauncher.data.AppModel
@@ -52,7 +54,6 @@ import app.olauncher.data.RECENTS_LEFT
 import app.olauncher.data.RECENTS_OFF
 import app.olauncher.databinding.FragmentHomeBinding
 import app.olauncher.helper.ClockAppearance
-import app.olauncher.helper.Debouncer
 import app.olauncher.helper.HOME_ZONE_MAX_PERCENT
 import app.olauncher.helper.MarkdownAction
 import app.olauncher.helper.MarkdownEdit
@@ -62,7 +63,6 @@ import app.olauncher.helper.NoteHistory
 import app.olauncher.helper.NoteTool
 import app.olauncher.helper.NoteTools
 import app.olauncher.helper.RecentApp
-import app.olauncher.helper.ScratchpadSync
 import app.olauncher.helper.SwipeAction
 import app.olauncher.helper.appUsagePermissionGranted
 import app.olauncher.helper.applyAppLabelStyle
@@ -100,7 +100,7 @@ class HomeFragment :
     private lateinit var prefs: Prefs
     private lateinit var viewModel: MainViewModel
     private lateinit var deviceManager: DevicePolicyManager
-    private lateinit var scratchpadDebouncer: Debouncer
+    private val noteViewModel: NoteViewModel by activityViewModels()
     private val noteHistory = NoteHistory()
     private var usingNoteTool = false
     private var undoing = false
@@ -140,7 +140,6 @@ class HomeFragment :
         deviceManager =
             context?.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
 
-        scratchpadDebouncer = Debouncer(viewLifecycleOwner.lifecycleScope, 300L)
         applyLandscape()
         applyHomeLayout()
         initScratchpad()
@@ -334,7 +333,7 @@ class HomeFragment :
         super.onResume()
         populateHomeScreen()
         viewModel.isOlauncherDefault()
-        syncNote()
+        noteViewModel.sync()
         if (prefs.showStatusBar) {
             showStatusBar()
         } else {
@@ -345,7 +344,7 @@ class HomeFragment :
         syncPollJob = viewLifecycleOwner.lifecycleScope.launch {
             while (isActive) {
                 delay(3000)
-                if (!binding.scratchpad.isFocused) syncNote(ifChanged = true)
+                if (!binding.scratchpad.isFocused) noteViewModel.sync(ifChanged = true)
             }
         }
     }
@@ -453,6 +452,7 @@ class HomeFragment :
         viewModel.recentApps.collectWhileStarted(viewLifecycleOwner) {
             if (recentsOn) showRecentApps(it)
         }
+        noteViewModel.text.collectWhileStarted(viewLifecycleOwner, ::showNote)
     }
 
     private fun initSwipeTouchListener() {
@@ -492,7 +492,7 @@ class HomeFragment :
                 applyScratchpadTypography(target)
             }
         }
-        binding.scratchpad.setText(prefs.scratchpadText)
+        binding.scratchpad.setText(noteViewModel.text.value)
         binding.scratchpad.text?.let { styleScratchpadMarkdown(it) }
         noteHistory.clear()
         var typedNewline = -1
@@ -529,8 +529,7 @@ class HomeFragment :
                         return@addTextChangedListener
                     }
                 }
-                val text = editable?.toString().orEmpty()
-                scratchpadDebouncer.submit { prefs.scratchpadText = text }
+                noteViewModel.edit(editable?.toString().orEmpty())
                 editable?.let { styleScratchpadMarkdown(it) }
             }
         )
@@ -850,16 +849,14 @@ class HomeFragment :
         slots.forEach { it.gravity = horizontalGravity }
     }
 
-    /** Saves and syncs the note, and shows what came in from outside. */
-    private fun syncNote(ifChanged: Boolean = false) {
-        scratchpadDebouncer.cancel()
-        prefs.scratchpadText = binding.scratchpad.text.toString()
-        ScratchpadSync.sync(requireContext(), prefs, ifChanged)
-        val synced = prefs.scratchpadText
-        if (synced != binding.scratchpad.text.toString()) {
-            binding.scratchpad.setText(synced)
-            noteHistory.clear()
-        }
+    /** Only a change from outside (sync, restore) differs from what's already in the field. */
+    private fun showNote(text: String) {
+        val pad = binding.scratchpad
+        if (text == pad.text.toString()) return
+        val cursor = pad.selectionEnd
+        pad.setText(text)
+        noteHistory.clear()
+        if (pad.isFocused) pad.setSelection(cursor.coerceIn(0, text.length))
     }
 
     private fun populateDateTime() {
@@ -1352,7 +1349,7 @@ class HomeFragment :
     override fun onPause() {
         super.onPause()
         syncPollJob?.cancel()
-        syncNote()
+        noteViewModel.sync()
     }
 
     override fun onDestroyView() {

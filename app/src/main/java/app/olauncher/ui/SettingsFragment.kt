@@ -19,10 +19,12 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import app.olauncher.BuildConfig
 import app.olauncher.MainViewModel
+import app.olauncher.NoteViewModel
 import app.olauncher.R
 import app.olauncher.data.Constants
 import app.olauncher.data.DEFAULT_LINK_COLOR
@@ -34,7 +36,6 @@ import app.olauncher.data.RECENTS_RIGHT
 import app.olauncher.databinding.FragmentSettingsBinding
 import app.olauncher.helper.Backup
 import app.olauncher.helper.HOME_ZONE_STEPS
-import app.olauncher.helper.ScratchpadSync
 import app.olauncher.helper.appUsagePermissionGranted
 import app.olauncher.helper.collectWhileStarted
 import app.olauncher.helper.getColorFromAttr
@@ -56,6 +57,7 @@ class SettingsFragment :
 
     private lateinit var prefs: Prefs
     private lateinit var viewModel: MainViewModel
+    private val noteViewModel: NoteViewModel by activityViewModels()
     private lateinit var deviceManager: DevicePolicyManager
     private lateinit var componentName: ComponentName
 
@@ -129,7 +131,7 @@ class SettingsFragment :
         ) { uri ->
             viewModel.isPickingDocument = false
             uri ?: return@registerForActivityResult
-            val backup = Backup.encode(prefs.allSettings, prefs.scratchpadText)
+            val backup = Backup.encode(prefs.allSettings, noteViewModel.text.value)
             val ok = runCatching {
                 requireContext().contentResolver.openOutputStream(uri, "wt")!!.use {
                     it.write(backup.toByteArray())
@@ -187,7 +189,7 @@ class SettingsFragment :
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.restore_scratchpad) { _, _ ->
                     // Synced on the next resume of the home screen, as an edit made on the phone.
-                    prefs.scratchpadText = full?.note ?: text
+                    noteViewModel.replace(full?.note ?: text)
                     if (full != null) {
                         prefs.replaceSettings(full.settings)
                         requireActivity().recreate()
@@ -207,10 +209,7 @@ class SettingsFragment :
                 uri,
                 Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
             )
-            prefs.syncFolderUri = uri.toString()
-            // Forget the previous folder: what's in this file and on the phone gets combined.
-            prefs.resetSync()
-            ScratchpadSync.sync(requireContext(), prefs)
+            noteViewModel.syncWith(uri)
             requireContext().showToast(getString(R.string.sync_folder_set))
         }
 
