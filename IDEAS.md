@@ -10,7 +10,7 @@ Wynik wywiadu z właścicielem (Etap 2, 2026-12-27) i słabych miejsc z `ARCHITE
 | 7 | Jedna strona startowa i jeden scratchpad | zrobione 2026-12-27 | średnia | nie |
 | 8 | Usunąć czas ekranu i kolumnę ostatnich aplikacji | zrobione 2026-12-28 | mała/średnia | nie |
 | 4 | Synchronizacja: widoczne błędy | zrobione 2026-12-28 | średnia | nie |
-| 5 | Schowek z historią na pasku | później | średnia | nie |
+| 5 | Schowek z historią na pasku | odrzucone 2026-12-28 | średnia | nie |
 | 6 | Porządki w kodzie | zrobione 2026-12-28 | mała | nie |
 
 Wygląd poza punktami 2 i 3 zostaje bez zmian.
@@ -55,4 +55,4 @@ Wygląd poza punktami 2 i 3 zostaje bez zmian.
 Właściciel używa Syncthinga i nie widzi problemów, dlatego nie „must”. Z analizy: błąd (np. utrata dostępu do folderu) był niewidoczny. Zrobione: wiersz „Folder synchronizacji” w ustawieniach pokazuje folder albo przyczynę błędu, dotknięcie błędu otwiera okno z naprawą (`docs/decyzje.md`).
 
 ### 5. Schowek z historią
-Odłożony przez właściciela. Android pozwala czytać schowek tylko, gdy launcher jest na ekranie; zapisywana historia mogłaby przechować skopiowane hasła.
+Odrzucony przez właściciela: wystarcza przycisk „Wklej”, który wkleja aktualnie skopiowany tekst (`docs/decyzje.md`). Android pozwala czytać schowek tylko, gdy launcher jest na ekranie; zapisywana historia mogłaby przechować skopiowane hasła.

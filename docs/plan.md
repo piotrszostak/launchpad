@@ -11,7 +11,7 @@ Kierunek i stan kroków. Zakres funkcji jest w `IDEAS.md`, powody wyborów w `do
 - **3 Próba Compose**: zrobiona, wybrane B: zostają widoki
 - **Porządkowanie na ViewModel i StateFlow**: zrobione 2026-12-28, kroki niżej
 - **Usunięcie czasu ekranu i kolumny ostatnich aplikacji** (`IDEAS.md` nr 8): zrobione 2026-12-28
-- **4 Funkcje „później”**: później
+- **4 Funkcje „później”**: zakończone 2026-12-28 (synchronizacja zrobiona, historia schowka odrzucona)
 - **Pierwsze wydanie** (tag, numer wersji, ikona): później
 
 ## Etap 3, próba Compose (zakończony)
