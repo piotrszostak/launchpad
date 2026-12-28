@@ -19,9 +19,9 @@ Cel: na jednym ekranie (ustawienia) sprawdzić, ile Compose kosztuje, i dopiero 
 | # | Krok | Stan |
 |---|---|---|
 | 1 | Progi: zimny start +15%, APK +2 MB, pamięć +15% | zrobiony: potwierdzone 2026-12-28 |
-| 2 | Biblioteki Compose | czeka na użytkownika: wybór na karcie |
+| 2 | Biblioteki Compose | zrobiony: wybrane 2026-12-28 (`docs/decyzje.md`) |
 | 3 | Nowy pomiar wyjściowy na obecnym `main` (`ARCHITECTURE.md`) | zrobiony 2026-12-28 |
-| 4 | Ustawienia w Compose, wygląd i działanie bez zmian | czeka na 2 |
+| 4 | Ustawienia w Compose, wygląd i działanie bez zmian | wolny |
 | 5 | Te same pomiary po zmianie i porównanie z progami | czeka na 4, telefon |
 | 6 | Wybór: A migracja ekran po ekranie albo B zostają widoki z ViewModelami i StateFlow | czeka na 5: decyzja użytkownika |
 
