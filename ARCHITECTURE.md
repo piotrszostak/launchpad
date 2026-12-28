@@ -104,9 +104,7 @@ Porównanie kodu `79ceb6d` (Olauncher) z `8e50298`; historie gita nie są połą
 
 ## Słabe miejsca zauważone przy analizie
 
-Z czytania kodu; pięć innych (stara lista ukrytych aplikacji, martwy kod, przytrzymanie, synchronizacja w głównym wątku, niewidoczny błąd synchronizacji) poprawione 2026-12-28:
-
-1. **„Na koniec” przewija listę.** Po przeniesieniu pierwszej aplikacji na koniec lista przeskakuje za nią na dół (także przed 2026-12-28).
+Sześć znalezionych przez czytanie kodu (stara lista ukrytych aplikacji, martwy kod, przytrzymanie, synchronizacja w głównym wątku, niewidoczny błąd synchronizacji, przewijanie po „Na koniec”) poprawiono 2026-12-28. Otwartych brak.
 
 ## Trudne miejsca dla Compose
 

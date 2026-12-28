@@ -53,6 +53,7 @@ import app.olauncher.helper.shareApp
 import app.olauncher.helper.showToast
 import app.olauncher.helper.syncFolderName
 import app.olauncher.listener.DeviceAdmin
+import java.util.Date
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -348,8 +349,6 @@ class SettingsFragment :
                 populateScratchpadSize()
             }
 
-            R.id.tvGestures -> binding.flSwipeDown.visibility = View.VISIBLE
-
             R.id.appSpacingValue -> pick(R.string.app_spacing, scales(2.0f), prefs.appSpacing) {
                 prefs.appSpacing =
                     it
@@ -415,7 +414,7 @@ class SettingsFragment :
 
             R.id.backupScratchpad -> {
                 viewModel.isPickingDocument = true
-                exportScratchpad.launch("scratchpad-launcher-backup.json")
+                exportScratchpad.launch(Backup.fileName(Date()))
             }
 
             R.id.restoreScratchpad -> {

@@ -1,5 +1,7 @@
 package app.olauncher.helper
 
+import java.util.Calendar
+import java.util.GregorianCalendar
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -23,7 +25,8 @@ class BackupTest {
 
     @Test
     fun oldSinglePageBackupStillRestores() {
-        val old = """{"format":"scratchpad-launcher-backup","version":1,"scratchpad":"note","settings":{}}"""
+        val old = """{"format":"scratchpad-launcher-backup","version":1,
+            "scratchpad":"note","settings":{}}"""
         assertEquals("note", Backup.decode(old)!!.note)
     }
 
@@ -34,6 +37,12 @@ class BackupTest {
         val data = Backup.decode(old)!!
         assertEquals("one", data.note)
         assertEquals(mapOf("HOME_PAGES" to 2), data.settings)
+    }
+
+    @Test
+    fun fileNameCarriesTheDay() {
+        val day = GregorianCalendar(2026, Calendar.JANUARY, 5).time
+        assertEquals("launchpad-backup-2026-01-05.json", Backup.fileName(day))
     }
 
     @Test

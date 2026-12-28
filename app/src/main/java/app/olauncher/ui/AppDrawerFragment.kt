@@ -266,6 +266,7 @@ class AppDrawerFragment : BaseFragment() {
             appSinkListener = { appModel ->
                 val key = appModel.sinkKey
                 prefs.sunkApps = prefs.sunkApps.let { if (key in it) it - key else it + key }
+                keepScrollPosition()
                 viewModel.getAppList()
             },
             prefs = prefs,
@@ -316,6 +317,16 @@ class AppDrawerFragment : BaseFragment() {
         } else {
             viewModel.appList.collectWhileStarted(viewLifecycleOwner, ::showAppList)
         }
+    }
+
+    // The list would otherwise follow the moved row when it was the first visible one.
+    private fun keepScrollPosition() {
+        val position = linearLayoutManager.findFirstVisibleItemPosition()
+        val row = linearLayoutManager.findViewByPosition(position) ?: return
+        val margin = (row.layoutParams as ViewGroup.MarginLayoutParams).topMargin
+        val offset =
+            linearLayoutManager.getDecoratedTop(row) - margin - binding.recyclerView.paddingTop
+        adapter.afterPublish = { linearLayoutManager.scrollToPositionWithOffset(position, offset) }
     }
 
     private fun showAppList(state: AppListState) {

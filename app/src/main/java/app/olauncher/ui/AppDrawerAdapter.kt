@@ -190,12 +190,17 @@ class AppDrawerAdapter(
                     val items = it as MutableList<AppModel>
                     appFilteredList = items
                     submitList(appFilteredList) {
+                        afterPublish?.invoke()
+                        afterPublish = null
                         autoLaunch()
                     }
                 }
             }
         }
     }
+
+    /** Runs once, right after the next published list reaches the RecyclerView. */
+    var afterPublish: (() -> Unit)? = null
 
     private fun autoLaunch() {
         try {
@@ -315,9 +320,8 @@ class AppDrawerAdapter(
                         true -> 1.0f
                         false -> 0.5f
                     }
-                    appDelete.setText(
-                        if (appModel is AppModel.PinnedShortcut) R.string.remove else R.string.delete
-                    )
+                    val pinned = appModel is AppModel.PinnedShortcut
+                    appDelete.setText(if (pinned) R.string.remove else R.string.delete)
                     appHide.text = if (flag == Constants.FLAG_HIDDEN_APPS) {
                         root.context.getString(R.string.adapter_show)
                     } else {

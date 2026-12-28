@@ -1,5 +1,8 @@
 package app.olauncher.helper
 
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -8,6 +11,10 @@ object Backup {
     private const val FORMAT = "scratchpad-launcher-backup"
 
     class Data(val settings: Map<String, Any>, val note: String)
+
+    /** Proposed name for a new backup file. */
+    fun fileName(day: Date): String =
+        "launchpad-backup-${SimpleDateFormat("yyyy-MM-dd", Locale.US).format(day)}.json"
 
     // SharedPreferences values are typed, JSON numbers aren't, so each entry is stored as [type, value].
     fun encode(settings: Map<String, *>, note: String): String {
