@@ -1,10 +1,10 @@
 # Budowa aplikacji
 
-Stan z 2026-12-27 (Scratchpad 2026.12.3, `8e50298`, plus zmiany forka). Ścieżki względem `app/src/main/java/app/olauncher/`.
+Stan z 2026-12-28 (Scratchpad 2026.12.3, `8e50298`, plus zmiany forka). Ścieżki względem `app/src/main/java/app/olauncher/`.
 
 ## W skrócie
 
-Jeden moduł Gradle, jedna aktywność, cztery ekrany (fragmenty) i układy XML. Wspólny `MainViewModel` trzyma listę aplikacji i sygnały między ekranami. Ustawienia i notatka leżą w dwóch plikach `SharedPreferences`; bazy danych nie ma. Aplikacja nie ma uprawnienia do internetu.
+Jeden moduł Gradle, jedna aktywność, pięć ekranów (fragmenty) i układy XML. Wspólny `MainViewModel` trzyma listę aplikacji i sygnały między ekranami. Ustawienia i notatka leżą w dwóch plikach `SharedPreferences`; bazy danych nie ma. Aplikacja nie ma uprawnienia do internetu.
 
 | Narzędzie | Wersja |
 |---|---|
@@ -24,10 +24,10 @@ MainActivity (nav_graph.xml)
 
 | Ekran | Plik (linie) | Co robi |
 |---|---|---|
-| Główny | `ui/HomeFragment.kt` (1410) | notatka, zegar, data, bateria, czas ekranu, do 14 aplikacji (dopasowanie do wysokości: `helper/HomeGrid.kt`), gesty, pasek nad klawiaturą (przyciski: `helper/NoteTools.kt`, cofanie: `helper/NoteHistory.kt`) |
-| Lista aplikacji | `ui/AppDrawerFragment.kt` (536), `AppDrawerAdapter.kt` (449) | wyszukiwanie, uruchamianie, zmiana nazwy, ukrywanie, odinstalowanie, wybór aplikacji do miejsca lub gestu |
-| Ustawienia | `ui/SettingsFragment.kt` (1036) | wszystkie opcje, kopia i przywracanie, folder synchronizacji |
-| Wygląd zegara | `ui/ClockAppearanceFragment.kt` (187) | font, rozmiar, odstępy i format zegara oraz daty |
+| Główny | `ui/HomeFragment.kt` (1404) | notatka, zegar, data, bateria, czas ekranu, do 14 aplikacji (dopasowanie do wysokości: `helper/HomeGrid.kt`), gesty, pasek nad klawiaturą (przyciski: `helper/NoteTools.kt`, cofanie: `helper/NoteHistory.kt`) |
+| Lista aplikacji | `ui/AppDrawerFragment.kt` (454), `AppDrawerAdapter.kt` (442) | wyszukiwanie, uruchamianie, zmiana nazwy, ukrywanie, odinstalowanie, wybór aplikacji do miejsca lub gestu |
+| Ustawienia | `ui/SettingsFragment.kt` (904) | wszystkie opcje, kopia i przywracanie, folder synchronizacji |
+| Wygląd zegara | `ui/ClockAppearanceFragment.kt` (179) | font, rozmiar, odstępy i format zegara oraz daty |
 | Przyciski paska | `ui/NoteToolsFragment.kt` | włączanie i kolejność przycisków paska nad klawiaturą |
 
 - Lista aplikacji służy też do wybierania. Tryb podaje liczba `FLAG` w argumentach (`data/Constants.kt`): 100 uruchamianie, 101 ukryte, 1–8 i 209–215 miejsca na ekranie głównym, 11–15 gesty, zegar, kalendarz, czas ekranu.

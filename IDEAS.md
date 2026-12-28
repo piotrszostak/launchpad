@@ -4,7 +4,7 @@ Wynik wywiadu z właścicielem (Etap 2, 2026-12-27) i słabych miejsc z `ARCHITE
 
 | # | Pomysł | Ważność | Trudność | Wymaga Compose |
 |---|---|---|---|---|
-| 1 | Gest: ostatnie aplikacje | must | mała | nie |
+| 1 | Gest: ostatnie aplikacje | zrobione 2026-12-27 | mała | nie |
 | 2 | Strefa aplikacji: wysokość i liczba | zrobione 2026-12-27 | średnia | nie |
 | 3 | Pasek nad klawiaturą od nowa | zrobione 2026-12-27 | średnia/duża | nie |
 | 7 | Jedna strona startowa i jeden scratchpad | zrobione 2026-12-27 | średnia | nie |
