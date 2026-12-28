@@ -18,8 +18,8 @@
     <string name="tip_start_typing_for_rename">Wskazówka: zacznij pisać by zmienić nazwę aplikacji</string>
     <string name="long_press_to_enable">Naciśnij długo, aby włączyć</string>
     <string name="no_hidden_apps">Brak ukrytych aplikacji</string>
-    <string name="hidden_apps">Ukrytych aplikacji</string>
-    <string name="hidden_apps_message">Uwaga: Stuknij w „launchpad” u góry tej strony ustawień, aby znaleźć ukryte aplikacje.
+    <string name="hidden_apps">Ukryte aplikacje</string>
+    <string name="hidden_apps_message">Uwaga: ukryte aplikacje znajdziesz w Ustawienia → Ukryte aplikacje.
         \n\nWięcej informacji znajduje się na stronie Informacje poniżej.</string>
     <string name="swipe_down_for">Przesuń w dół, aby</string>
     <string name="search">Szukaj</string>

@@ -165,16 +165,8 @@ private suspend fun getPinnedShortcuts(
 // This is to ensure backward compatibility with older app versions
 // which did not support multiple user profiles
 private fun upgradeHiddenApps(prefs: Prefs) {
-    val hiddenAppsSet = prefs.hiddenApps
-    val newHiddenAppsSet = mutableSetOf<String>()
-    for (hiddenPackage in hiddenAppsSet) {
-        if (hiddenPackage.contains("|")) {
-            newHiddenAppsSet.add(hiddenPackage)
-        } else {
-            newHiddenAppsSet.add(hiddenPackage + android.os.Process.myUserHandle().toString())
-        }
-    }
-    prefs.hiddenApps = newHiddenAppsSet
+    prefs.hiddenApps =
+        hiddenAppsWithUser(prefs.hiddenApps, android.os.Process.myUserHandle().toString())
     prefs.hiddenAppsUpdated = true
 }
 
