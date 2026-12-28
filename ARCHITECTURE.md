@@ -136,3 +136,23 @@ Jak powtórzyć, żeby wyniki dało się porównać:
 - Pierwsze uruchomienie pokazuje systemowe okno wyboru launchera: zamknąć przyciskiem Wstecz i nie liczyć.
 - Start: 10 razy `am force-stop`, 2 s przerwy, `am start -W`, wartość `TotalTime`. Pamięć: `dumpsys meminfo`, `TOTAL PSS`.
 - Porównanie zawsze tego samego dnia i na przemian (A, B, A): stan telefonu potrafi zmienić pamięć o prawie 30%, czyli więcej niż próg.
+
+## Pomiar próby Compose
+
+2026-12-28, `main` (`5a29c8a`) i `compose-spike` (`173cd68`), release z R8, ten sam telefon i dzień, instalacje na przemian. W Compose jest tylko ekran ustawień.
+
+| Co (mediany) | `main` | Compose | Różnica | Próg |
+|---|---|---|---|---|
+| APK bez podpisu | 2 891 223 B | 3 623 385 B | +0,70 MB | +2 MB |
+| Zimny start (20 i 30 prób) | 173,5 ms | 177,5 ms | +2% | +15% |
+| PSS ekranu głównego po 8 s (6 i 3 próby) | 180,4 tys. kB | 182,2 tys. kB | +1% | +15% |
+| PSS ekranu głównego, drugi odczyt (po 3 próby) | 40,8 tys. kB | 42,8 tys. kB | +5% | +15% |
+| PSS po otwarciu ustawień, drugi odczyt (6 i 3 próby) | 74,1 tys. kB | 63,6 tys. kB | patrz niżej | – |
+| Pierwsze otwarcie ustawień, pierwsza / ostatnia klatka (po 10 prób) | 97 / 140 ms | 120 / 123 ms | +23 / −17 ms | – |
+| Kolejne otwarcie, pierwsza / ostatnia klatka (po 10 prób) | 69 / 117 ms | 82 / 85 ms | +13 / −32 ms | – |
+
+- Mediany startu w seriach: `main` 173 i 173,5 ms; Compose 187, 172 i 175,5 ms. Rozrzut między seriami jest większy niż różnica wersji.
+- Pierwszy `dumpsys meminfo` po starcie pokazuje dodatkowe ok. 100 tys. kB pamięci systemu; dopiero drugi odczyt pokazuje samą aplikację. Do porównań lepszy jest drugi.
+- Niższa pamięć ustawień w Compose to głównie bufor grafiki (ok. 10 tys. kB), który system raz przydziela, a raz nie. Bez grafiki obie wersje mają po ok. 31 tys. kB.
+- Otwarcie: czas od rozpoznania przytrzymania notatki (dotknięcie + 400 ms) do `FrameCompleted` z `dumpsys gfxinfo … framestats`; chwila dotknięcia z `atrace view input` (`eventTimeNano`), ten sam zegar.
+- Nie zmierzono płynności przewijania ani kosztu Compose na ekranie głównym (start i pamięć dotyczą tam nadal widoków). Stan kompilacji `verify`, więc bez przyspieszenia, które Android dodaje po dłuższym używaniu.

@@ -114,6 +114,8 @@ run-as działa tylko w buildach debug. Kolejność: backup z wersji debug → od
 - Ostrzeżenie Gradle „Unable to tunnel through proxy… 407” przy liście pakietów SDK jest nieszkodliwe (Gradle sprawdza aktualizacje SDK bez logowania do proxy).
 - Stare uwagi ktlinta w `app/ktlint-baseline.xml` są zapisane po numerach linii. Linie dodane w środku `Prefs.kt` albo `SettingsFragment.kt` potrafią je „obudzić”; nowe ustawienia dopisuj na końcu klasy `Prefs` zamiast odświeżać stan wyjściowy. Gdy trzeba usunąć linie ze środka: wygeneruj stan wyjściowy od nowa do osobnego pliku (`ktlint --baseline=<nowy plik>`), porównaj liczbę uwag na plik i regułę ze starym i podmień tylko, gdy żadna nie przybyła.
 - Nowy napis musi mieć tłumaczenie we wszystkich `values-*`, inaczej lint zatrzyma commit („is not translated in…”).
+- Smoke z „nie widać mainLayout”: najpierw sprawdź `package` w `.kopie/smoke/start.xml`. Przychodzące połączenie zasłania launcher; wtedy nie ruszaj telefonu do końca rozmowy.
+- Pamięć porównuj z drugiego odczytu `dumpsys meminfo` (4 s po pierwszym): pierwszy po starcie dolicza ok. 100 tys. kB pamięci systemu.
 - „Panel podglądu” w zasadach niżej oznacza tu telefon przez adb (zrzut `screencap` i `uiautomator dump`).
 
 # Jak ze mną pracować
