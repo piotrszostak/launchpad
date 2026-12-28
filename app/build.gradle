@@ -65,6 +65,9 @@ android {
         // Uwagi sprzed 2026-12-25; bramka blokuje tylko nowe.
         baseline = file("lint-baseline.xml")
     }
+    testOptions {
+        unitTests.includeAndroidResources = true // Robolectric czyta zasoby i motywy aplikacji
+    }
     buildFeatures {
         viewBinding = true
         buildConfig = true
@@ -74,6 +77,22 @@ android {
         includeInBundle = false
     }
     namespace 'app.olauncher'
+}
+
+// Robolectric sam pobierałby Androida w trakcie testu, z pominięciem proxy i pamięci Gradle; pobiera go więc Gradle.
+configurations {
+    robolectricAndroid
+}
+def robolectricDir = layout.buildDirectory.dir("robolectric")
+def copyRobolectricAndroid = tasks.register("copyRobolectricAndroid", Sync) {
+    from configurations.robolectricAndroid
+    into robolectricDir
+}
+tasks.withType(Test).configureEach {
+    dependsOn copyRobolectricAndroid
+    systemProperty "robolectric.offline", "true"
+    systemProperty "robolectric.dependency.dir", robolectricDir.get().asFile.path
+    systemProperty "java.io.tmpdir", temporaryDir.path // /tmp bywa tylko do odczytu
 }
 
 dependencies {
@@ -96,6 +115,8 @@ dependencies {
 
     testImplementation libs.kotlinx.coroutines.test
     testImplementation 'junit:junit:4.13.2'
+    testImplementation libs.robolectric
+    robolectricAndroid(libs.robolectric.android) { transitive = false }
     testImplementation 'org.json:json:20240303' // real org.json; android.jar only has stubs
 }
 
