@@ -102,6 +102,7 @@ run-as działa tylko w buildach debug. Kolejność: backup z wersji debug → od
 
 ### Pułapki
 - Pakiety kodu to nadal `app.olauncher`, więc ekran uruchamiasz przez `am start -n app.launchpad.launcher.debug/app.olauncher.MainActivity`.
+- Domyślnym launcherem jest oryginalny Scratchpad, więc `KEYCODE_HOME` otwiera jego, nie forka (wygląda prawie tak samo). Forka otwieraj przez `am start -n …` i przed dotknięciami sprawdzaj `dumpsys activity activities | grep topResumedActivity`.
 - `sdkmanager` z nowych narzędzi Google'a wieszał się i domyślnie wysyła statystyki. Pakiety SDK pobieraj jako zip z `dl.google.com/android/repository` i sprawdzaj sumę z `repository2-3.xml`.
 - `installDebug` szuka `adb` w SDK. `~/Android/Sdk/platform-tools/adb` to dowiązanie do `/usr/bin/adb`; bez niego instalacja pada z „Cannot run program”.
 - Gradle działa w sandboksie z własną siecią i nie połączy się z serwerem adb, więc `installDebug` z sesji agenta nie zadziała. Instaluj przez `adb install -r` (adb działa poza sandboksem); tak samo w `scripts/smoke.sh`.

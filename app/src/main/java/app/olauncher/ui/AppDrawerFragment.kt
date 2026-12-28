@@ -266,7 +266,6 @@ class AppDrawerFragment : BaseFragment() {
             appSinkListener = { appModel ->
                 val key = appModel.sinkKey
                 prefs.sunkApps = prefs.sunkApps.let { if (key in it) it - key else it + key }
-                keepScrollPosition()
                 viewModel.getAppList()
             },
             prefs = prefs,
@@ -319,7 +318,8 @@ class AppDrawerFragment : BaseFragment() {
         }
     }
 
-    // The list would otherwise follow the moved row when it was the first visible one.
+    // A refresh must not move the list: it would follow a sunk row that was the first visible one.
+    // Kept on every refresh, because one "Sink" tap publishes the old order before the new one.
     private fun keepScrollPosition() {
         val position = linearLayoutManager.findFirstVisibleItemPosition()
         val row = linearLayoutManager.findViewByPosition(position) ?: return
@@ -331,6 +331,7 @@ class AppDrawerFragment : BaseFragment() {
 
     private fun showAppList(state: AppListState) {
         val rows = state.rows(showPrivateSpace = flag == Constants.FLAG_LAUNCH_APP) ?: return
+        keepScrollPosition()
         adapter.setAppList(rows.toMutableList())
         // A list refresh must not auto-launch: a stale one-match query would relaunch the app on every return (upstream #654/#766)
         adapter.allowAutoLaunch = false
