@@ -5,15 +5,21 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 
-/** Standard single-choice settings picker; [onPick] gets the chosen index (skipped if unchanged).
- *  Closes with the screen: Home pops it, and a pick made later would crash on the missing view. */
+/** Closes the dialog with the screen: Home pops it, and a pick made later would crash on the missing view. */
+fun AlertDialog.dismissWithView(fragment: Fragment) {
+    fragment.viewLifecycleOwner.lifecycle.addObserver(object : DefaultLifecycleObserver {
+        override fun onDestroy(owner: LifecycleOwner) = dismiss()
+    })
+}
+
+/** Standard single-choice settings picker; [onPick] gets the chosen index (skipped if unchanged). */
 fun Fragment.showChoices(
     title: CharSequence,
     labels: List<String>,
     checked: Int,
     onPick: (Int) -> Unit
 ) {
-    val dialog = AlertDialog.Builder(requireContext())
+    AlertDialog.Builder(requireContext())
         .setTitle(title)
         .setSingleChoiceItems(labels.toTypedArray(), checked) { shown, i ->
             shown.dismiss()
@@ -21,9 +27,7 @@ fun Fragment.showChoices(
         }
         .setNegativeButton(android.R.string.cancel, null)
         .show()
-    viewLifecycleOwner.lifecycle.addObserver(object : DefaultLifecycleObserver {
-        override fun onDestroy(owner: LifecycleOwner) = dialog.dismiss()
-    })
+        .dismissWithView(this)
 }
 
 /** Pick one of [options] (label to value), pre-selecting [current]. */

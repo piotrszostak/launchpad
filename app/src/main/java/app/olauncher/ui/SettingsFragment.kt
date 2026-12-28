@@ -258,7 +258,7 @@ class SettingsFragment :
             }
 
             R.id.scratchpadAccent -> {
-                showColorPicker(requireContext(), prefs.scratchpadAccent, DEFAULT_LINK_COLOR) {
+                showColorPicker(prefs.scratchpadAccent, DEFAULT_LINK_COLOR) {
                     prefs.scratchpadAccent = it
                     populateScratchpadOptions()
                 }
@@ -267,7 +267,6 @@ class SettingsFragment :
             R.id.textColour -> {
                 val theme = requireContext().getColorFromAttr(R.attr.primaryColor)
                 showColorPicker(
-                    requireContext(),
                     prefs.homeTextColor.takeIf { it != 0 } ?: theme,
                     0,
                     R.string.text_colour,

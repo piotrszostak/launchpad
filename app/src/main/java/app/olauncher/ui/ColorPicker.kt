@@ -1,6 +1,5 @@
 package app.olauncher.ui
 
-import android.content.Context
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.drawable.GradientDrawable
@@ -14,11 +13,11 @@ import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.Fragment
 import app.olauncher.R
 
 /** Hue/saturation/brightness sliders plus a hex field; [onPick] gets an opaque colour, or [default] on reset. */
-fun showColorPicker(
-    context: Context,
+fun Fragment.showColorPicker(
     initial: Int,
     default: Int,
     title: Int = R.string.scratchpad_accent,
@@ -26,6 +25,7 @@ fun showColorPicker(
     underline: Boolean = true,
     onPick: (Int) -> Unit
 ) {
+    val context = requireContext()
     val hsv = FloatArray(3).also { Color.colorToHSV(initial, it) }
     val dp = context.resources.displayMetrics.density
     var syncing = false
@@ -119,4 +119,5 @@ fun showColorPicker(
         .setNeutralButton(R.string.accent_default) { _, _ -> onPick(default) }
         .setPositiveButton(android.R.string.ok) { _, _ -> onPick(color()) }
         .show()
+        .dismissWithView(this)
 }

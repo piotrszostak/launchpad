@@ -87,11 +87,11 @@
         <error line="130" column="29" source="standard:mixed-condition-operators" />
     </file>
     <file name="app/src/main/java/app/olauncher/ui/SettingsFragment.kt">
-        <error line="494" column="101" source="standard:max-line-length" />
+        <error line="493" column="101" source="standard:max-line-length" />
+        <error line="496" column="101" source="standard:max-line-length" />
         <error line="497" column="101" source="standard:max-line-length" />
-        <error line="498" column="101" source="standard:max-line-length" />
-        <error line="539" column="101" source="standard:max-line-length" />
-        <error line="549" column="101" source="standard:max-line-length" />
+        <error line="538" column="101" source="standard:max-line-length" />
+        <error line="548" column="101" source="standard:max-line-length" />
     </file>
     <file name="app/src/test/java/app/olauncher/helper/BackupTest.kt">
         <error line="26" column="101" source="standard:max-line-length" />
