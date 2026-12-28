@@ -18,7 +18,7 @@ fi
     echo "BŁĄD: brak $APK – zbuduj: sh narzedzia/gradle.sh assembleDebug" >&2
     exit 1
 }
-stale=$(find app/src app/build.gradle -newer "$APK" -type f | head -3)
+stale=$(find app/src/main app/build.gradle -newer "$APK" -type f | head -3)
 if [ -n "$stale" ]; then
     echo "BŁĄD: APK starszy niż źródła (np. $stale) – zbuduj od nowa." >&2
     exit 1
