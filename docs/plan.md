@@ -12,7 +12,21 @@ Kierunek i stan kroków. Zakres funkcji jest w `IDEAS.md`, powody wyborów w `do
 - **Porządkowanie na ViewModel i StateFlow**: zrobione 2026-12-28, kroki niżej
 - **Usunięcie czasu ekranu i kolumny ostatnich aplikacji** (`IDEAS.md` nr 8): zrobione 2026-12-28
 - **4 Funkcje „później”**: zakończone 2026-12-28 (synchronizacja zrobiona, historia schowka odrzucona)
-- **Pierwsze wydanie** (tag, numer wersji, ikona): później
+- **5 Pierwsze wydanie** (numer wersji, ikona, klucz, tag): teraz, kroki niżej
+
+## Etap 5, pierwsze wydanie
+
+Cel: pierwsza własna wersja z tagiem, podpisana kluczem właściciela, sprawdzona jako release.
+
+| # | Krok | Stan |
+|---|---|---|
+| 1 | Release z R8 buduje się i daje się podpisać (próbnie kluczem debug) | zrobiony 2026-12-29: 2,9 MB |
+| 2 | Kopia do pliku i przywracanie sprawdzane w bramce na prawdziwym ekranie ustawień | zrobiony 2026-12-29 (`BackupScreenTest`) |
+| 3 | Próbny release na telefonie: start, gesty, notatka, ustawienia, kopia i przywracanie, czcionka 1,5 | czeka na użytkownika: telefon zablokowany PIN-em |
+| 4 | Numer wersji (`versionName`, `versionCode`) | czeka na użytkownika: decyzja |
+| 5 | Docelowa ikona | czeka na użytkownika: decyzja |
+| 6 | Klucz release | czeka na użytkownika: tworzy i trzyma go sam, poza repo |
+| 7 | Test właściwej wersji i tag | po krokach 3–6 |
 
 ## Etap 3, próba Compose (zakończony)
 
@@ -48,5 +62,3 @@ Każda zmiana w aplikacji wymaga smoke na telefonie.
 | Budowanie ze świeżego klonu bez `debug.keystore` | zrobione 2026-12-28 |
 | Polski napis „Ukrytych aplikacji” → „Ukryte aplikacje” | zrobione 2026-12-28 |
 | Porządki w kodzie | zrobione 2026-12-28 |
-| Numer wersji forka | odłożone przez użytkownika do pierwszego wydania |
-| Docelowa ikona | czeka na użytkownika |
