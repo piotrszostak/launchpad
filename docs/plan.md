@@ -18,11 +18,11 @@ Cel: na jednym ekranie (ustawienia) sprawdzić, ile Compose kosztuje, i dopiero 
 
 | # | Krok | Stan |
 |---|---|---|
-| 1 | Progi: zimny start +15%, APK +2 MB, pamięć +15% | czeka na użytkownika: potwierdzenie |
-| 2 | Biblioteki Compose | czeka na użytkownika: karta z wersjami, rozmiarem i licencją |
-| 3 | Nowy pomiar wyjściowy na obecnym `main` (ten z `ARCHITECTURE.md` jest sprzed zmian w funkcjach) | czeka na użytkownika: telefon |
-| 4 | Ustawienia w Compose, wygląd i działanie bez zmian | czeka na 1 i 2 |
-| 5 | Te same pomiary po zmianie i porównanie z progami | czeka na 3 i 4, telefon |
+| 1 | Progi: zimny start +15%, APK +2 MB, pamięć +15% | zrobiony: potwierdzone 2026-12-28 |
+| 2 | Biblioteki Compose | czeka na użytkownika: wybór na karcie |
+| 3 | Nowy pomiar wyjściowy na obecnym `main` (`ARCHITECTURE.md`) | zrobiony 2026-12-28 |
+| 4 | Ustawienia w Compose, wygląd i działanie bez zmian | czeka na 2 |
+| 5 | Te same pomiary po zmianie i porównanie z progami | czeka na 4, telefon |
 | 6 | Wybór: A migracja ekran po ekranie albo B zostają widoki z ViewModelami i StateFlow | czeka na 5: decyzja użytkownika |
 
 ## Drobne sprawy poza etapem
@@ -32,7 +32,7 @@ Każda zmiana w aplikacji wymaga smoke na telefonie.
 | Sprawa | Stan |
 |---|---|
 | Budowanie ze świeżego klonu bez `debug.keystore` | zrobione 2026-12-28 |
-| Polski napis „Ukrytych aplikacji” → „Ukryte aplikacje” | czeka na użytkownika: telefon |
-| Porządki w kodzie (`IDEAS.md`, p. 6) | czeka na użytkownika: zgoda na wzięcie z „później”, telefon |
-| Numer wersji forka | czeka na użytkownika: decyzja przed pierwszym wydaniem |
+| Polski napis „Ukrytych aplikacji” → „Ukryte aplikacje” | zrobione 2026-12-28 |
+| Porządki w kodzie | zrobione 2026-12-28 |
+| Numer wersji forka | odłożone przez użytkownika do pierwszego wydania |
 | Docelowa ikona | czeka na użytkownika |

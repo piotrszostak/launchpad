@@ -24,9 +24,9 @@ MainActivity (nav_graph.xml)
 
 | Ekran | Plik (linie) | Co robi |
 |---|---|---|
-| Główny | `ui/HomeFragment.kt` (1404) | notatka, zegar, data, bateria, czas ekranu, do 14 aplikacji (dopasowanie do wysokości: `helper/HomeGrid.kt`), gesty, pasek nad klawiaturą (przyciski: `helper/NoteTools.kt`, cofanie: `helper/NoteHistory.kt`) |
+| Główny | `ui/HomeFragment.kt` (1394) | notatka, zegar, data, bateria, czas ekranu, do 14 aplikacji (dopasowanie do wysokości: `helper/HomeGrid.kt`), gesty, pasek nad klawiaturą (przyciski: `helper/NoteTools.kt`, cofanie: `helper/NoteHistory.kt`) |
 | Lista aplikacji | `ui/AppDrawerFragment.kt` (454), `AppDrawerAdapter.kt` (442) | wyszukiwanie, uruchamianie, zmiana nazwy, ukrywanie, odinstalowanie, wybór aplikacji do miejsca lub gestu |
-| Ustawienia | `ui/SettingsFragment.kt` (904) | wszystkie opcje, kopia i przywracanie, folder synchronizacji |
+| Ustawienia | `ui/SettingsFragment.kt` (873) | wszystkie opcje, kopia i przywracanie, folder synchronizacji |
 | Wygląd zegara | `ui/ClockAppearanceFragment.kt` (179) | font, rozmiar, odstępy i format zegara oraz daty |
 | Przyciski paska | `ui/NoteToolsFragment.kt` | włączanie i kolejność przycisków paska nad klawiaturą |
 
@@ -90,7 +90,7 @@ Porównanie kodu `79ceb6d` (Olauncher) z `8e50298`; historie gita nie są połą
 - **Usunięte:** codzienna tapeta (z WorkManagerem oraz uprawnieniami `INTERNET` i `SET_WALLPAPER`), promocja wersji Pro, prośby o ocenę, udostępnienie i wsparcie, linki do innych aplikacji i sieci społecznościowych autora.
 - **Uproszczone:** liczenie czasu ekranu (jeden plik zamiast czterech).
 - **Dodane:** notatka z Markdownem, strony (usunięte w forku), synchronizacja, kopia do pliku, widżet (usunięty w forku), ostatnio używane aplikacje, ikony, wygląd zegara, układ 1–3 kolumn (w forku 1–2), kategorie emoji (usunięte w forku).
-- „Przycisk ekranu głównego pokazuje ostatnie aplikacje” był wyłączony już w Olauncherze; został zakomentowany kod.
+- „Przycisk ekranu głównego pokazuje ostatnie aplikacje” był wyłączony już w Olauncherze; zakomentowany kod usunięty w forku.
 
 ## Testy
 
@@ -98,13 +98,10 @@ Testy jednostkowe obejmują czystą logikę: Markdown, scalanie notatki, kopię,
 
 ## Słabe miejsca zauważone przy analizie
 
-Z czytania kodu, niczego nie poprawiano:
+Z czytania kodu; trzy inne (stara lista ukrytych aplikacji, martwy kod, przytrzymanie) poprawione 2026-12-28:
 
 1. **Synchronizacja działa w głównym wątku.** `HomeFragment.syncNote()` czyta i zapisuje plik tam, gdzie rysuje się ekran, także co 3 s. Wolny folder może przyciąć ekran. Dotyczy tylko włączonej synchronizacji.
 2. **Błąd synchronizacji jest niewidoczny.** `ScratchpadSync.sync()` połyka każdy wyjątek; po utracie dostępu do folderu notatka przestaje się synchronizować bez komunikatu.
-3. **Przenoszenie bardzo starej listy ukrytych aplikacji** (`upgradeHiddenApps`) skleja pakiet z profilem bez `|`, więc ukryte aplikacje wróciłyby na listę. Dotyczy tylko danych sprzed obsługi profili.
-4. **Martwy kod:** `homeBottomAlignment` nigdy nie dostaje `true`, `DrawerCharacterModel` nie jest używany, zostały liczniki próśb o ocenę.
-5. **Przytrzymanie** liczy czas w `GlobalScope`, więc może zadziałać po zniknięciu ekranu; na ekranie głównym chroni przed tym `try/catch`.
 
 ## Trudne miejsca dla Compose
 
@@ -121,13 +118,15 @@ Compose to nowszy sposób budowania ekranów Androida; dziś aplikacja go nie u�
 
 ## Pomiary wyjściowe
 
-2026-12-27, wersja release z R8, telefon A059 (Android 17), świeża instalacja z pustą notatką, bez synchronizacji i widżetu.
+2026-12-28, kod `3651c2f`, wersja release z R8, telefon A059 (Android 17), świeża instalacja z pustą notatką, bez synchronizacji.
 
 | Co | Wynik |
 |---|---|
-| Rozmiar APK | 2 880 870 B bez podpisu (2,75 MB); 2 959 945 B z podpisem testowym |
-| Zimny start | mediana 164 ms (10 prób, 159–173 ms) |
-| Pamięć (PSS) po 8 s | mediana 146 MB (3 próby, 144–146 MB) |
+| Rozmiar APK | 2 891 291 B bez podpisu (2,76 MB); 2 972 402 B z podpisem testowym |
+| Zimny start | mediana 171 i 176 ms (dwie serie po 10 prób, 165–198 ms) |
+| Pamięć (PSS) po 8 s | mediana 146 tys. kB (3 próby, 145–147); pierwsza seria pokazała 188, patrz niżej |
+
+Kod sprzed funkcji (`38fae1e`) zmierzony tego samego dnia: 2 880 870 B, 171 ms, 146 tys. kB, więc funkcje nic nie kosztowały.
 
 Jak powtórzyć, żeby wyniki dało się porównać:
 
@@ -136,3 +135,4 @@ Jak powtórzyć, żeby wyniki dało się porównać:
 - Instalacja z `--no-incremental`; stan kompilacji na telefonie `verify`.
 - Pierwsze uruchomienie pokazuje systemowe okno wyboru launchera: zamknąć przyciskiem Wstecz i nie liczyć.
 - Start: 10 razy `am force-stop`, 2 s przerwy, `am start -W`, wartość `TotalTime`. Pamięć: `dumpsys meminfo`, `TOTAL PSS`.
+- Porównanie zawsze tego samego dnia i na przemian (A, B, A): stan telefonu potrafi zmienić pamięć o prawie 30%, czyli więcej niż próg.
