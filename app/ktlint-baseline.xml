@@ -83,13 +83,6 @@
         <error line="59" column="100" source="standard:max-line-length" />
         <error line="319" column="101" source="standard:max-line-length" />
     </file>
-    <file name="app/src/main/java/app/olauncher/ui/SettingsFragment.kt">
-        <error line="493" column="101" source="standard:max-line-length" />
-        <error line="496" column="101" source="standard:max-line-length" />
-        <error line="497" column="101" source="standard:max-line-length" />
-        <error line="538" column="101" source="standard:max-line-length" />
-        <error line="548" column="101" source="standard:max-line-length" />
-    </file>
     <file name="app/src/test/java/app/olauncher/helper/BackupTest.kt">
         <error line="26" column="101" source="standard:max-line-length" />
     </file>

@@ -5,7 +5,11 @@ import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.pm.LauncherActivityInfo
 import android.content.pm.LauncherApps
+import android.graphics.drawable.Drawable
 import android.os.Process
+
+/** [icon] is null when app icons are turned off. */
+class RecentApp(val app: LauncherActivityInfo, val icon: Drawable?)
 
 object RecentApps {
     private const val WINDOW_MILLIS = 24 * 60 * 60 * 1000L

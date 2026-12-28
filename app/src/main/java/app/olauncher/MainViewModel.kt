@@ -16,6 +16,8 @@ import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
 import app.olauncher.data.PrivateSpace
+import app.olauncher.helper.RecentApp
+import app.olauncher.helper.RecentApps
 import app.olauncher.helper.SingleLiveEvent
 import app.olauncher.helper.formattedTimeSpent
 import app.olauncher.helper.getAppsList
@@ -36,24 +38,33 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/** Slots 1-4 stay pinned while recent apps fill 5-8. */
+const val PINNED_WITH_RECENTS = 4
+const val RECENT_APPS = 4
+
 class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val appContext by lazy { application.applicationContext }
     private val prefs = Prefs(appContext)
 
-    val firstOpen = MutableLiveData<Boolean>()
-    val refreshHome = MutableLiveData<Boolean>()
-    val toggleDateTime = MutableLiveData<Unit>()
-    val updateSwipeApps = MutableLiveData<Any>()
     private val _appList = MutableStateFlow(AppListState())
     val appList = _appList.asStateFlow()
     private var appListJob: Job? = null
     private val _hiddenApps = MutableStateFlow<List<AppModel>?>(null)
     val hiddenApps = _hiddenApps.asStateFlow()
-    val isOlauncherDefault = MutableLiveData<Boolean>()
+
+    /** Null until first checked. */
+    private val _isOlauncherDefault = MutableStateFlow<Boolean?>(null)
+    val isOlauncherDefault = _isOlauncherDefault.asStateFlow()
     val launcherResetFailed = MutableLiveData<Boolean>()
-    val homeAppAlignment = MutableLiveData<Int>()
-    val screenTimeValue = MutableLiveData<String>()
+
+    /** Null until first counted. */
+    private val _screenTime = MutableStateFlow<String?>(null)
+    val screenTime = _screenTime.asStateFlow()
     private var screenTimeJob: Job? = null
+
+    private val _recentApps = MutableStateFlow<List<RecentApp>>(emptyList())
+    val recentApps = _recentApps.asStateFlow()
+    private var recentAppsJob: Job? = null
 
     // Suppress backToHomeScreen during Private Space lock/unlock auth
     var isPrivateSpaceToggling = false
@@ -141,7 +152,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 appModel.shortcutId
             )
         }
-        refreshHome(false)
     }
 
     private fun saveSwipeApp(appModel: AppModel, isLeft: Boolean) {
@@ -185,7 +195,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
         if (isLeft) prefs.swipeLeftRecents = false else prefs.swipeRightRecents = false
-        updateSwipeApps()
     }
 
     private fun saveClockApp(appModel: AppModel) {
@@ -210,22 +219,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             prefs.screenTimeAppUser = appModel.user.toString()
             prefs.screenTimeAppClassName = appModel.activityClassName
         }
-    }
-
-    fun firstOpen(value: Boolean) {
-        firstOpen.postValue(value)
-    }
-
-    fun refreshHome(appCountUpdated: Boolean) {
-        refreshHome.value = appCountUpdated
-    }
-
-    fun toggleDateTime() {
-        toggleDateTime.postValue(Unit)
-    }
-
-    private fun updateSwipeApps() {
-        updateSwipeApps.postValue(Unit)
     }
 
     private fun launchApp(packageName: String, activityClassName: String?, userHandle: UserHandle) {
@@ -281,17 +274,28 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun isOlauncherDefault() {
-        isOlauncherDefault.value = isOlauncherDefault(appContext)
+        _isOlauncherDefault.value = isOlauncherDefault(appContext)
     }
 
-    fun updateHomeAlignment(gravity: Int) {
-        prefs.homeAlignment = gravity
-        homeAppAlignment.value = prefs.homeAlignment
+    /** Apps already pinned to the home screen and hidden ones are left out. */
+    fun getRecentApps() {
+        val pinned = (1..prefs.homeAppsNum.coerceAtMost(PINNED_WITH_RECENTS))
+            .map { prefs.getAppPackage(it) }
+        val exclude = pinned.toSet() + prefs.hiddenApps.map { it.substringBefore('|') }
+        val showIcons = prefs.showAppIcons
+        recentAppsJob?.cancel()
+        recentAppsJob = viewModelScope.launch {
+            _recentApps.value = withContext(Dispatchers.IO) {
+                runCatching { RecentApps.query(appContext, exclude, RECENT_APPS) }
+                    .getOrDefault(emptyList())
+                    .map { RecentApp(it, if (showIcons) it.getBadgedIcon(0) else null) }
+            }
+        }
     }
 
     fun getTodaysScreenTime() {
         // Skip the once-a-minute limit when there's nothing to show yet, e.g. after a process restart
-        if (screenTimeValue.value != null &&
+        if (_screenTime.value != null &&
             prefs.screenTimeLastUpdated.hasBeenMinutes(1).not()
         ) {
             return
@@ -313,7 +317,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val timeSpent = withContext(Dispatchers.IO) {
                 getScreenTime(appContext, startTime, endTime)
             }
-            screenTimeValue.value = appContext.formattedTimeSpent(timeSpent)
+            _screenTime.value = appContext.formattedTimeSpent(timeSpent)
             prefs.screenTimeLastUpdated = endTime
         }
     }

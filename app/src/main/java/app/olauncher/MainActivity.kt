@@ -87,7 +87,6 @@ class MainActivity : AppCompatActivity() {
         onBackPressedDispatcher.addCallback(this, onBackPressedCallback)
 
         if (prefs.firstOpen) {
-            viewModel.firstOpen(true)
             prefs.firstOpen = false
             viewModel.setDefaultClockApp()
             viewModel.resetLauncherLiveData.call()

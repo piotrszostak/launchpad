@@ -36,6 +36,7 @@ import app.olauncher.helper.Backup
 import app.olauncher.helper.HOME_ZONE_STEPS
 import app.olauncher.helper.ScratchpadSync
 import app.olauncher.helper.appUsagePermissionGranted
+import app.olauncher.helper.collectWhileStarted
 import app.olauncher.helper.getColorFromAttr
 import app.olauncher.helper.homeZonePercent
 import app.olauncher.helper.homeZoneStep
@@ -319,7 +320,10 @@ class SettingsFragment :
                     getString(R.string.right) to Gravity.END
                 ),
                 prefs.homeAlignment
-            ) { viewModel.updateHomeAlignment(it) }
+            ) {
+                prefs.homeAlignment = it
+                populateAlignment()
+            }
 
             R.id.statusBar -> toggleStatusBar()
 
@@ -490,11 +494,13 @@ class SettingsFragment :
         binding.setLauncher.setOnClickListener(this)
         // Rows are tapped as a whole; the value view inside keeps the id onClick dispatches on.
         listOf(
-            binding.autoShowKeyboard, binding.autoLaunchSingle, binding.scratchpadFont, binding.scratchpadAccent, binding.formatToolbarToggle,
+            binding.autoShowKeyboard, binding.autoLaunchSingle, binding.scratchpadFont,
+            binding.scratchpadAccent, binding.formatToolbarToggle,
             binding.toggleLock, binding.screenTimeOnOff, binding.alignment, binding.statusBar,
             binding.dateTime, binding.swipeLeftApp, binding.swipeRightApp, binding.swipeDownAction,
-            binding.textSizeValue, binding.scratchpadSizeValue, binding.scratchpadLineSpacing, binding.textColour, binding.appIcons,
-            binding.recentApps, binding.appSpacingValue, binding.appTextScaleValue, binding.homeBottomMarginValue,
+            binding.textSizeValue, binding.scratchpadSizeValue, binding.scratchpadLineSpacing,
+            binding.textColour, binding.appIcons, binding.recentApps, binding.appSpacingValue,
+            binding.appTextScaleValue, binding.homeBottomMarginValue,
             binding.homeColumnsValue, binding.dateTimeTop
         ).forEach { v -> (v.parent as View).setOnClickListener { onClick(v) } }
         listOf(binding.alignment, binding.swipeLeftApp, binding.swipeRightApp, binding.toggleLock)
@@ -517,16 +523,10 @@ class SettingsFragment :
             viewModel.showDialog.postValue(Constants.Dialog.ABOUT)
             prefs.firstSettingsOpen = false
         }
-        viewModel.isOlauncherDefault.observe(viewLifecycleOwner) {
-            if (it) {
+        viewModel.isOlauncherDefault.collectWhileStarted(viewLifecycleOwner) {
+            if (it == true) {
                 binding.setLauncher.text = getString(R.string.change_default_launcher)
             }
-        }
-        viewModel.homeAppAlignment.observe(viewLifecycleOwner) {
-            populateAlignment()
-        }
-        viewModel.updateSwipeApps.observe(viewLifecycleOwner) {
-            populateSwipeApps()
         }
     }
 
@@ -535,7 +535,11 @@ class SettingsFragment :
         populateSwipeApps()
         requireContext().showToast(
             getString(
-                if (prefs.swipeLeftEnabled) R.string.swipe_left_app_enabled else R.string.swipe_left_app_disabled
+                if (prefs.swipeLeftEnabled) {
+                    R.string.swipe_left_app_enabled
+                } else {
+                    R.string.swipe_left_app_disabled
+                }
             )
         )
     }
@@ -545,7 +549,11 @@ class SettingsFragment :
         populateSwipeApps()
         requireContext().showToast(
             getString(
-                if (prefs.swipeRightEnabled) R.string.swipe_right_app_enabled else R.string.swipe_right_app_disabled
+                if (prefs.swipeRightEnabled) {
+                    R.string.swipe_right_app_enabled
+                } else {
+                    R.string.swipe_right_app_disabled
+                }
             )
         )
     }
@@ -563,7 +571,6 @@ class SettingsFragment :
     private fun toggleDateTime(selected: Int) {
         prefs.dateTimeVisibility = selected
         populateDateTime()
-        viewModel.toggleDateTime()
     }
 
     private fun populateDateTime() {
@@ -665,7 +672,6 @@ class SettingsFragment :
         binding.homeAppsNumBar.progress = num
         if (!save) return
         prefs.homeAppsNum = num
-        viewModel.refreshHome(true)
     }
 
     private fun <T> pick(
