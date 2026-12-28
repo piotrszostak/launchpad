@@ -9,7 +9,7 @@ Kierunek i stan kroków. Zakres funkcji jest w `IDEAS.md`, powody wyborów w `do
 - **2 Wywiad i zakres funkcji** (`IDEAS.md`): zrobiony
 - **4 Funkcje „must”**: zrobione przed Etapem 3 (decyzja z 2026-12-27)
 - **3 Próba Compose**: zrobiona, wybrane B: zostają widoki
-- **Porządkowanie na ViewModel i StateFlow**: w toku, kroki niżej
+- **Porządkowanie na ViewModel i StateFlow**: zrobione 2026-12-28, kroki niżej
 - **4 Funkcje „później”**: później
 - **Pierwsze wydanie** (tag, numer wersji, ikona): później
 
@@ -36,7 +36,7 @@ Cel: dane ekranów w jednym wzorze i synchronizacja notatki poza głównym wątk
 | 2 | Ekran główny na StateFlow | zrobiony 2026-12-28 |
 | 3 | Notatka: własny ViewModel, synchronizacja w tle | zrobiony 2026-12-28 |
 | 4 | Bez LiveData i `lifecycle-extensions` | zrobiony 2026-12-28 |
-| 5 | Pełny test na telefonie i pomiar | |
+| 5 | Pełny test na telefonie i pomiar | zrobiony 2026-12-28, tabela w `ARCHITECTURE.md` |
 
 ## Drobne sprawy poza etapem
 

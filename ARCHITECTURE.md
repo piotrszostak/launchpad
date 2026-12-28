@@ -4,14 +4,14 @@ Stan z 2026-12-28 (Scratchpad 2026.12.3, `8e50298`, plus zmiany forka). Ścieżk
 
 ## W skrócie
 
-Jeden moduł Gradle, jedna aktywność, pięć ekranów (fragmenty) i układy XML. Wspólny `MainViewModel` trzyma listę aplikacji i sygnały między ekranami. Ustawienia i notatka leżą w dwóch plikach `SharedPreferences`; bazy danych nie ma. Aplikacja nie ma uprawnienia do internetu.
+Jeden moduł Gradle, jedna aktywność, pięć ekranów (fragmenty) i układy XML. Wspólny `MainViewModel` trzyma listę aplikacji, dane ekranu głównego i polecenia ekranów dla aktywności, `NoteViewModel` notatkę (niżej: Stan ekranów). Ustawienia i notatka leżą w dwóch plikach `SharedPreferences`; bazy danych nie ma. Aplikacja nie ma uprawnienia do internetu.
 
 | Narzędzie | Wersja |
 |---|---|
 | Kotlin / Android Gradle Plugin / Gradle | 2.1.20 / 8.9.1 / 8.11.1 |
 | JDK | 21 |
 | minSdk / targetSdk / compileSdk | 24 / 35 / 35 |
-| Biblioteki | AppCompat 1.7.0, Material 1.12.0, Navigation 2.9.0, RecyclerView 1.4.0, Lifecycle ViewModel 2.9.0, korutyny 1.9.0 |
+| Biblioteki | AppCompat 1.7.0, Material 1.12.0, Navigation 2.9.0, RecyclerView 1.4.0, Lifecycle (ViewModel, Runtime) 2.9.0, korutyny 1.9.0 |
 
 ## Ekrany i przejścia
 
@@ -24,9 +24,9 @@ MainActivity (nav_graph.xml)
 
 | Ekran | Plik (linie) | Co robi |
 |---|---|---|
-| Główny | `ui/HomeFragment.kt` (1394) | notatka, zegar, data, bateria, czas ekranu, do 14 aplikacji (dopasowanie do wysokości: `helper/HomeGrid.kt`), gesty, pasek nad klawiaturą (przyciski: `helper/NoteTools.kt`, cofanie: `helper/NoteHistory.kt`) |
-| Lista aplikacji | `ui/AppDrawerFragment.kt` (454), `AppDrawerAdapter.kt` (442) | wyszukiwanie, uruchamianie, zmiana nazwy, ukrywanie, odinstalowanie, wybór aplikacji do miejsca lub gestu |
-| Ustawienia | `ui/SettingsFragment.kt` (873) | wszystkie opcje, kopia i przywracanie, folder synchronizacji |
+| Główny | `ui/HomeFragment.kt` (1369) | notatka, zegar, data, bateria, czas ekranu, do 14 aplikacji (dopasowanie do wysokości: `helper/HomeGrid.kt`), gesty, pasek nad klawiaturą (przyciski: `helper/NoteTools.kt`, cofanie: `helper/NoteHistory.kt`) |
+| Lista aplikacji | `ui/AppDrawerFragment.kt` (423), `AppDrawerAdapter.kt` (442) | wyszukiwanie, uruchamianie, zmiana nazwy, ukrywanie, odinstalowanie, wybór aplikacji do miejsca lub gestu |
+| Ustawienia | `ui/SettingsFragment.kt` (878) | wszystkie opcje, kopia i przywracanie, folder synchronizacji |
 | Wygląd zegara | `ui/ClockAppearanceFragment.kt` (179) | font, rozmiar, odstępy i format zegara oraz daty |
 | Przyciski paska | `ui/NoteToolsFragment.kt` | włączanie i kolejność przycisków paska nad klawiaturą |
 
@@ -34,6 +34,13 @@ MainActivity (nav_graph.xml)
 - `MainActivity.backToHomeScreen()` wraca na ekran główny przy każdym wyjściu z aplikacji. Wyjątki: `isPickingDocument` (wybór pliku, folderu) i `isPrivateSpaceToggling`.
 - `restartLauncherIfStale()` tworzy ekran od nowa, gdy od ostatniego razu minęły 4 godziny, i czyści przy tym pamięć podręczną.
 - `PinItemActivity` przyjmuje przypinane skróty. `FakeHomeActivity`, zwykle wyłączona, wymusza systemowy wybór launchera.
+
+## Stan ekranów
+
+- Dane, które zmieniają się w trakcie, są w `StateFlow`; ekran zbiera je przez `collectWhileStarted` (`helper/FlowExtensions.kt`), tylko gdy jest widoczny. LiveData nie ma.
+- Ustawienia ekrany czytają z `Prefs` przy każdym otwarciu, więc nie potrzebują sygnałów odświeżania.
+- Jednorazowe polecenia (okno, wybór launchera) to `ScreenEvent` wysyłane do `MainActivity` przez `MainViewModel.send()`.
+- StateFlow pomija wartość równą poprzedniej. `AppListState` celowo nie jest `data class`, bo lista musi się odświeżyć także przy tych samych aplikacjach.
 
 ## Dane
 
@@ -44,8 +51,8 @@ MainActivity (nav_graph.xml)
 
 - Dostęp tylko przez `data/Prefs.kt`: każde pole czyta i zapisuje preferencje wprost, bez powiadamiania o zmianach. Nazw plików nie zmieniać (dane i wyjątek z kopii w chmurze).
 - Miejsce aplikacji to numer 1–15 (ekran pokazuje 1–14); klucze `APP_NAME_n`, `APP_PACKAGE_n`, `APP_USER_n` i podobne. Nazwa nadana aplikacji ma za klucz sam identyfikator pakietu.
-- **Notatka:** jedna. Zapis 300 ms po ostatnim znaku oraz przy wyjściu z ekranu.
-- **Synchronizacja** (`helper/ScratchpadSync.kt`, `NoteSync.kt`): jeden `scratchpad.md` w folderze wybranym przez użytkownika, scalanie trójstronne. Folder nie zgłasza zmian, więc ekran główny sprawdza go co 3 s.
+- **Notatka:** jedna, jej jedynym właścicielem jest `NoteViewModel`; ekrany nie czytają jej z `Prefs`. Zapis 300 ms po ostatnim znaku oraz przy wyjściu z ekranu.
+- **Synchronizacja** (`helper/ScratchpadSync.kt`, `NoteSync.kt`): jeden `scratchpad.md` w folderze wybranym przez użytkownika, scalanie trójstronne. Folder nie zgłasza zmian, więc ekran główny sprawdza go co 3 s. Pliki obsługuje wątek w tle, synchronizacje idą po jednej (także zmiana folderu czeka), a tekst wpisany w trakcie jest scalany z wynikiem.
 - **Kopia do pliku** (`helper/Backup.kt`): JSON z typem przy każdej wartości; bez folderu synchronizacji.
 
 ## Lista aplikacji i profile
@@ -94,14 +101,14 @@ Porównanie kodu `79ceb6d` (Olauncher) z `8e50298`; historie gita nie są połą
 
 ## Testy
 
-Testy jednostkowe obejmują czystą logikę: Markdown, scalanie notatki, kopię, miejsca aplikacji, czas ekranu, ostatnie aplikacje. Ekrany, `Prefs`, lista aplikacji i gesty nie mają testów; sprawdza je tylko telefon (`scripts/smoke.sh`).
+Testy jednostkowe obejmują czystą logikę: Markdown, scalanie notatki, kopię, miejsca aplikacji, czas ekranu, ostatnie aplikacje, stan listy aplikacji. `NoteViewModelTest` sprawdza zapis i synchronizację notatki na prawdziwych plikach (Robolectric). Ekrany i gesty nie mają testów; sprawdza je tylko telefon (`scripts/smoke.sh`).
 
 ## Słabe miejsca zauważone przy analizie
 
-Z czytania kodu; trzy inne (stara lista ukrytych aplikacji, martwy kod, przytrzymanie) poprawione 2026-12-28:
+Z czytania kodu; cztery inne (stara lista ukrytych aplikacji, martwy kod, przytrzymanie, synchronizacja w głównym wątku) poprawione 2026-12-28:
 
-1. **Synchronizacja działa w głównym wątku.** `HomeFragment.syncNote()` czyta i zapisuje plik tam, gdzie rysuje się ekran, także co 3 s. Wolny folder może przyciąć ekran. Dotyczy tylko włączonej synchronizacji.
-2. **Błąd synchronizacji jest niewidoczny.** `ScratchpadSync.sync()` połyka każdy wyjątek; po utracie dostępu do folderu notatka przestaje się synchronizować bez komunikatu.
+1. **Błąd synchronizacji jest niewidoczny.** `ScratchpadSync.sync()` połyka każdy wyjątek; po utracie dostępu do folderu notatka przestaje się synchronizować bez komunikatu.
+2. **„Na koniec” przewija listę.** Po przeniesieniu pierwszej aplikacji na koniec lista przeskakuje za nią na dół (także przed 2026-12-28).
 
 ## Trudne miejsca dla Compose
 
@@ -156,3 +163,15 @@ Jak powtórzyć, żeby wyniki dało się porównać:
 - Niższa pamięć ustawień w Compose to głównie bufor grafiki (ok. 10 tys. kB), który system raz przydziela, a raz nie. Bez grafiki obie wersje mają po ok. 31 tys. kB.
 - Otwarcie: czas od rozpoznania przytrzymania notatki (dotknięcie + 400 ms) do `FrameCompleted` z `dumpsys gfxinfo … framestats`; chwila dotknięcia z `atrace view input` (`eventTimeNano`), ten sam zegar.
 - Nie zmierzono płynności przewijania ani kosztu Compose na ekranie głównym (start i pamięć dotyczą tam nadal widoków). Stan kompilacji `verify`, więc bez przyspieszenia, które Android dodaje po dłuższym używaniu.
+
+## Pomiar po przejściu na StateFlow
+
+2026-12-28, release z R8, ten sam telefon, instalacje na przemian: `3de5b89` (przed), `cb5302a` (po), `3de5b89`.
+
+| Co | Przed | Po | Przed (powtórka) |
+|---|---|---|---|
+| Zimny start, mediana z 10 | 203,5 ms | 173,5 ms | 175 ms |
+| Pamięć (PSS), 3 próby | 46, 51, 40 tys. kB | 43, 49, 40 tys. kB | 43, 51, 40 tys. kB |
+| APK bez podpisu | 2 891 243 B | 2 911 858 B | |
+
+Różnic poza rozrzutem nie ma; pierwsza seria była wolniejsza zaraz po instalacji. Pamięć jest dużo niższa niż w pomiarze wyjściowym (146 tys. kB) w obu wersjach; przyczyny nie sprawdzono, porównywać tylko w obrębie tej tabeli.
