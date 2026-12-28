@@ -87,14 +87,6 @@
     <file name="app/src/main/java/app/olauncher/helper/ScratchpadSync.kt">
         <error line="5" column="1" source="standard:no-wildcard-imports" />
     </file>
-    <file name="app/src/main/java/app/olauncher/listener/OnSwipeTouchListener.kt">
-        <error line="37" column="21" source="standard:property-naming" />
-        <error line="38" column="21" source="standard:property-naming" />
-    </file>
-    <file name="app/src/main/java/app/olauncher/listener/ViewSwipeTouchListener.kt">
-        <error line="31" column="21" source="standard:property-naming" />
-        <error line="32" column="21" source="standard:property-naming" />
-    </file>
     <file name="app/src/main/java/app/olauncher/ui/AppDrawerAdapter.kt">
         <error line="59" column="100" source="standard:max-line-length" />
         <error line="319" column="101" source="standard:max-line-length" />

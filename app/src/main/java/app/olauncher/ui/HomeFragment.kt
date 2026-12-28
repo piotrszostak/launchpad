@@ -473,7 +473,7 @@ class HomeFragment :
 
     private fun initSwipeTouchListener() {
         val context = requireContext()
-        binding.mainLayout.setOnTouchListener(getSwipeGestureListener(context))
+        binding.mainLayout.setOnTouchListener(getSwipeGestureListener(context, binding.mainLayout))
         (slots + listOf(binding.clock, binding.date, binding.tvScreenTime))
             .forEach { it.setOnTouchListener(getViewSwipeTouchListener(context, it)) }
     }
@@ -1297,8 +1297,8 @@ class HomeFragment :
 
     private fun textOnLongClick(view: View) = onLongClick(view)
 
-    private fun getSwipeGestureListener(context: Context): View.OnTouchListener {
-        return object : OnSwipeTouchListener(context) {
+    private fun getSwipeGestureListener(context: Context, view: View): View.OnTouchListener {
+        return object : OnSwipeTouchListener(context, view) {
             override fun onSwipeLeft() {
                 super.onSwipeLeft()
                 openSwipeLeftApp()

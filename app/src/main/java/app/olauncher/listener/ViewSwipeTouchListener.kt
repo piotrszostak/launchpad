@@ -8,15 +8,8 @@ import android.view.View
 import android.view.View.OnTouchListener
 import app.olauncher.data.Constants
 import kotlin.math.abs
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 internal open class ViewSwipeTouchListener(c: Context?, v: View) : OnTouchListener {
-    private var longPressOn = false
     private val gestureDetector: GestureDetector
 
     override fun onTouch(view: View, motionEvent: MotionEvent): Boolean {
@@ -28,8 +21,8 @@ internal open class ViewSwipeTouchListener(c: Context?, v: View) : OnTouchListen
     }
 
     private inner class GestureListener(private val view: View) : SimpleOnGestureListener() {
-        private val SWIPE_THRESHOLD: Int = 100
-        private val SWIPE_VELOCITY_THRESHOLD: Int = 100
+        private val swipeThreshold: Int = 100
+        private val swipeVelocityThreshold: Int = 100
 
         override fun onDown(e: MotionEvent): Boolean = true
 
@@ -44,15 +37,9 @@ internal open class ViewSwipeTouchListener(c: Context?, v: View) : OnTouchListen
         }
 
         override fun onLongPress(e: MotionEvent) {
-            longPressOn = true
-            GlobalScope.launch {
-                delay(Constants.LONG_PRESS_DELAY_MS)
-                withContext(Dispatchers.Main) {
-                    if (isActive && longPressOn) {
-                        onLongClick(view)
-                    }
-                }
-            }
+            view.postDelayed({
+                if (view.isAttachedToWindow) onLongClick(view)
+            }, Constants.LONG_PRESS_DELAY_MS)
             super.onLongPress(e)
         }
 
@@ -66,11 +53,11 @@ internal open class ViewSwipeTouchListener(c: Context?, v: View) : OnTouchListen
                 val diffY = event2.y - (event1?.y ?: 0F)
                 val diffX = event2.x - (event1?.x ?: 0F)
                 if (abs(diffX) > abs(diffY)) {
-                    if (abs(diffX) > SWIPE_THRESHOLD && abs(velocityX) > SWIPE_VELOCITY_THRESHOLD) {
+                    if (abs(diffX) > swipeThreshold && abs(velocityX) > swipeVelocityThreshold) {
                         if (diffX > 0) onSwipeRight() else onSwipeLeft()
                     }
                 } else {
-                    if (abs(diffY) > SWIPE_THRESHOLD && abs(velocityY) > SWIPE_VELOCITY_THRESHOLD) {
+                    if (abs(diffY) > swipeThreshold && abs(velocityY) > swipeVelocityThreshold) {
                         if (diffY < 0) onSwipeUp() else onSwipeDown()
                     }
                 }
