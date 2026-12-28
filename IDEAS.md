@@ -8,6 +8,7 @@ Wynik wywiadu z właścicielem (Etap 2, 2026-12-27) i słabych miejsc z `ARCHITE
 | 2 | Strefa aplikacji: wysokość i liczba | zrobione 2026-12-27 | średnia | nie |
 | 3 | Pasek nad klawiaturą od nowa | zrobione 2026-12-27 | średnia/duża | nie |
 | 7 | Jedna strona startowa i jeden scratchpad | zrobione 2026-12-27 | średnia | nie |
+| 8 | Usunąć czas ekranu i kolumnę ostatnich aplikacji | następne | mała/średnia | nie |
 | 4 | Synchronizacja: widoczne błędy (praca poza głównym wątkiem zrobiona 2026-12-28) | później | średnia | nie |
 | 5 | Schowek z historią na pasku | później | średnia | nie |
 | 6 | Porządki w kodzie | zrobione 2026-12-28 | mała | nie |
@@ -40,10 +41,18 @@ Wygląd poza punktami 2 i 3 zostaje bez zmian.
 - Decyzja właściciela z 2026-12-27: bez kilku stron aplikacji i bez kilku stron notatki. Znikają z ustawień, a gest w bok nie zmienia już stron.
 - Danych z dalszych stron nie przenosimy (decyzja właściciela z 2026-12-27).
 
+## Następne
+
+### 8. Usunąć czas ekranu i kolumnę ostatnich aplikacji
+- Decyzja właściciela z 2026-12-28: nie będzie ich używał, więc znikają razem z wymaganą zgodą.
+- Znikają: czas ekranu na ekranie głównym, kolumna „Ostatnie aplikacje”, ich wiersze w ustawieniach, wybór aplikacji otwieranej z czasu ekranu, okno z prośbą o zgodę i uprawnienie `PACKAGE_USAGE_STATS`.
+- Zostaje gest w bok „Ostatnie aplikacje” (p. 1): otwiera ekran systemu przez usługę dostępności i tej zgody nie potrzebuje.
+- Stare wartości w danych i kopiach zostają i są pomijane; dawne kopie muszą się dalej wczytywać.
+
 ## Później
 
 ### 4. Synchronizacja notatki
-Właściciel używa Syncthinga i nie widzi problemów, dlatego nie „must”. Z analizy: błąd (np. utrata dostępu do folderu) jest niewidoczny, a plik czyta i zapisuje główny wątek co 3 s.
+Właściciel używa Syncthinga i nie widzi problemów, dlatego nie „must”. Z analizy: błąd (np. utrata dostępu do folderu) jest niewidoczny.
 
 ### 5. Schowek z historią
 Odłożony przez właściciela. Android pozwala czytać schowek tylko, gdy launcher jest na ekranie; zapisywana historia mogłaby przechować skopiowane hasła.
