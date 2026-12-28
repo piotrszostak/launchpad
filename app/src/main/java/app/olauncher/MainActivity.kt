@@ -23,6 +23,7 @@ import androidx.navigation.findNavController
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.ActivityMainBinding
+import app.olauncher.helper.collectWhileStarted
 import app.olauncher.helper.hasBeenHours
 import app.olauncher.helper.hideKeyboard
 import app.olauncher.helper.isDefaultLauncher
@@ -89,11 +90,11 @@ class MainActivity : AppCompatActivity() {
         if (prefs.firstOpen) {
             prefs.firstOpen = false
             viewModel.setDefaultClockApp()
-            viewModel.resetLauncherLiveData.call()
+            viewModel.send(ScreenEvent.ChooseLauncher)
         }
 
         initClickListeners()
-        initObservers(viewModel)
+        viewModel.events.collectWhileStarted(this, ::handle)
         viewModel.getAppList()
         setupOrientation()
 
@@ -150,54 +151,54 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun initObservers(viewModel: MainViewModel) {
-        viewModel.launcherResetFailed.observe(this) {
-            openLauncherChooser(it)
+    private fun handle(event: ScreenEvent) = when (event) {
+        is ScreenEvent.ShowDialog -> showDialog(event.dialog)
+        ScreenEvent.CheckForMessages -> checkForMessages()
+        ScreenEvent.ChooseLauncher -> chooseLauncher()
+    }
+
+    private fun chooseLauncher() {
+        if (isDefaultLauncher() || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            resetLauncherViaFakeActivity()
+        } else {
+            showLauncherSelector(Constants.REQUEST_CODE_LAUNCHER_SELECTOR)
         }
-        viewModel.resetLauncherLiveData.observe(this) {
-            if (isDefaultLauncher() || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-                resetLauncherViaFakeActivity()
-            } else {
-                showLauncherSelector(Constants.REQUEST_CODE_LAUNCHER_SELECTOR)
+    }
+
+    /** [dialog] is one of [Constants.Dialog]. */
+    private fun showDialog(dialog: String) {
+        when (dialog) {
+            Constants.Dialog.ABOUT -> {
+                showMessageDialog(
+                    R.string.app_name,
+                    R.string.welcome_to_olauncher_settings,
+                    R.string.okay
+                ) {
+                    binding.messageLayout.visibility = View.GONE
+                }
             }
-        }
-        viewModel.checkForMessages.observe(this) {
-            checkForMessages()
-        }
-        viewModel.showDialog.observe(this) {
-            when (it) {
-                Constants.Dialog.ABOUT -> {
-                    showMessageDialog(
-                        R.string.app_name,
-                        R.string.welcome_to_olauncher_settings,
-                        R.string.okay
-                    ) {
-                        binding.messageLayout.visibility = View.GONE
-                    }
-                }
 
-                Constants.Dialog.HIDDEN -> {
-                    showMessageDialog(
-                        R.string.hidden_apps,
-                        R.string.hidden_apps_message,
-                        R.string.okay
-                    ) {
-                    }
+            Constants.Dialog.HIDDEN -> {
+                showMessageDialog(
+                    R.string.hidden_apps,
+                    R.string.hidden_apps_message,
+                    R.string.okay
+                ) {
                 }
+            }
 
-                Constants.Dialog.KEYBOARD -> {
-                    showMessageDialog(R.string.app_name, R.string.keyboard_message, R.string.okay) {
-                    }
+            Constants.Dialog.KEYBOARD -> {
+                showMessageDialog(R.string.app_name, R.string.keyboard_message, R.string.okay) {
                 }
+            }
 
-                Constants.Dialog.DIGITAL_WELLBEING -> {
-                    showMessageDialog(
-                        R.string.screen_time,
-                        R.string.app_usage_message,
-                        R.string.permission
-                    ) {
-                        startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
-                    }
+            Constants.Dialog.DIGITAL_WELLBEING -> {
+                showMessageDialog(
+                    R.string.screen_time,
+                    R.string.app_usage_message,
+                    R.string.permission
+                ) {
+                    startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
                 }
             }
         }
@@ -245,13 +246,6 @@ class MainActivity : AppCompatActivity() {
         binding.messageLayout.visibility = View.GONE
         if (navController.currentDestination?.id != R.id.mainFragment) {
             navController.popBackStack(R.id.mainFragment, false)
-        }
-    }
-
-    private fun openLauncherChooser(resetFailed: Boolean) {
-        if (resetFailed) {
-            val intent = Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-            startActivity(intent)
         }
     }
 

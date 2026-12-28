@@ -46,6 +46,7 @@ import app.olauncher.MainViewModel
 import app.olauncher.NoteViewModel
 import app.olauncher.PINNED_WITH_RECENTS
 import app.olauncher.R
+import app.olauncher.ScreenEvent
 import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.data.MAX_HOME_APPS
@@ -357,7 +358,7 @@ class HomeFragment :
 
             R.id.date -> openCalendarApp()
 
-            R.id.setDefaultLauncher -> viewModel.resetLauncherLiveData.call()
+            R.id.setDefaultLauncher -> viewModel.send(ScreenEvent.ChooseLauncher)
 
             R.id.tvScreenTime -> openScreenTimeDigitalWellbeing()
 
@@ -1308,7 +1309,7 @@ class HomeFragment :
 
             override fun onClick() {
                 super.onClick()
-                viewModel.checkForMessages.call()
+                viewModel.send(ScreenEvent.CheckForMessages)
             }
         }
     }

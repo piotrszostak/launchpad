@@ -104,7 +104,7 @@ dependencies {
     implementation libs.kotlinx.coroutines.android
 
     // Android lifecycle
-    implementation libs.lifecycle.extensions
+    implementation libs.lifecycle.runtime.ktx
     implementation libs.lifecycle.viewmodel.ktx
 
     // Navigation

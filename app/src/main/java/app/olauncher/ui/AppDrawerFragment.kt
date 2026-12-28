@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.Recycler
 import app.olauncher.MainViewModel
 import app.olauncher.R
+import app.olauncher.ScreenEvent
 import app.olauncher.data.AppListState
 import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
@@ -248,7 +249,7 @@ class AppDrawerFragment : BaseFragment() {
                 if (prefs.firstHide) {
                     binding.search.hideKeyboard()
                     prefs.firstHide = false
-                    viewModel.showDialog.postValue(Constants.Dialog.HIDDEN)
+                    viewModel.send(ScreenEvent.ShowDialog(Constants.Dialog.HIDDEN))
                     findNavController().navigate(R.id.action_appListFragment_to_settingsFragment2)
                 }
                 viewModel.getAppList()
@@ -399,7 +400,7 @@ class AppDrawerFragment : BaseFragment() {
     private fun checkMessageAndExit() {
         findNavController().popBackStack()
         if (flag == Constants.FLAG_LAUNCH_APP) {
-            viewModel.checkForMessages.call()
+            viewModel.send(ScreenEvent.CheckForMessages)
         }
     }
 

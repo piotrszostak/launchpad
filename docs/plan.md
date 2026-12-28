@@ -35,7 +35,7 @@ Cel: dane ekranów w jednym wzorze i synchronizacja notatki poza głównym wątk
 | 1 | Lista aplikacji: jeden wspólny stan | zrobiony 2026-12-28 |
 | 2 | Ekran główny na StateFlow | zrobiony 2026-12-28 |
 | 3 | Notatka: własny ViewModel, synchronizacja w tle | zrobiony 2026-12-28 |
-| 4 | Bez LiveData i `lifecycle-extensions` | |
+| 4 | Bez LiveData i `lifecycle-extensions` | zrobiony 2026-12-28 |
 | 5 | Pełny test na telefonie i pomiar | |
 
 ## Drobne sprawy poza etapem

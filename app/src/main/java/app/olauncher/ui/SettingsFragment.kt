@@ -26,6 +26,7 @@ import app.olauncher.BuildConfig
 import app.olauncher.MainViewModel
 import app.olauncher.NoteViewModel
 import app.olauncher.R
+import app.olauncher.ScreenEvent
 import app.olauncher.data.Constants
 import app.olauncher.data.DEFAULT_LINK_COLOR
 import app.olauncher.data.MAX_HOME_APPS
@@ -223,7 +224,7 @@ class SettingsFragment :
                     prefs.screenTimeVisible =
                         !prefs.screenTimeVisible
                 } else {
-                    viewModel.showDialog.postValue(Constants.Dialog.DIGITAL_WELLBEING)
+                    viewModel.send(ScreenEvent.ShowDialog(Constants.Dialog.DIGITAL_WELLBEING))
                 }
                 populateScreenTimeOnOff()
             }
@@ -234,7 +235,7 @@ class SettingsFragment :
                 BuildConfig.APPLICATION_ID
             )
 
-            R.id.setLauncher -> viewModel.resetLauncherLiveData.call()
+            R.id.setLauncher -> viewModel.send(ScreenEvent.ChooseLauncher)
 
             R.id.toggleLock -> toggleLockMode()
 
@@ -519,7 +520,7 @@ class SettingsFragment :
 
     private fun initObservers() {
         if (prefs.firstSettingsOpen) {
-            viewModel.showDialog.postValue(Constants.Dialog.ABOUT)
+            viewModel.send(ScreenEvent.ShowDialog(Constants.Dialog.ABOUT))
             prefs.firstSettingsOpen = false
         }
         viewModel.isOlauncherDefault.collectWhileStarted(viewLifecycleOwner) {
@@ -703,7 +704,7 @@ class SettingsFragment :
 
     private fun toggleKeyboardText() {
         if (prefs.autoShowKeyboard && prefs.keyboardMessageShown.not()) {
-            viewModel.showDialog.postValue(Constants.Dialog.KEYBOARD)
+            viewModel.send(ScreenEvent.ShowDialog(Constants.Dialog.KEYBOARD))
             prefs.keyboardMessageShown = true
         } else {
             prefs.autoShowKeyboard = !prefs.autoShowKeyboard
@@ -863,7 +864,7 @@ class SettingsFragment :
     }
 
     override fun onDestroy() {
-        viewModel.checkForMessages.call()
+        viewModel.send(ScreenEvent.CheckForMessages)
         super.onDestroy()
     }
 }

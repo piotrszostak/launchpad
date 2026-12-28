@@ -9,7 +9,6 @@ import android.os.Build
 import android.os.UserHandle
 import android.os.UserManager
 import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import app.olauncher.data.AppListState
 import app.olauncher.data.AppModel
@@ -18,7 +17,6 @@ import app.olauncher.data.Prefs
 import app.olauncher.data.PrivateSpace
 import app.olauncher.helper.RecentApp
 import app.olauncher.helper.RecentApps
-import app.olauncher.helper.SingleLiveEvent
 import app.olauncher.helper.formattedTimeSpent
 import app.olauncher.helper.getAppsList
 import app.olauncher.helper.getPrivateSpaceApps
@@ -32,8 +30,10 @@ import app.olauncher.helper.usageStats.getScreenTime
 import java.util.Calendar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -41,6 +41,14 @@ import kotlinx.coroutines.withContext
 /** Slots 1-4 stay pinned while recent apps fill 5-8. */
 const val PINNED_WITH_RECENTS = 4
 const val RECENT_APPS = 4
+
+/** What a screen asks the activity to do. */
+sealed interface ScreenEvent {
+    /** [dialog] is one of [Constants.Dialog]. */
+    data class ShowDialog(val dialog: String) : ScreenEvent
+    data object CheckForMessages : ScreenEvent
+    data object ChooseLauncher : ScreenEvent
+}
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val appContext by lazy { application.applicationContext }
@@ -55,7 +63,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /** Null until first checked. */
     private val _isOlauncherDefault = MutableStateFlow<Boolean?>(null)
     val isOlauncherDefault = _isOlauncherDefault.asStateFlow()
-    val launcherResetFailed = MutableLiveData<Boolean>()
 
     /** Null until first counted. */
     private val _screenTime = MutableStateFlow<String?>(null)
@@ -72,9 +79,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     // Suppress backToHomeScreen while the sync folder picker (a separate task) is in front
     var isPickingDocument = false
 
-    val showDialog = SingleLiveEvent<String>()
-    val checkForMessages = SingleLiveEvent<Unit?>()
-    val resetLauncherLiveData = SingleLiveEvent<Unit?>()
+    // Each event is handled once; those sent while the activity is away wait for it
+    private val _events = Channel<ScreenEvent>(Channel.UNLIMITED)
+    val events = _events.receiveAsFlow()
+
+    fun send(event: ScreenEvent) {
+        _events.trySend(event)
+    }
 
     fun selectedApp(appModel: AppModel, flag: Int) {
         if (appModel is AppModel.PrivateSpaceHeader) return
