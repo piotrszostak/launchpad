@@ -109,8 +109,6 @@ class SettingsFragment :
         populateRecentApps()
         populateScreenTimeOnOff()
         populateLockSettings()
-        // Home button for recents feature disabled
-        // populateHomeButtonRecents()
         populateTextSize()
         populateScratchpadSize()
         populateLayoutSettings()
@@ -240,8 +238,6 @@ class SettingsFragment :
 
             R.id.toggleLock -> toggleLockMode()
 
-            // Home button for recents feature disabled
-            // R.id.homeButtonRecents -> toggleHomeButtonRecents()
             R.id.autoShowKeyboard -> toggleKeyboardText()
 
             R.id.autoLaunchSingle -> {
@@ -457,7 +453,6 @@ class SettingsFragment :
             }
 
             R.id.rate -> {
-                prefs.rateClicked = true
                 requireActivity().rateApp()
             }
 
@@ -505,8 +500,6 @@ class SettingsFragment :
         ).forEach { v -> (v.parent as View).setOnClickListener { onClick(v) } }
         listOf(binding.alignment, binding.swipeLeftApp, binding.swipeRightApp, binding.toggleLock)
             .forEach { v -> (v.parent as View).setOnLongClickListener { onLongClick(v) } }
-        // Home button for recents feature disabled
-        // binding.homeButtonRecents.setOnClickListener(this)
         binding.clockAppearance.setOnClickListener(this)
         binding.toolbarButtons.setOnClickListener(this)
 
@@ -528,7 +521,6 @@ class SettingsFragment :
         viewModel.isOlauncherDefault.observe(viewLifecycleOwner) {
             if (it) {
                 binding.setLauncher.text = getString(R.string.change_default_launcher)
-                prefs.toShowHintCounter += 1
             }
         }
         viewModel.homeAppAlignment.observe(viewLifecycleOwner) {
@@ -793,23 +785,6 @@ class SettingsFragment :
         }
     }
 
-    // Home button for recents feature disabled
-    // private fun toggleHomeButtonRecents() {
-    //     if (!prefs.homeButtonShowRecents && !isAccessServiceEnabled(requireContext())) {
-    //         toggleAccessibilityVisibility(true)
-    //         return
-    //     }
-    //     prefs.homeButtonShowRecents = !prefs.homeButtonShowRecents
-    //     populateHomeButtonRecents()
-    // }
-
-    // private fun populateHomeButtonRecents() {
-    //     binding.homeButtonRecents.text = getString(
-    //         if (prefs.homeButtonShowRecents && isAccessServiceEnabled(requireContext())) R.string.on
-    //         else R.string.off
-    //     )
-    // }
-
     private fun populateLockSettings() {
         binding.toggleLock.isChecked = prefs.lockModeOn &&
             (
@@ -838,12 +813,6 @@ class SettingsFragment :
         binding.swipeLeftApp.alpha = if (prefs.swipeLeftEnabled) 1f else 0.5f
         binding.swipeRightApp.alpha = if (prefs.swipeRightEnabled) 1f else 0.5f
     }
-
-//    private fun populateDigitalWellbeing() {
-//        binding.digitalWellbeing.isVisible = requireContext().isPackageInstalled(Constants.DIGITAL_WELLBEING_PACKAGE_NAME).not()
-//                && requireContext().isPackageInstalled(Constants.DIGITAL_WELLBEING_SAMSUNG_PACKAGE_NAME).not()
-//                && prefs.hideDigitalWellbeing.not()
-//    }
 
     private fun pickSwipeAction(isLeft: Boolean) {
         if (!(if (isLeft) prefs.swipeLeftEnabled else prefs.swipeRightEnabled)) {

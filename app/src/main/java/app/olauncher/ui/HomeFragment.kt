@@ -447,10 +447,6 @@ class HomeFragment :
         viewModel.isOlauncherDefault.observe(
             viewLifecycleOwner,
             Observer {
-                if (it != true) {
-                    prefs.homeBottomAlignment = false
-                    setHomeAlignment()
-                }
                 if (binding.firstRunTips.isVisible) return@Observer
                 binding.setDefaultLauncher.isVisible =
                     it.not() && prefs.hideSetDefaultLauncher.not()
@@ -465,10 +461,6 @@ class HomeFragment :
         viewModel.screenTimeValue.observe(viewLifecycleOwner) {
             it?.let { binding.tvScreenTime.text = it }
         }
-        // Home button for recents feature disabled
-        // viewModel.showRecentApps.observe(viewLifecycleOwner) {
-        //     binding.recents.performClick()
-        // }
     }
 
     private fun initSwipeTouchListener() {
@@ -859,11 +851,9 @@ class HomeFragment :
         )
     }
 
-    private fun setHomeAlignment(horizontalGravity: Int = prefs.homeAlignment) {
-        val verticalGravity =
-            if (prefs.homeBottomAlignment) Gravity.BOTTOM else Gravity.CENTER_VERTICAL
+    private fun setHomeAlignment(horizontalGravity: Int) {
         binding.homeAppsLayout.gravity = horizontalGravity
-        binding.homeAppsGridContainer.gravity = horizontalGravity or verticalGravity
+        binding.homeAppsGridContainer.gravity = horizontalGravity or Gravity.CENTER_VERTICAL
         binding.dateTimeLayout.gravity = horizontalGravity
         slots.forEach { it.gravity = horizontalGravity }
     }

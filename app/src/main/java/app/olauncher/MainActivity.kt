@@ -24,7 +24,6 @@ import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.ActivityMainBinding
 import app.olauncher.helper.hasBeenHours
-import app.olauncher.helper.hasBeenMinutes
 import app.olauncher.helper.hideKeyboard
 import app.olauncher.helper.isDefaultLauncher
 import app.olauncher.helper.isTablet
@@ -90,7 +89,6 @@ class MainActivity : AppCompatActivity() {
         if (prefs.firstOpen) {
             viewModel.firstOpen(true)
             prefs.firstOpen = false
-            prefs.firstOpenTime = System.currentTimeMillis()
             viewModel.setDefaultClockApp()
             viewModel.resetLauncherLiveData.call()
         }
@@ -143,11 +141,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onNewIntent(intent: Intent?) {
-        // Home button for recents feature disabled
-        // val alreadyHome = navController.currentDestination?.id == R.id.mainFragment
         backToHomeScreen()
-        // if (alreadyHome && isResumed && prefs.homeButtonShowRecents)
-        //     viewModel.showRecentApps.call()
         super.onNewIntent(intent)
     }
 
@@ -227,30 +221,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun checkForMessages() {
-        if (prefs.firstOpenTime == 0L) {
-            prefs.firstOpenTime = System.currentTimeMillis()
-        }
-
         val calendar = Calendar.getInstance()
         val dayOfYear = calendar.get(Calendar.DAY_OF_YEAR)
         if (dayOfYear == 1 && dayOfYear != prefs.shownOnDayOfYear) {
             prefs.shownOnDayOfYear = dayOfYear
             showMessageDialog(R.string.hey, R.string.new_year_wish, R.string.cheers) {}
-            return
         } else if (dayOfYear == 32 && dayOfYear != prefs.shownOnDayOfYear) {
             prefs.shownOnDayOfYear = dayOfYear
             showMessageDialog(R.string.hey, R.string.new_year_wish_1, R.string.cheers) {}
-            return
-        }
-
-        when (prefs.userState) {
-            Constants.UserState.START -> {
-                if (prefs.firstOpenTime.hasBeenMinutes(10)) {
-                    prefs.userState = Constants.UserState.REVIEW
-                }
-            }
-
-            else -> Unit
         }
     }
 

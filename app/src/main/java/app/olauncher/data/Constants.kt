@@ -14,13 +14,6 @@ object Constants {
         const val DIGITAL_WELLBEING = "DIGITAL_WELLBEING"
     }
 
-    object UserState {
-        const val START = "START"
-        const val REVIEW = "REVIEW"
-        const val RATE = "RATE"
-        const val SHARE = "SHARE"
-    }
-
     object DateTime {
         const val OFF = 0
         const val ON = 1
@@ -85,10 +78,7 @@ object Constants {
     const val REQUEST_CODE_ENABLE_ADMIN = 666
     const val REQUEST_CODE_LAUNCHER_SELECTOR = 678
 
-    const val HINT_RATE_US = 15
-
     const val LONG_PRESS_DELAY_MS = 500L
-    const val ONE_DAY_IN_MILLIS = 86400000L
     const val ONE_HOUR_IN_MILLIS = 3600000L
     const val ONE_MINUTE_IN_MILLIS = 60000L
 
