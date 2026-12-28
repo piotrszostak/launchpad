@@ -110,6 +110,13 @@
     <string name="sync_folder">Mapa za sinkronizaciju</string>
     <string name="sync_folder_set">Sinkronizacija datoteke scratchpad.md (dugo pritisnite za prekid)</string>
     <string name="sync_folder_cleared">Sinkronizacija zaustavljena</string>
+    <string name="sync_off">Isključeno</string>
+    <string name="sync_no_access">Nema pristupa mapi</string>
+    <string name="sync_unreadable">Nije moguće pročitati scratchpad.md</string>
+    <string name="sync_write_failed">Nije moguće zapisati scratchpad.md</string>
+    <string name="sync_error_message">Bilješka je sigurna na telefonu, ali se ne sinkronizira s datotekom scratchpad.md.</string>
+    <string name="sync_pick_folder">Odaberi mapu</string>
+    <string name="sync_retry">Pokušaj ponovno</string>
     <string name="scratchpad_hint">Bilješke su prazne…</string>
     <string name="scratchpad_text_size">Veličina teksta bilješki</string>
     <string name="unable_to_open_app_info">Nije moguće otvoriti podatke o aplikaciji</string>

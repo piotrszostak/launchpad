@@ -72,6 +72,13 @@
     <string name="sync_folder">Thư mục đồng bộ</string>
     <string name="sync_folder_set">Đang đồng bộ scratchpad.md (nhấn giữ để dừng)</string>
     <string name="sync_folder_cleared">Đã dừng đồng bộ</string>
+    <string name="sync_off">Tắt</string>
+    <string name="sync_no_access">Không truy cập được thư mục</string>
+    <string name="sync_unreadable">Không đọc được scratchpad.md</string>
+    <string name="sync_write_failed">Không ghi được scratchpad.md</string>
+    <string name="sync_error_message">Ghi chú vẫn an toàn trên điện thoại nhưng không đồng bộ với scratchpad.md.</string>
+    <string name="sync_pick_folder">Chọn thư mục</string>
+    <string name="sync_retry">Thử lại</string>
     <string name="share">Chia sẻ</string>
     <string name="rate">Đánh giá</string>
     <string name="follow">Theo dõi</string>

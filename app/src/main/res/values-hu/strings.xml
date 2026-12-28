@@ -113,6 +113,13 @@
     <string name="sync_folder">Szinkronmappa</string>
     <string name="sync_folder_set">A scratchpad.md szinkronizálása (hosszan nyomva leállítható)</string>
     <string name="sync_folder_cleared">Szinkronizálás leállítva</string>
+    <string name="sync_off">Kikapcsolva</string>
+    <string name="sync_no_access">A mappa nem érhető el</string>
+    <string name="sync_unreadable">A scratchpad.md nem olvasható</string>
+    <string name="sync_write_failed">A scratchpad.md nem írható</string>
+    <string name="sync_error_message">A jegyzet biztonságban van a telefonon, de nem szinkronizálódik a scratchpad.md fájllal.</string>
+    <string name="sync_pick_folder">Mappa kiválasztása</string>
+    <string name="sync_retry">Újra</string>
     <string name="scratchpad_hint">A jegyzettömb üres…</string>
     <string name="scratchpad_text_size">Jegyzettömb betűmérete</string>
     <string name="unable_to_open_app_info">Az alkalmazásinfó nem nyitható meg</string>

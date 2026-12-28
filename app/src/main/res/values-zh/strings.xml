@@ -113,6 +113,13 @@
     <string name="sync_folder">同步文件夹</string>
     <string name="sync_folder_set">正在同步 scratchpad.md（长按停止）</string>
     <string name="sync_folder_cleared">已停止同步</string>
+    <string name="sync_off">已关闭</string>
+    <string name="sync_no_access">无法访问文件夹</string>
+    <string name="sync_unreadable">无法读取 scratchpad.md</string>
+    <string name="sync_write_failed">无法写入 scratchpad.md</string>
+    <string name="sync_error_message">笔记已安全保存在手机上，但未与 scratchpad.md 同步。</string>
+    <string name="sync_pick_folder">选择文件夹</string>
+    <string name="sync_retry">重试</string>
     <string name="scratchpad_hint">便笺为空…</string>
     <string name="scratchpad_text_size">便笺文字大小</string>
     <string name="unable_to_open_app_info">无法打开应用信息</string>

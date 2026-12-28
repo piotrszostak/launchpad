@@ -108,6 +108,13 @@
         <string name="sync_folder">Synchronisatiemap</string>
     <string name="sync_folder_set">scratchpad.md wordt gesynchroniseerd (lang indrukken om te stoppen)</string>
     <string name="sync_folder_cleared">Synchronisatie gestopt</string>
+    <string name="sync_off">Uit</string>
+    <string name="sync_no_access">Geen toegang tot de map</string>
+    <string name="sync_unreadable">Kan scratchpad.md niet lezen</string>
+    <string name="sync_write_failed">Kan scratchpad.md niet schrijven</string>
+    <string name="sync_error_message">De notitie staat veilig op de telefoon, maar wordt niet gesynchroniseerd met scratchpad.md.</string>
+    <string name="sync_pick_folder">Map kiezen</string>
+    <string name="sync_retry">Opnieuw proberen</string>
     <string name="scratchpad_hint">Kladblok leeg…</string>
     <string name="scratchpad_text_size">Tekstgrootte kladblok</string>
     <string name="unable_to_open_app_info">Kan app-info niet openen</string>

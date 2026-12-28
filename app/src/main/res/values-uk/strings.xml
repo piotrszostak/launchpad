@@ -112,6 +112,13 @@
     <string name="sync_folder">Папка синхронізації</string>
     <string name="sync_folder_set">Синхронізація scratchpad.md (довге натискання — зупинити)</string>
     <string name="sync_folder_cleared">Синхронізацію зупинено</string>
+    <string name="sync_off">Вимкнено</string>
+    <string name="sync_no_access">Немає доступу до папки</string>
+    <string name="sync_unreadable">Не вдається прочитати scratchpad.md</string>
+    <string name="sync_write_failed">Не вдається записати scratchpad.md</string>
+    <string name="sync_error_message">Нотатка збережена на телефоні, але не синхронізується з scratchpad.md.</string>
+    <string name="sync_pick_folder">Вибрати папку</string>
+    <string name="sync_retry">Повторити</string>
     <string name="scratchpad_hint">Нотатки порожні…</string>
     <string name="scratchpad_text_size">Розмір тексту нотаток</string>
     <string name="unable_to_open_app_info">Не вдалося відкрити інформацію про додаток</string>

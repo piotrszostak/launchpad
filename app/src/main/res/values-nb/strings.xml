@@ -72,6 +72,13 @@
     <string name="sync_folder">Synkroniseringsmappe</string>
     <string name="sync_folder_set">Synkroniserer scratchpad.md (trykk lenge for å stoppe)</string>
     <string name="sync_folder_cleared">Synkronisering stoppet</string>
+    <string name="sync_off">Av</string>
+    <string name="sync_no_access">Ingen tilgang til mappen</string>
+    <string name="sync_unreadable">Kan ikke lese scratchpad.md</string>
+    <string name="sync_write_failed">Kan ikke skrive til scratchpad.md</string>
+    <string name="sync_error_message">Notatet er trygt på telefonen, men det synkroniseres ikke med scratchpad.md.</string>
+    <string name="sync_pick_folder">Velg mappe</string>
+    <string name="sync_retry">Prøv igjen</string>
     <string name="share">Del</string>
     <string name="rate">Vurder</string>
     <string name="follow">Følg</string>

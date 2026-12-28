@@ -112,6 +112,13 @@
     <string name="sync_folder">Cartella di sincronizzazione</string>
     <string name="sync_folder_set">Sincronizzazione di scratchpad.md (tieni premuto per fermare)</string>
     <string name="sync_folder_cleared">Sincronizzazione interrotta</string>
+    <string name="sync_off">Disattivata</string>
+    <string name="sync_no_access">Nessun accesso alla cartella</string>
+    <string name="sync_unreadable">Impossibile leggere scratchpad.md</string>
+    <string name="sync_write_failed">Impossibile scrivere scratchpad.md</string>
+    <string name="sync_error_message">La nota è al sicuro sul telefono, ma non si sincronizza con scratchpad.md.</string>
+    <string name="sync_pick_folder">Scegli cartella</string>
+    <string name="sync_retry">Riprova</string>
     <string name="scratchpad_hint">Blocco note vuoto…</string>
     <string name="scratchpad_text_size">Dimensione testo blocco note</string>
     <string name="unable_to_open_app_info">Impossibile aprire le info app</string>

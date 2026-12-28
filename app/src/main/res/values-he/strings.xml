@@ -108,6 +108,13 @@
     <string name="sync_folder">תיקיית סנכרון</string>
     <string name="sync_folder_set">מסנכרן את scratchpad.md (לחיצה ארוכה לעצירה)</string>
     <string name="sync_folder_cleared">הסנכרון הופסק</string>
+    <string name="sync_off">כבוי</string>
+    <string name="sync_no_access">אין גישה לתיקייה</string>
+    <string name="sync_unreadable">לא ניתן לקרוא את scratchpad.md</string>
+    <string name="sync_write_failed">לא ניתן לכתוב אל scratchpad.md</string>
+    <string name="sync_error_message">הפתק שמור בטלפון, אך אינו מסתנכרן עם scratchpad.md.</string>
+    <string name="sync_pick_folder">בחירת תיקייה</string>
+    <string name="sync_retry">ניסיון נוסף</string>
     <string name="scratchpad_hint">הפנקס ריק…</string>
     <string name="scratchpad_text_size">גודל טקסט בפנקס</string>
     <string name="unable_to_open_app_info">לא ניתן לפתוח את פרטי האפליקציה</string>

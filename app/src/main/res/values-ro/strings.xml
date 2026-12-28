@@ -72,6 +72,13 @@
     <string name="sync_folder">Dosar de sincronizare</string>
     <string name="sync_folder_set">Se sincronizează scratchpad.md (apasă lung pentru a opri)</string>
     <string name="sync_folder_cleared">Sincronizare oprită</string>
+    <string name="sync_off">Dezactivată</string>
+    <string name="sync_no_access">Fără acces la dosar</string>
+    <string name="sync_unreadable">scratchpad.md nu poate fi citit</string>
+    <string name="sync_write_failed">scratchpad.md nu poate fi scris</string>
+    <string name="sync_error_message">Nota este în siguranță pe telefon, dar nu se sincronizează cu scratchpad.md.</string>
+    <string name="sync_pick_folder">Alege dosarul</string>
+    <string name="sync_retry">Încearcă din nou</string>
     <string name="share">Distribuie</string>
     <string name="rate">Evaluează</string>
     <string name="follow">Urmărește</string>

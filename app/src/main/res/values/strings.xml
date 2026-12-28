@@ -33,6 +33,13 @@
     <string name="sync_folder">Sync folder</string>
     <string name="sync_folder_set">Syncing scratchpad.md (long-press to stop)</string>
     <string name="sync_folder_cleared">Sync stopped</string>
+    <string name="sync_off">Off</string>
+    <string name="sync_no_access">No access to the folder</string>
+    <string name="sync_unreadable">Can’t read scratchpad.md</string>
+    <string name="sync_write_failed">Can’t write scratchpad.md</string>
+    <string name="sync_error_message">Your note is safe on this phone, but it isn’t syncing with scratchpad.md.</string>
+    <string name="sync_pick_folder">Choose folder</string>
+    <string name="sync_retry">Try again</string>
     <string name="share">Share</string>
     <string name="rate">Rate</string>
     <string name="follow">Follow</string>

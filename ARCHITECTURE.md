@@ -52,7 +52,7 @@ MainActivity (nav_graph.xml)
 - Dostęp tylko przez `data/Prefs.kt`: każde pole czyta i zapisuje preferencje wprost, bez powiadamiania o zmianach. Nazw plików nie zmieniać (dane i wyjątek z kopii w chmurze).
 - Miejsce aplikacji to numer 1–15 (ekran pokazuje 1–14); klucze `APP_NAME_n`, `APP_PACKAGE_n`, `APP_USER_n` i podobne. Nazwa nadana aplikacji ma za klucz sam identyfikator pakietu.
 - **Notatka:** jedna, jej jedynym właścicielem jest `NoteViewModel`; ekrany nie czytają jej z `Prefs`. Zapis 300 ms po ostatnim znaku oraz przy wyjściu z ekranu.
-- **Synchronizacja** (`helper/ScratchpadSync.kt`, `NoteSync.kt`): jeden `scratchpad.md` w folderze wybranym przez użytkownika, scalanie trójstronne. Folder nie zgłasza zmian, więc ekran główny sprawdza go co 3 s. Pliki obsługuje wątek w tle, synchronizacje idą po jednej (także zmiana folderu czeka), a tekst wpisany w trakcie jest scalany z wynikiem.
+- **Synchronizacja** (`helper/ScratchpadSync.kt`, `NoteSync.kt`): jeden `scratchpad.md` w folderze wybranym przez użytkownika, scalanie trójstronne. Folder nie zgłasza zmian, więc ekran główny i ustawienia sprawdzają go co 3 s. Pliki obsługuje wątek w tle, synchronizacje idą po jednej (także zmiana folderu czeka), a tekst wpisany w trakcie jest scalany z wynikiem. `sync()` zwraca przyczynę niepowodzenia; `NoteViewModel.syncStatus` podaje ją ustawieniom, gdy próby nie udają się od 10 s.
 - **Kopia do pliku** (`helper/Backup.kt`): JSON z typem przy każdej wartości; bez folderu synchronizacji.
 
 ## Lista aplikacji i profile
@@ -104,10 +104,9 @@ Porównanie kodu `79ceb6d` (Olauncher) z `8e50298`; historie gita nie są połą
 
 ## Słabe miejsca zauważone przy analizie
 
-Z czytania kodu; cztery inne (stara lista ukrytych aplikacji, martwy kod, przytrzymanie, synchronizacja w głównym wątku) poprawione 2026-12-28:
+Z czytania kodu; pięć innych (stara lista ukrytych aplikacji, martwy kod, przytrzymanie, synchronizacja w głównym wątku, niewidoczny błąd synchronizacji) poprawione 2026-12-28:
 
-1. **Błąd synchronizacji jest niewidoczny.** `ScratchpadSync.sync()` połyka każdy wyjątek; po utracie dostępu do folderu notatka przestaje się synchronizować bez komunikatu.
-2. **„Na koniec” przewija listę.** Po przeniesieniu pierwszej aplikacji na koniec lista przeskakuje za nią na dół (także przed 2026-12-28).
+1. **„Na koniec” przewija listę.** Po przeniesieniu pierwszej aplikacji na koniec lista przeskakuje za nią na dół (także przed 2026-12-28).
 
 ## Trudne miejsca dla Compose
 

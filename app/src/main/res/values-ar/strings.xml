@@ -109,6 +109,13 @@
     <string name="sync_folder">مجلد المزامنة</string>
     <string name="sync_folder_set">مزامنة scratchpad.md (اضغط مطولاً للإيقاف)</string>
     <string name="sync_folder_cleared">تم إيقاف المزامنة</string>
+    <string name="sync_off">متوقفة</string>
+    <string name="sync_no_access">لا يمكن الوصول إلى المجلد</string>
+    <string name="sync_unreadable">تتعذر قراءة scratchpad.md</string>
+    <string name="sync_write_failed">تتعذر الكتابة إلى scratchpad.md</string>
+    <string name="sync_error_message">ملاحظتك محفوظة على الهاتف، لكنها لا تتزامن مع scratchpad.md.</string>
+    <string name="sync_pick_folder">اختيار مجلد</string>
+    <string name="sync_retry">إعادة المحاولة</string>
     <string name="scratchpad_hint">المسودة فارغة…</string>
     <string name="scratchpad_text_size">حجم نص المسودة</string>
     <string name="unable_to_open_app_info">تعذّر فتح معلومات التطبيق</string>

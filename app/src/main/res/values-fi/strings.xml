@@ -72,6 +72,13 @@
     <string name="sync_folder">Synkronointikansio</string>
     <string name="sync_folder_set">Synkronoidaan scratchpad.md (lopeta painamalla pitkään)</string>
     <string name="sync_folder_cleared">Synkronointi lopetettu</string>
+    <string name="sync_off">Pois</string>
+    <string name="sync_no_access">Kansioon ei ole pääsyä</string>
+    <string name="sync_unreadable">Tiedostoa scratchpad.md ei voi lukea</string>
+    <string name="sync_write_failed">Tiedostoon scratchpad.md ei voi kirjoittaa</string>
+    <string name="sync_error_message">Muistiinpano on tallessa puhelimessa, mutta se ei synkronoidu tiedoston scratchpad.md kanssa.</string>
+    <string name="sync_pick_folder">Valitse kansio</string>
+    <string name="sync_retry">Yritä uudelleen</string>
     <string name="share">Jaa</string>
     <string name="rate">Arvostele</string>
     <string name="follow">Seuraa</string>

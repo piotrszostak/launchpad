@@ -7,6 +7,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.os.Process
+import android.provider.DocumentsContract
 import android.provider.Settings
 import android.view.Gravity
 import android.view.LayoutInflater
@@ -16,16 +17,21 @@ import android.view.WindowInsets
 import android.widget.SeekBar
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import androidx.core.net.toUri
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import app.olauncher.BuildConfig
 import app.olauncher.MainViewModel
 import app.olauncher.NoteViewModel
 import app.olauncher.R
 import app.olauncher.ScreenEvent
+import app.olauncher.SyncStatus
 import app.olauncher.data.Constants
 import app.olauncher.data.DEFAULT_LINK_COLOR
 import app.olauncher.data.MAX_HOME_APPS
@@ -33,6 +39,7 @@ import app.olauncher.data.Prefs
 import app.olauncher.databinding.FragmentSettingsBinding
 import app.olauncher.helper.Backup
 import app.olauncher.helper.HOME_ZONE_STEPS
+import app.olauncher.helper.SyncError
 import app.olauncher.helper.collectWhileStarted
 import app.olauncher.helper.getColorFromAttr
 import app.olauncher.helper.homeZonePercent
@@ -44,7 +51,10 @@ import app.olauncher.helper.openUrl
 import app.olauncher.helper.rateApp
 import app.olauncher.helper.shareApp
 import app.olauncher.helper.showToast
+import app.olauncher.helper.syncFolderName
 import app.olauncher.listener.DeviceAdmin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class SettingsFragment :
     BaseFragment(),
@@ -399,10 +409,9 @@ class SettingsFragment :
 
             R.id.share -> requireActivity().shareApp()
 
-            R.id.syncFolder -> {
-                viewModel.isPickingDocument = true
-                pickSyncFolder.launch(null)
-            }
+            R.id.syncFolder ->
+                noteViewModel.syncStatus.value.error?.let(::showSyncError)
+                    ?: launchSyncFolderPicker()
 
             R.id.backupScratchpad -> {
                 viewModel.isPickingDocument = true
@@ -439,7 +448,7 @@ class SettingsFragment :
             R.id.toggleLock -> startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
 
             R.id.syncFolder -> {
-                prefs.syncFolderUri = ""
+                noteViewModel.stopSync()
                 requireContext().showToast(getString(R.string.sync_folder_cleared))
             }
         }
@@ -460,17 +469,20 @@ class SettingsFragment :
             binding.textSizeValue, binding.scratchpadSizeValue, binding.scratchpadLineSpacing,
             binding.textColour, binding.appIcons, binding.appSpacingValue,
             binding.appTextScaleValue, binding.homeBottomMarginValue,
-            binding.homeColumnsValue, binding.dateTimeTop
+            binding.homeColumnsValue, binding.dateTimeTop, binding.syncFolder
         ).forEach { v -> (v.parent as View).setOnClickListener { onClick(v) } }
-        listOf(binding.alignment, binding.swipeLeftApp, binding.swipeRightApp, binding.toggleLock)
-            .forEach { v -> (v.parent as View).setOnLongClickListener { onLongClick(v) } }
+        listOf(
+            binding.alignment,
+            binding.swipeLeftApp,
+            binding.swipeRightApp,
+            binding.toggleLock,
+            binding.syncFolder
+        ).forEach { v -> (v.parent as View).setOnLongClickListener { onLongClick(v) } }
         binding.clockAppearance.setOnClickListener(this)
         binding.toolbarButtons.setOnClickListener(this)
 
-        binding.syncFolder.setOnClickListener(this)
         binding.backupScratchpad.setOnClickListener(this)
         binding.restoreScratchpad.setOnClickListener(this)
-        binding.syncFolder.setOnLongClickListener(this)
         binding.share.setOnClickListener(this)
         binding.rate.setOnClickListener(this)
         binding.github.setOnClickListener(this)
@@ -482,11 +494,64 @@ class SettingsFragment :
             viewModel.send(ScreenEvent.ShowDialog(Constants.Dialog.ABOUT))
             prefs.firstSettingsOpen = false
         }
+        noteViewModel.syncStatus.collectWhileStarted(viewLifecycleOwner, ::populateSyncStatus)
+        keepSyncing()
         viewModel.isOlauncherDefault.collectWhileStarted(viewLifecycleOwner) {
             if (it == true) {
                 binding.setLauncher.text = getString(R.string.change_default_launcher)
             }
         }
+    }
+
+    /** The home screen, which syncs otherwise, is gone while this one is open. */
+    private fun keepSyncing() {
+        val owner = viewLifecycleOwner
+        owner.lifecycleScope.launch {
+            owner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                while (true) {
+                    noteViewModel.sync(ifChanged = true)
+                    delay(3000)
+                }
+            }
+        }
+    }
+
+    private fun populateSyncStatus(status: SyncStatus) {
+        binding.syncFolder.text = when {
+            status.folder.isEmpty() -> getString(R.string.sync_off)
+
+            status.error != null -> getString(status.error.label())
+
+            else -> {
+                val folder = status.folder.toUri()
+                syncFolderName(folder.authority, DocumentsContract.getTreeDocumentId(folder))
+                    ?: "scratchpad.md"
+            }
+        }
+    }
+
+    private fun showSyncError(error: SyncError) {
+        AlertDialog.Builder(requireContext())
+            .setTitle(error.label())
+            .setMessage(R.string.sync_error_message)
+            .setPositiveButton(R.string.sync_pick_folder) { _, _ -> launchSyncFolderPicker() }
+            .setNeutralButton(R.string.sync_retry) { _, _ -> retrySync() }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+            .dismissWithView(this)
+    }
+
+    private fun retrySync() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            noteViewModel.sync().join()
+            val error = noteViewModel.syncStatus.value.error
+            requireContext().showToast(getString(error?.label() ?: R.string.sync_folder_set))
+        }
+    }
+
+    private fun launchSyncFolderPicker() {
+        viewModel.isPickingDocument = true
+        pickSyncFolder.launch(null)
     }
 
     private fun toggleSwipeLeft() {
@@ -799,6 +864,12 @@ class SettingsFragment :
     }
 }
 private const val MAX_RESTORE_BYTES = 1024 * 1024
+
+private fun SyncError.label() = when (this) {
+    SyncError.NO_ACCESS -> R.string.sync_no_access
+    SyncError.UNREADABLE -> R.string.sync_unreadable
+    SyncError.WRITE_FAILED -> R.string.sync_write_failed
+}
 
 /** Typeface family -> label, in cycle order. */
 private val SCRATCHPAD_FONTS = linkedMapOf(

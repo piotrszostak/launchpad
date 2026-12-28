@@ -3,12 +3,30 @@ package app.olauncher.helper
 import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract.*
+import android.util.Log
 import androidx.core.net.toUri
 import app.olauncher.data.Prefs
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+
+/** The step at which a sync failed. */
+enum class SyncError { NO_ACCESS, UNREADABLE, WRITE_FAILED }
+
+sealed interface SyncResult {
+    data object Done : SyncResult
+
+    /** Another sync was running; says nothing about the folder. */
+    data object Skipped : SyncResult
+    data class Failed(val error: SyncError) : SyncResult
+}
+
+/** A name to show for a picked folder; null when its id isn't a path or it's the top of the storage. */
+fun syncFolderName(authority: String?, documentId: String): String? =
+    documentId.substringAfter(':').substringAfterLast('/')
+        .takeIf { authority == "com.android.externalstorage.documents" && it.isNotEmpty() }
 
 /** Syncs the note with scratchpad.md in a user-picked SAF folder (e.g. an Obsidian vault). */
 object ScratchpadSync {
@@ -36,9 +54,9 @@ object ScratchpadSync {
         ifChanged: Boolean,
         note: () -> String,
         onMerged: (before: String, merged: String) -> Unit
-    ) {
-        if (ifChanged && running.isLocked) return
-        running.withLock {
+    ): SyncResult {
+        if (ifChanged && running.isLocked) return SyncResult.Skipped
+        return running.withLock {
             val phone = withContext(Dispatchers.Main.immediate) { note() }
             withContext(Dispatchers.IO) { syncFile(context, prefs, ifChanged, phone, onMerged) }
         }
@@ -50,9 +68,10 @@ object ScratchpadSync {
         ifChanged: Boolean,
         phone: String,
         onMerged: (before: String, merged: String) -> Unit
-    ) {
-        runCatching {
-            if (prefs.syncFolderUri.isEmpty()) return
+    ): SyncResult {
+        var step = SyncError.NO_ACCESS
+        try {
+            if (prefs.syncFolderUri.isEmpty()) return SyncResult.Done
             val tree = prefs.syncFolderUri.toUri()
             val resolver = context.contentResolver
             val parent = getTreeDocumentId(tree)
@@ -83,14 +102,17 @@ object ScratchpadSync {
                 }
             }
             // ponytail: a same-size edit within the storage's time step waits for the next resume or pause
-            if (ifChanged && modified > 0 && state(phone) == lastSync) return
+            if (ifChanged && modified > 0 && state(phone) == lastSync) return SyncResult.Done
             fun read(uri: Uri) = resolver.openInputStream(uri)!!.use { it.readBytes() }
 
             // Lower-case keys: storage ignores case, so a re-cased "Scratchpad.md" is still the note.
+            step = SyncError.WRITE_FAILED
             var uri = files[NAME] ?: files[OLD_NAME]?.let { renameDocument(resolver, it, NAME) }
+            step = SyncError.UNREADABLE
             val result =
                 NoteSync.resolve(prefs.syncBase, uri?.let(::read), prefs.syncWriting, phone)
-                    ?: return
+                    ?: return SyncResult.Failed(step)
+            step = SyncError.WRITE_FAILED
             if (result.text != phone) {
                 withContext(Dispatchers.Main.immediate) { onMerged(phone, result.text) }
             }
@@ -107,12 +129,22 @@ object ScratchpadSync {
                         NAME
                     )!!
                 resolver.openOutputStream(target, "wt")!!.use { it.write(text.toByteArray()) }
-                if (!read(target).contentEquals(text.toByteArray())) return
+                if (!read(target).contentEquals(text.toByteArray())) {
+                    return SyncResult.Failed(step)
+                }
                 uri = target
             }
             prefs.syncBase = result.base
             prefs.syncWriting = null
             lastSync = state(result.text)
+            return SyncResult.Done
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // Providers belong to other apps and may throw anything.
+            // One line, no stack trace: polling repeats it every few seconds.
+            Log.w("ScratchpadSync", "Sync failed: $step ($e)")
+            return SyncResult.Failed(step)
         }
     }
 }

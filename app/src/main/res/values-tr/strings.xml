@@ -112,6 +112,13 @@
     <string name="sync_folder">Senkronizasyon klasörü</string>
     <string name="sync_folder_set">scratchpad.md senkronize ediliyor (durdurmak için uzun bas)</string>
     <string name="sync_folder_cleared">Senkronizasyon durduruldu</string>
+    <string name="sync_off">Kapalı</string>
+    <string name="sync_no_access">Klasöre erişilemiyor</string>
+    <string name="sync_unreadable">scratchpad.md okunamıyor</string>
+    <string name="sync_write_failed">scratchpad.md yazılamıyor</string>
+    <string name="sync_error_message">Notunuz telefonda güvende ama scratchpad.md ile senkronize olmuyor.</string>
+    <string name="sync_pick_folder">Klasör seç</string>
+    <string name="sync_retry">Tekrar dene</string>
     <string name="scratchpad_hint">Not defteri boş…</string>
     <string name="scratchpad_text_size">Not defteri metin boyutu</string>
     <string name="unable_to_open_app_info">Uygulama bilgisi açılamıyor</string>

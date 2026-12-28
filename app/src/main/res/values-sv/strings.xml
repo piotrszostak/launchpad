@@ -110,6 +110,13 @@
     <string name="sync_folder">Synkmapp</string>
     <string name="sync_folder_set">Synkar scratchpad.md (håll nedtryckt för att stoppa)</string>
     <string name="sync_folder_cleared">Synkning stoppad</string>
+    <string name="sync_off">Av</string>
+    <string name="sync_no_access">Ingen åtkomst till mappen</string>
+    <string name="sync_unreadable">Kan inte läsa scratchpad.md</string>
+    <string name="sync_write_failed">Kan inte skriva till scratchpad.md</string>
+    <string name="sync_error_message">Anteckningen är säker på telefonen, men den synkas inte med scratchpad.md.</string>
+    <string name="sync_pick_folder">Välj mapp</string>
+    <string name="sync_retry">Försök igen</string>
     <string name="scratchpad_hint">Anteckningsblocket är tomt…</string>
     <string name="scratchpad_text_size">Textstorlek för anteckningar</string>
     <string name="unable_to_open_app_info">Det gick inte att öppna appinfo</string>

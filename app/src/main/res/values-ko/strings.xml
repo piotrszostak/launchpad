@@ -72,6 +72,13 @@
     <string name="sync_folder">동기화 폴더</string>
     <string name="sync_folder_set">scratchpad.md 동기화 중 (길게 눌러 중지)</string>
     <string name="sync_folder_cleared">동기화 중지됨</string>
+    <string name="sync_off">꺼짐</string>
+    <string name="sync_no_access">폴더에 접근할 수 없음</string>
+    <string name="sync_unreadable">scratchpad.md를 읽을 수 없음</string>
+    <string name="sync_write_failed">scratchpad.md에 쓸 수 없음</string>
+    <string name="sync_error_message">메모는 휴대전화에 안전하게 있지만 scratchpad.md와 동기화되지 않고 있습니다.</string>
+    <string name="sync_pick_folder">폴더 선택</string>
+    <string name="sync_retry">다시 시도</string>
     <string name="share">공유</string>
     <string name="rate">평가</string>
     <string name="follow">팔로우</string>

@@ -111,6 +111,13 @@
     <string name="sync_folder">Folder synchronizacji</string>
     <string name="sync_folder_set">Synchronizacja scratchpad.md (przytrzymaj, aby zatrzymać)</string>
     <string name="sync_folder_cleared">Synchronizacja zatrzymana</string>
+    <string name="sync_off">Wyłączona</string>
+    <string name="sync_no_access">Brak dostępu do folderu</string>
+    <string name="sync_unreadable">Nie można odczytać scratchpad.md</string>
+    <string name="sync_write_failed">Nie można zapisać scratchpad.md</string>
+    <string name="sync_error_message">Notatka jest bezpieczna w telefonie, ale nie synchronizuje się z plikiem scratchpad.md.</string>
+    <string name="sync_pick_folder">Wybierz folder</string>
+    <string name="sync_retry">Spróbuj ponownie</string>
     <string name="scratchpad_hint">Notatnik jest pusty…</string>
     <string name="scratchpad_text_size">Rozmiar tekstu notatnika</string>
     <string name="unable_to_open_app_info">Nie można otworzyć informacji o aplikacji</string>

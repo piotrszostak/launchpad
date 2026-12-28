@@ -72,6 +72,13 @@
     <string name="sync_folder">सिंक फ़ोल्डर</string>
     <string name="sync_folder_set">scratchpad.md सिंक हो रहा है (रोकने के लिए देर तक दबाएं)</string>
     <string name="sync_folder_cleared">सिंक रोका गया</string>
+    <string name="sync_off">बंद</string>
+    <string name="sync_no_access">फ़ोल्डर का ऐक्सेस नहीं है</string>
+    <string name="sync_unreadable">scratchpad.md पढ़ा नहीं जा सका</string>
+    <string name="sync_write_failed">scratchpad.md में लिखा नहीं जा सका</string>
+    <string name="sync_error_message">आपका नोट फ़ोन में सुरक्षित है, लेकिन scratchpad.md के साथ सिंक नहीं हो रहा है।</string>
+    <string name="sync_pick_folder">फ़ोल्डर चुनें</string>
+    <string name="sync_retry">फिर से कोशिश करें</string>
     <string name="share">शेयर करें</string>
     <string name="rate">रेटिंग दें</string>
     <string name="follow">फ़ॉलो करें</string>

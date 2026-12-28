@@ -72,6 +72,13 @@
     <string name="sync_folder">Φάκελος συγχρονισμού</string>
     <string name="sync_folder_set">Συγχρονισμός του scratchpad.md (πατήστε παρατεταμένα για διακοπή)</string>
     <string name="sync_folder_cleared">Ο συγχρονισμός διακόπηκε</string>
+    <string name="sync_off">Ανενεργός</string>
+    <string name="sync_no_access">Δεν υπάρχει πρόσβαση στον φάκελο</string>
+    <string name="sync_unreadable">Δεν είναι δυνατή η ανάγνωση του scratchpad.md</string>
+    <string name="sync_write_failed">Δεν είναι δυνατή η εγγραφή στο scratchpad.md</string>
+    <string name="sync_error_message">Η σημείωση είναι ασφαλής στο τηλέφωνο, αλλά δεν συγχρονίζεται με το scratchpad.md.</string>
+    <string name="sync_pick_folder">Επιλογή φακέλου</string>
+    <string name="sync_retry">Δοκιμή ξανά</string>
     <string name="share">Κοινοποίηση</string>
     <string name="rate">Αξιολόγηση</string>
     <string name="follow">Ακολούθηση</string>

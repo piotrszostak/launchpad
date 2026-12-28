@@ -110,6 +110,13 @@
     <string name="sync_folder">Folder sinkronisasi</string>
     <string name="sync_folder_set">Menyinkronkan scratchpad.md (tekan lama untuk berhenti)</string>
     <string name="sync_folder_cleared">Sinkronisasi dihentikan</string>
+    <string name="sync_off">Nonaktif</string>
+    <string name="sync_no_access">Tidak ada akses ke folder</string>
+    <string name="sync_unreadable">Tidak dapat membaca scratchpad.md</string>
+    <string name="sync_write_failed">Tidak dapat menulis scratchpad.md</string>
+    <string name="sync_error_message">Catatan aman di ponsel, tetapi tidak disinkronkan dengan scratchpad.md.</string>
+    <string name="sync_pick_folder">Pilih folder</string>
+    <string name="sync_retry">Coba lagi</string>
     <string name="scratchpad_hint">Catatan kosong…</string>
     <string name="scratchpad_text_size">Ukuran teks catatan</string>
     <string name="unable_to_open_app_info">Tidak dapat membuka info aplikasi</string>

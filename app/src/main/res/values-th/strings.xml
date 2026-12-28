@@ -72,6 +72,13 @@
     <string name="sync_folder">โฟลเดอร์ซิงค์</string>
     <string name="sync_folder_set">กำลังซิงค์ scratchpad.md (กดค้างเพื่อหยุด)</string>
     <string name="sync_folder_cleared">หยุดซิงค์แล้ว</string>
+    <string name="sync_off">ปิด</string>
+    <string name="sync_no_access">เข้าถึงโฟลเดอร์ไม่ได้</string>
+    <string name="sync_unreadable">อ่าน scratchpad.md ไม่ได้</string>
+    <string name="sync_write_failed">เขียน scratchpad.md ไม่ได้</string>
+    <string name="sync_error_message">โน้ตปลอดภัยอยู่ในโทรศัพท์ แต่ไม่ได้ซิงค์กับ scratchpad.md</string>
+    <string name="sync_pick_folder">เลือกโฟลเดอร์</string>
+    <string name="sync_retry">ลองอีกครั้ง</string>
     <string name="share">แชร์</string>
     <string name="rate">ให้คะแนน</string>
     <string name="follow">ติดตาม</string>

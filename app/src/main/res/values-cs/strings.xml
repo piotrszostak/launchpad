@@ -72,6 +72,13 @@
     <string name="sync_folder">Složka synchronizace</string>
     <string name="sync_folder_set">Synchronizuje se scratchpad.md (dlouhým stiskem zastavíte)</string>
     <string name="sync_folder_cleared">Synchronizace zastavena</string>
+    <string name="sync_off">Vypnuto</string>
+    <string name="sync_no_access">Složka není přístupná</string>
+    <string name="sync_unreadable">Soubor scratchpad.md nelze přečíst</string>
+    <string name="sync_write_failed">Soubor scratchpad.md nelze zapsat</string>
+    <string name="sync_error_message">Poznámka je v telefonu v bezpečí, ale nesynchronizuje se se souborem scratchpad.md.</string>
+    <string name="sync_pick_folder">Vybrat složku</string>
+    <string name="sync_retry">Zkusit znovu</string>
     <string name="share">Sdílet</string>
     <string name="rate">Ohodnotit</string>
     <string name="follow">Sledovat</string>
