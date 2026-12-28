@@ -6,10 +6,6 @@ import android.view.Gravity
 import androidx.core.content.edit
 
 /** Mid-tone link blue, readable on the dark theme. */
-const val RECENTS_OFF = 0
-const val RECENTS_LEFT = 1
-const val RECENTS_RIGHT = 2
-
 const val DEFAULT_LINK_COLOR = 0xFF4A90E2.toInt()
 
 class Prefs(context: Context) {
@@ -41,8 +37,6 @@ class Prefs(context: Context) {
     private val SCRATCHPAD_ACCENT = "SCRATCHPAD_ACCENT"
     private val HOME_TEXT_COLOR = "HOME_TEXT_COLOR"
     private val SHOW_APP_ICONS = "SHOW_APP_ICONS"
-    private val SCREEN_TIME_VISIBLE = "SCREEN_TIME_VISIBLE"
-    private val RECENT_APPS_COLUMN = "RECENT_APPS_COLUMN"
     private val FORMAT_TOOLBAR = "FORMAT_TOOLBAR"
     private val CLOCK_HOUR_FORMAT = "CLOCK_HOUR_FORMAT"
     private val CLOCK_FONT = "CLOCK_FONT"
@@ -58,7 +52,6 @@ class Prefs(context: Context) {
     private val DATE_LETTER_SPACING = "DATE_LETTER_SPACING"
     private val CLOCK_LETTER_SPACING = "CLOCK_LETTER_SPACING"
     private val HIDE_SET_DEFAULT_LAUNCHER = "HIDE_SET_DEFAULT_LAUNCHER"
-    private val SCREEN_TIME_LAST_UPDATED = "SCREEN_TIME_LAST_UPDATED"
     private val LAUNCHER_RESTART_TIMESTAMP = "LAUNCHER_RECREATE_TIMESTAMP"
     private val SHOWN_ON_DAY_OF_YEAR = "SHOWN_ON_DAY_OF_YEAR"
 
@@ -76,9 +69,6 @@ class Prefs(context: Context) {
     private val CALENDAR_APP_PACKAGE = "CALENDAR_APP_PACKAGE"
     private val CALENDAR_APP_USER = "CALENDAR_APP_USER"
     private val CALENDAR_APP_CLASS_NAME = "CALENDAR_APP_CLASS_NAME"
-    private val SCREEN_TIME_APP_PACKAGE = "SCREEN_TIME_APP_PACKAGE"
-    private val SCREEN_TIME_APP_USER = "SCREEN_TIME_APP_USER"
-    private val SCREEN_TIME_APP_CLASS_NAME = "SCREEN_TIME_APP_CLASS_NAME"
 
     private val SHORTCUT_ID_SWIPE_LEFT = "SHORTCUT_ID_SWIPE_LEFT"
     private val IS_SHORTCUT_SWIPE_LEFT = "IS_SHORTCUT_SWIPE_LEFT"
@@ -243,19 +233,9 @@ class Prefs(context: Context) {
         get() = prefs.getInt(HOME_TEXT_COLOR, 0)
         set(value) = prefs.edit { putInt(HOME_TEXT_COLOR, value).apply() }
 
-    /** Hides the home screen time without revoking usage access (which only the system settings can do). */
-    var screenTimeVisible: Boolean
-        get() = prefs.getBoolean(SCREEN_TIME_VISIBLE, true)
-        set(value) = prefs.edit { putBoolean(SCREEN_TIME_VISIBLE, value).apply() }
-
     var showAppIcons: Boolean
         get() = prefs.getBoolean(SHOW_APP_ICONS, false)
         set(value) = prefs.edit { putBoolean(SHOW_APP_ICONS, value).apply() }
-
-    /** Which home grid column shows recently used apps: [RECENTS_OFF], [RECENTS_LEFT] or [RECENTS_RIGHT]. */
-    var recentAppsColumn: Int
-        get() = prefs.getInt(RECENT_APPS_COLUMN, RECENTS_OFF)
-        set(value) = prefs.edit { putInt(RECENT_APPS_COLUMN, value).apply() }
 
     var formatToolbar: Boolean
         get() = prefs.getBoolean(FORMAT_TOOLBAR, false)
@@ -314,10 +294,6 @@ class Prefs(context: Context) {
     var hideSetDefaultLauncher: Boolean
         get() = prefs.getBoolean(HIDE_SET_DEFAULT_LAUNCHER, false)
         set(value) = prefs.edit { putBoolean(HIDE_SET_DEFAULT_LAUNCHER, value).apply() }
-
-    var screenTimeLastUpdated: Long
-        get() = prefs.getLong(SCREEN_TIME_LAST_UPDATED, 0L)
-        set(value) = prefs.edit { putLong(SCREEN_TIME_LAST_UPDATED, value).apply() }
 
     var launcherRestartTimestamp: Long
         get() = prefs.getLong(LAUNCHER_RESTART_TIMESTAMP, 0L)
@@ -395,18 +371,6 @@ class Prefs(context: Context) {
         get() = prefs.getString(CALENDAR_APP_CLASS_NAME, "").toString()
         set(value) = prefs.edit { putString(CALENDAR_APP_CLASS_NAME, value).apply() }
 
-    var screenTimeAppPackage: String
-        get() = prefs.getString(SCREEN_TIME_APP_PACKAGE, "").toString()
-        set(value) = prefs.edit { putString(SCREEN_TIME_APP_PACKAGE, value).apply() }
-
-    var screenTimeAppUser: String
-        get() = prefs.getString(SCREEN_TIME_APP_USER, "").toString()
-        set(value) = prefs.edit { putString(SCREEN_TIME_APP_USER, value).apply() }
-
-    var screenTimeAppClassName: String?
-        get() = prefs.getString(SCREEN_TIME_APP_CLASS_NAME, "").toString()
-        set(value) = prefs.edit { putString(SCREEN_TIME_APP_CLASS_NAME, value).apply() }
-
     var shortcutIdSwipeLeft: String
         get() = prefs.getString(SHORTCUT_ID_SWIPE_LEFT, "").toString()
         set(value) = prefs.edit { putString(SHORTCUT_ID_SWIPE_LEFT, value) }
@@ -465,7 +429,6 @@ class Prefs(context: Context) {
         }
         if (clockAppPackage == packageName) clockAppClassName = activityClassName
         if (calendarAppPackage == packageName) calendarAppClassName = activityClassName
-        if (screenTimeAppPackage == packageName) screenTimeAppClassName = activityClassName
         if (appPackageSwipeLeft == packageName) appActivityClassNameSwipeLeft = activityClassName
         if (appPackageSwipeRight == packageName) appActivityClassNameRight = activityClassName
     }

@@ -2,7 +2,6 @@ package app.olauncher.helper
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.app.AppOpsManager
 import android.app.SearchManager
 import android.app.role.RoleManager
 import android.content.ComponentName
@@ -182,43 +181,8 @@ fun Context.isCountryIn(): Boolean {
     return country.equals("IN", ignoreCase = true)
 }
 
-@RequiresApi(Build.VERSION_CODES.Q)
-fun Context.appUsagePermissionGranted(): Boolean {
-    val appOpsManager = getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
-    return appOpsManager.unsafeCheckOpNoThrow(
-        "android:get_usage_stats",
-        android.os.Process.myUid(),
-        packageName
-    ) == AppOpsManager.MODE_ALLOWED
-}
-
-fun Context.formattedTimeSpent(timeSpent: Long): String {
-    val seconds = timeSpent / 1000
-    val minutes = seconds / 60
-    val hours = minutes / 60
-    val remainingMinutes = minutes % 60
-    return when {
-        timeSpent == 0L -> "0m"
-
-        hours > 0 -> getString(
-            R.string.time_spent_hour,
-            hours.toString(),
-            remainingMinutes.toString()
-        )
-
-        minutes > 0 -> {
-            getString(R.string.time_spent_min, minutes.toString())
-        }
-
-        else -> "<1m"
-    }
-}
-
 fun Long.hasBeenHours(hours: Int): Boolean =
     ((System.currentTimeMillis() - this) / Constants.ONE_HOUR_IN_MILLIS) >= hours
-
-fun Long.hasBeenMinutes(minutes: Int): Boolean =
-    ((System.currentTimeMillis() - this) / Constants.ONE_MINUTE_IN_MILLIS) >= minutes
 
 fun Int.dpToPx(): Int = (this * Resources.getSystem().displayMetrics.density).toInt()
 

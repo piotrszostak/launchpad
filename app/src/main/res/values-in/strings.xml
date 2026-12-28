@@ -51,8 +51,6 @@
     <string name="keyboard_message">Hai, keyboard adalah cara tercepat untuk menemukan dan meluncurkan aplikasi di launchpad. Bisakah kami meminta Anda untuk mengaktifkannya selama beberapa hari lagi dan kemudian memutuskan?           Pilihan selalu menjadi milik Anda.</string>
     <string name="digital_wellbeing_message">Jika Anda ingin menetapkan batas waktu untuk aplikasi tertentu, fitur Digital Wellbeing Android dapat membantu Anda melakukannya.
         \n\nSilakan cari Digital Wellbeing di pengaturan ponsel Anda dan aktifkan.</string>
-    <string name="app_usage_message">Untuk menampilkan/menyembunyikan waktu layar di layar utama, izinkan atau tolak izin penggunaan aplikasi.
-        \n\nCatatan: Tidak ada data penggunaan aplikasi yang dikumpulkan. Semua diproses di perangkat Anda.</string>
     <string name="accessibility_service_description">Izin aksesibilitas diperlukan untuk mengaktifkan ketuk dua kali untuk mengunci dan tombol beranda untuk menampilkan aplikasi terbaru. Data apa pun yang diperoleh launchpad melalui layanan ini tidak akan meninggalkan perangkat Anda.</string>
     <string name="open">Buka tautan</string>
     <string name="copy">Salin</string>
@@ -71,7 +69,6 @@
     <string name="notifications">Notifikasi</string>
     <string name="accessibility_disclosure">Harap aktifkan layanan aksesibilitas launchpad di pengaturan perangkat Anda untuk mengaktifkan gerakan ketuk dua kali untuk mengunci atau tombol beranda untuk aplikasi terbaru.\n\nHarap perhatikan bahwa layanan ini hanya digunakan untuk gerakan-gerakan ini. Layanan aksesibilitas kami tidak mengumpulkan atau membagikan data apa pun.</string>
     <string name="accept">Terima</string>
-    <string name="permission">Izin</string>
     <string name="double_tap_lock">Ketuk dua kali untuk mengunci</string>
     <string name="home_button_show_recents">Tombol beranda untuk terbaru</string>
     <string name="enable">Aktifkan</string>
@@ -103,7 +100,6 @@
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">Apakah Anda menggunakan ponsel Anda, atau ponsel Anda menggunakan Anda?</string>
     <string name="about_olauncher">Tentang launchpad</string>
     <string name="learn_more">Pelajari lebih lanjut</string>
-    <string name="screen_time">Waktu layar</string>
     <string name="alignment_changed">Penyelarasan diubah ✅</string>
     <string name="home_screen">Layar beranda</string>
     <string name="hey">Hai</string>
@@ -128,9 +124,6 @@
     <string name="text_colour_preview">Layar utama Anda</string>
     <string name="recent_apps">Aplikasi terbaru</string>
     <string name="choose_app">Pilih aplikasi…</string>
-    <string name="left_column">Kolom kiri</string>
-    <string name="right_column">Kolom kanan</string>
-    <string name="recent_apps_permission">Izinkan akses penggunaan untuk menampilkan aplikasi terbaru</string>
     <string name="scratchpad_line_height">Tinggi baris catatan</string>
     <string name="clock_appearance">Tampilan jam &amp; tanggal</string>
     <string name="clock">Jam</string>

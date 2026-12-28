@@ -58,7 +58,7 @@
 
     </FrameLayout>
 
-    <!-- Bottom half: clock/date, screen time, app list. Sized to its own content
+    <!-- Bottom half: clock/date, app list. Sized to its own content
          (not weighted) so the app grid can never be pushed off-screen; the
          scratchpad above absorbs whatever space is left. -->
     <FrameLayout
@@ -87,34 +87,16 @@
                 android:visibility="gone"
                 tools:visibility="visible">
 
-                <LinearLayout
+                <app.olauncher.ui.FittingTextClock
+                    android:id="@+id/clock"
+                    style="@style/TextDefault"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <app.olauncher.ui.FittingTextClock
-                        android:id="@+id/clock"
-                        style="@style/TextDefault"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-medium"
-                        android:format12Hour="h:mm"
-                        android:paddingTop="@dimen/home_app_padding_vertical"
-                        android:textSize="@dimen/time_size"
-                        tools:text="02:34" />
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/tvScreenTime"
-                style="@style/TextSmall"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:alpha="0.7"
-                android:textSize="@dimen/date_size"
-                android:visibility="gone"
-                tools:text="2h 11m"
-                tools:visibility="visible" />
-                </LinearLayout>
+                    android:fontFamily="sans-serif-medium"
+                    android:format12Hour="h:mm"
+                    android:paddingTop="@dimen/home_app_padding_vertical"
+                    android:textSize="@dimen/time_size"
+                    tools:text="02:34" />
 
                 <TextView
                     android:id="@+id/date"

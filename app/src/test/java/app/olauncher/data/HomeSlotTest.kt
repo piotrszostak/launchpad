@@ -15,7 +15,7 @@ class HomeSlotTest {
         listOf(
             Constants.FLAG_SET_SWIPE_LEFT_APP,
             Constants.FLAG_SET_CLOCK_APP,
-            Constants.FLAG_SET_SCREEN_TIME_APP,
+            Constants.FLAG_SET_CALENDAR_APP,
             Constants.FLAG_LAUNCH_APP
         )
             .forEach { assertNull(Constants.homeSlot(it)) }

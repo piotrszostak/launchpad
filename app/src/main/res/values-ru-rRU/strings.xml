@@ -52,8 +52,6 @@
         \n\nВыбор всегда за вами.</string>
     <string name="digital_wellbeing_message">Если вы хотите установить ограничения по времени для определенных приложений, функция «Цифровое благополучие» Android может помочь вам в этом.
         \n\nНайдите параметр «Цифровое благополучие» в настройках телефона и включите его.</string>
-    <string name="app_usage_message">Чтобы показать/скрыть время экрана на домашнем экране, разрешите или запретите разрешение на использование приложения.
-        \n\nПримечание: Не собираются данные об использовании приложения. Все обрабатывается на вашем устройстве.</string>
     <string name="accessibility_service_description">Разрешение на доступ требуется, чтобы включить двойное касание для блокировки и кнопку «Домой» для показа недавних приложений. Любые данные, полученные launchpad через этот сервис, не покинут ваше устройство.</string>
     <string name="open">Открыть ссылку</string>
     <string name="copy">Копировать</string>
@@ -73,7 +71,6 @@
     <string name="notifications">Уведомления</string>
     <string name="accessibility_disclosure">Включите службу специальных возможностей launchpad в настройках вашего устройства, чтобы включить жесты двойного касания для блокировки или кнопки «Домой» для недавних приложений.\n\nОбратите внимание, что эта служба используется только для этих жестов. Наша служба специальных возможностей не собирает и не передаёт никакие данные.</string>
     <string name="accept">Принять</string>
-    <string name="permission">Разрешение</string>
     <string name="double_tap_lock">Блокировка двойным касанием</string>
     <string name="home_button_show_recents">Кнопка домой для недавних</string>
     <string name="enable">Включить</string>
@@ -104,7 +101,6 @@
     <string name="adapter_hide">Скрыть</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">Вы используете свой телефон, или ваш телефон использует вас?</string>
     <string name="about_olauncher">О нас launchpad</string>
-    <string name="screen_time">Время на экране</string>
     <string name="learn_more">Узнать больше</string>
     <string name="alignment_changed">Выравнивание изменено ✅</string>
     <string name="home_screen">Главный экран</string>
@@ -130,9 +126,6 @@
     <string name="text_colour_preview">Ваш главный экран</string>
     <string name="recent_apps">Недавние приложения</string>
     <string name="choose_app">Выбрать приложение…</string>
-    <string name="left_column">Левая колонка</string>
-    <string name="right_column">Правая колонка</string>
-    <string name="recent_apps_permission">Разрешите доступ к истории использования, чтобы показывать недавние приложения</string>
     <string name="scratchpad_line_height">Межстрочный интервал блокнота</string>
     <string name="clock_appearance">Вид часов и даты</string>
     <string name="clock">Часы</string>

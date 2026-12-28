@@ -10,7 +10,6 @@ import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
-import android.provider.Settings
 import android.view.View
 import android.view.WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
 import android.widget.EditText
@@ -189,16 +188,6 @@ class MainActivity : AppCompatActivity() {
 
             Constants.Dialog.KEYBOARD -> {
                 showMessageDialog(R.string.app_name, R.string.keyboard_message, R.string.okay) {
-                }
-            }
-
-            Constants.Dialog.DIGITAL_WELLBEING -> {
-                showMessageDialog(
-                    R.string.screen_time,
-                    R.string.app_usage_message,
-                    R.string.permission
-                ) {
-                    startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
                 }
             }
         }

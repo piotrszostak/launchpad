@@ -66,7 +66,6 @@
     <string name="notifications">התראות</string>
     <string name="accessibility_disclosure">נא להפעיל את שירות הנגישות של launchpad בהגדרות המכשיר שלך כדי להפעיל את מחוות הנעילה בהקשה כפולה או לחצן הבית לאפליקציות אחרונות.\n\nשימו לב ששירות זה משמש רק למחוות אלה. שירות הנגישות שלנו אינו אוסף או משתף נתונים כלשהם.</string>
     <string name="accept">הסכמה</string>
-    <string name="permission">הרשאה</string>
     <string name="double_tap_lock">לחיצה כפולה לנעילת המסך</string>
     <string name="home_button_show_recents">כפתור הבית לאחרונים</string>
     <string name="enable">הפעלה</string>
@@ -101,12 +100,10 @@
     <string name="new_year_wish_1">לא משנה איך עבר ינואר. עדיין יש לך את שאר השנה להצליח יותר מתמיד</string>
     <string name="cheers">לחיים!</string>
     <string name="about_olauncher">אודות ושאלות נפוצות</string>
-    <string name="screen_time">זמן מסך</string>
     <string name="learn_more">למדו עוד</string>
     <string name="alignment_changed">היישור השתנה ✅</string>
     <string name="home_screen">מסך הבית</string>
     <string name="digital_wellbeing_message">אם ברצונך להגדיר מגבלות זמן עבור אפליקציות מסוימות, תכונת Digital Wellbeing של אנדרואיד יכולה לעזור לך לעשות זאת. חפש את Digital Wellbeing בהגדרות הטלפון שלך והפעל אותה.</string>
-    <string name="app_usage_message">כדי להציג/להסתיר את זמן המסך שלך במסך הבית, אנא אפשר או בטל את הרשאת השימוש באפליקציה. הערה: לא נאספים נתוני שימוש באפליקציה. הכל מעובד במכשיר שלך.</string>
     <string name="notification_bar">שורת ההתראות</string>
     <string name="sync_folder">תיקיית סנכרון</string>
     <string name="sync_folder_set">מסנכרן את scratchpad.md (לחיצה ארוכה לעצירה)</string>
@@ -125,9 +122,6 @@
     <string name="text_colour_preview">מסך הבית שלך</string>
     <string name="recent_apps">אפליקציות אחרונות</string>
     <string name="choose_app">בחירת אפליקציה…</string>
-    <string name="left_column">עמודה שמאלית</string>
-    <string name="right_column">עמודה ימנית</string>
-    <string name="recent_apps_permission">יש לאפשר גישה לנתוני שימוש כדי להציג אפליקציות אחרונות</string>
     <string name="scratchpad_line_height">גובה השורה בפנקס</string>
     <string name="clock_appearance">מראה השעון והתאריך</string>
     <string name="clock">שעון</string>

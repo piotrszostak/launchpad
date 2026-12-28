@@ -53,8 +53,6 @@
         \n\nDe keuze is altijd aan jou.</string>
     <string name="digital_wellbeing_message">Als je tijdslimieten voor bepaalde apps wilt instellen, kan de Digital Wellbeing-functie van Android je daarbij helpen.
         \n\nZoek in de instellingen van je telefoon naar Digital Wellbeing en schakel het in.</string>
-    <string name="app_usage_message">Om je schermtijd op het startscherm te tonen of te verbergen, geef of weiger de toestemming voor app-gebruik.
-        \n\nOpmerking: er worden geen app-gebruiksgegevens verzameld. Alles wordt op je apparaat verwerkt.</string>
     <string name="accessibility_service_description">De toegankelijkheidstoestemming is vereist om dubbel tikken om te vergrendelen en de startknop voor recente apps mogelijk te maken. Alle gegevens die launchpad via deze service verkrijgt, verlaten je apparaat niet.</string>
     <string name="open">Link openen</string>
     <string name="copy">Kopiëren</string>
@@ -73,7 +71,6 @@
     <string name="notifications">Meldingen</string>
     <string name="accessibility_disclosure">Schakel de toegankelijkheidsdienst van launchpad in via de instellingen van je apparaat om de gebaren dubbel tikken om te vergrendelen of startknop voor recente apps te activeren.\n\nHoud er rekening mee dat deze service alleen wordt gebruikt voor deze gebaren. Onze toegankelijkheidsdienst verzamelt of deelt geen gegevens.</string>
     <string name="accept">Accepteren</string>
-    <string name="permission">Toestemming</string>
     <string name="double_tap_lock">Dubbel tik om te vergrendelen</string>
     <string name="home_button_show_recents">Startknop voor recente apps</string>
     <string name="enable">Inschakelen</string>
@@ -104,7 +101,6 @@
     <string name="adapter_hide">Verbergen</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">Gebruik je je telefoon, of gebruikt je telefoon jou?</string>
     <string name="about_olauncher">Over en veelgestelde vragen</string>
-    <string name="screen_time">Schermtijd</string>
     <string name="learn_more">Meer informatie</string>
     <string name="alignment_changed">Uitlijning gewijzigd ✅</string>
     <string name="home_screen">Startscherm</string>
@@ -126,9 +122,6 @@
     <string name="text_colour_preview">Je startscherm</string>
     <string name="recent_apps">Recente apps</string>
     <string name="choose_app">App kiezen…</string>
-    <string name="left_column">Linkerkolom</string>
-    <string name="right_column">Rechterkolom</string>
-    <string name="recent_apps_permission">Sta gebruikstoegang toe om recente apps te tonen</string>
     <string name="scratchpad_line_height">Regelhoogte van het kladblok</string>
     <string name="clock_appearance">Weergave van klok en datum</string>
     <string name="clock">Klok</string>

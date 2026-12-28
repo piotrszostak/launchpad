@@ -24,13 +24,13 @@ MainActivity (nav_graph.xml)
 
 | Ekran | Plik (linie) | Co robi |
 |---|---|---|
-| Główny | `ui/HomeFragment.kt` (1369) | notatka, zegar, data, bateria, czas ekranu, do 14 aplikacji (dopasowanie do wysokości: `helper/HomeGrid.kt`), gesty, pasek nad klawiaturą (przyciski: `helper/NoteTools.kt`, cofanie: `helper/NoteHistory.kt`) |
+| Główny | `ui/HomeFragment.kt` (1242) | notatka, zegar, data, bateria, do 14 aplikacji (dopasowanie do wysokości: `helper/HomeGrid.kt`), gesty, pasek nad klawiaturą (przyciski: `helper/NoteTools.kt`, cofanie: `helper/NoteHistory.kt`) |
 | Lista aplikacji | `ui/AppDrawerFragment.kt` (423), `AppDrawerAdapter.kt` (442) | wyszukiwanie, uruchamianie, zmiana nazwy, ukrywanie, odinstalowanie, wybór aplikacji do miejsca lub gestu |
-| Ustawienia | `ui/SettingsFragment.kt` (878) | wszystkie opcje, kopia i przywracanie, folder synchronizacji |
+| Ustawienia | `ui/SettingsFragment.kt` (808) | wszystkie opcje, kopia i przywracanie, folder synchronizacji |
 | Wygląd zegara | `ui/ClockAppearanceFragment.kt` (179) | font, rozmiar, odstępy i format zegara oraz daty |
 | Przyciski paska | `ui/NoteToolsFragment.kt` | włączanie i kolejność przycisków paska nad klawiaturą |
 
-- Lista aplikacji służy też do wybierania. Tryb podaje liczba `FLAG` w argumentach (`data/Constants.kt`): 100 uruchamianie, 101 ukryte, 1–8 i 209–215 miejsca na ekranie głównym, 11–15 gesty, zegar, kalendarz, czas ekranu.
+- Lista aplikacji służy też do wybierania. Tryb podaje liczba `FLAG` w argumentach (`data/Constants.kt`): 100 uruchamianie, 101 ukryte, 1–8 i 209–215 miejsca na ekranie głównym, 11–14 gesty, zegar, kalendarz.
 - `MainActivity.backToHomeScreen()` wraca na ekran główny przy każdym wyjściu z aplikacji. Wyjątki: `isPickingDocument` (wybór pliku, folderu) i `isPrivateSpaceToggling`.
 - `restartLauncherIfStale()` tworzy ekran od nowa, gdy od ostatniego razu minęły 4 godziny, i czyści przy tym pamięć podręczną.
 - `PinItemActivity` przyjmuje przypinane skróty. `FakeHomeActivity`, zwykle wyłączona, wymusza systemowy wybór launchera.
@@ -82,7 +82,6 @@ Gesty obsługują trzy osobne miejsca z progiem 100 pikseli: `listener/OnSwipeTo
 |---|---|
 | `QUERY_ALL_PACKAGES` | lista aplikacji |
 | `ACCESS_HIDDEN_PROFILES` | przestrzeń prywatna |
-| `PACKAGE_USAGE_STATS` (zgoda w ustawieniach systemu) | czas ekranu, ostatnio używane aplikacje |
 | `EXPAND_STATUS_BAR` | rozwijanie powiadomień (przez ukryte API) |
 | `REQUEST_DELETE_PACKAGES`, `SET_ALARM` | odinstalowanie, otwarcie alarmów |
 | `MyAccessibilityService` (domyślnie wyłączona, osobny proces) | blokada ekranu od Androida 9 |
@@ -96,12 +95,12 @@ Porównanie kodu `79ceb6d` (Olauncher) z `8e50298`; historie gita nie są połą
 
 - **Usunięte:** codzienna tapeta (z WorkManagerem oraz uprawnieniami `INTERNET` i `SET_WALLPAPER`), promocja wersji Pro, prośby o ocenę, udostępnienie i wsparcie, linki do innych aplikacji i sieci społecznościowych autora.
 - **Uproszczone:** liczenie czasu ekranu (jeden plik zamiast czterech).
-- **Dodane:** notatka z Markdownem, strony (usunięte w forku), synchronizacja, kopia do pliku, widżet (usunięty w forku), ostatnio używane aplikacje, ikony, wygląd zegara, układ 1–3 kolumn (w forku 1–2), kategorie emoji (usunięte w forku).
+- **Dodane:** notatka z Markdownem, strony (usunięte w forku), synchronizacja, kopia do pliku, widżet (usunięty w forku), kolumna ostatnio używanych aplikacji (usunięta w forku), ikony, wygląd zegara, układ 1–3 kolumn (w forku 1–2), kategorie emoji (usunięte w forku).
 - „Przycisk ekranu głównego pokazuje ostatnie aplikacje” był wyłączony już w Olauncherze; zakomentowany kod usunięty w forku.
 
 ## Testy
 
-Testy jednostkowe obejmują czystą logikę: Markdown, scalanie notatki, kopię, miejsca aplikacji, czas ekranu, ostatnie aplikacje, stan listy aplikacji. `NoteViewModelTest` sprawdza zapis i synchronizację notatki na prawdziwych plikach (Robolectric). Ekrany i gesty nie mają testów; sprawdza je tylko telefon (`scripts/smoke.sh`).
+`OldSettingsTest` pilnuje, że kopie z ustawieniami usuniętych funkcji dalej się wczytują. Testy jednostkowe obejmują czystą logikę: Markdown, scalanie notatki, kopię, miejsca aplikacji, stan listy aplikacji. `NoteViewModelTest` sprawdza zapis i synchronizację notatki na prawdziwych plikach (Robolectric). Ekrany i gesty nie mają testów; sprawdza je tylko telefon (`scripts/smoke.sh`).
 
 ## Słabe miejsca zauważone przy analizie
 

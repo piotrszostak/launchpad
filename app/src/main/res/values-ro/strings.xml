@@ -54,9 +54,6 @@
     <string name="text_colour_preview">Ecranul tău de pornire</string>
     <string name="recent_apps">Aplicații recente</string>
     <string name="choose_app">Alege aplicația…</string>
-    <string name="left_column">Coloana din stânga</string>
-    <string name="right_column">Coloana din dreapta</string>
-    <string name="recent_apps_permission">Permite accesul la datele de utilizare pentru a afișa aplicațiile recente</string>
     <string name="scratchpad_line_height">Înălțimea rândului în carnețel</string>
     <string name="app">Aplicație</string>
     <string name="set_as_default_launcher">Setează ca launcher implicit</string>
@@ -113,8 +110,6 @@
     <string name="keyboard_message">Salut, tastatura este cea mai rapidă modalitate de a găsi și lansa aplicații în launchpad. Te putem ruga să o lași activată câteva zile în plus și apoi să decizi?
         \n\nAlegerea îți aparține întotdeauna.</string>
     <string name="digital_wellbeing_message">Dacă vrei să setezi limite de timp pentru anumite aplicații, funcția Bunăstare digitală din Android te poate ajuta. Caută Bunăstare digitală în setările telefonului și activeaz-o.</string>
-    <string name="app_usage_message">Pentru a afișa/ascunde timpul petrecut pe ecran de pe ecranul de start, permite sau refuză permisiunea de utilizare a aplicațiilor.
-        \n\nNotă: Nu se colectează date privind utilizarea aplicațiilor. Totul este procesat pe dispozitivul tău.</string>
     <string name="accessibility_service_description">Permisiunea de accesibilitate este necesară pentru a activa gestul - atinge dublu pentru blocare. Niciun fel de date obținute de launchpad prin acest serviciu nu părăsesc dispozitivul tău.</string>
     <string name="open">Deschide linkul</string>
     <string name="copy">Copiază</string>
@@ -134,7 +129,6 @@
     <string name="accessibility_disclosure">Te rugăm să activezi serviciul de accesibilitate launchpad din setările dispozitivului pentru a activa gestul Atinge dublu pentru blocare.
     \n\nTe rugăm să reții că acest serviciu este utilizat doar pentru această funcție specifică. Serviciul nostru de accesibilitate nu colectează și nu partajează date.</string>
     <string name="accept">Acceptă</string>
-    <string name="permission">Permisiune</string>
     <string name="double_tap_lock">Atinge dublu pentru blocare</string>
     <string name="enable">Activează</string>
     <string name="not_working"><u>Nu funcționează?</u></string>
@@ -166,7 +160,6 @@
     <string name="adapter_hide">Ascunde</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">Îți folosești telefonul sau telefonul te folosește pe tine?</string>
     <string name="about_olauncher">Despre</string>
-    <string name="screen_time">Timp pe ecran</string>
     <string name="learn_more">Află mai multe</string>
     <string name="alignment_changed">Aliniere schimbată ✅</string>
     <string name="home_screen">Ecran de start</string>

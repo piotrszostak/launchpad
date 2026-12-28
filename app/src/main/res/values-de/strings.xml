@@ -26,7 +26,6 @@
     <string name="notifications">Benachrichtigungen</string>
     <string name="accessibility_disclosure">Bitte schalten Sie den Barrierefreiheitsdienst von launchpad in den Einstellungen Ihres Geräts ein, um die Gesten Doppeltippen zum Sperren oder Home-Taste für letzte Apps zu aktivieren.\n\nBitte beachten Sie, dass dieser Dienst nur für diese Gesten verwendet wird. Unser Barrierefreiheitsdienst sammelt oder teilt keine Daten.</string>
     <string name="accept">Akzeptieren</string>
-    <string name="permission">Erlaubnis</string>
     <string name="double_tap_lock">Zum Sperren zweimal tippen</string>
     <string name="home_button_show_recents">Home-Taste für letzte Apps</string>
     <string name="enable">Aktivieren</string>
@@ -82,8 +81,6 @@
         \n\nDie Wahl liegt immer bei Ihnen.</string>
     <string name="digital_wellbeing_message">Wenn Sie Zeitlimits für bestimmte Apps festlegen möchten, kann Ihnen die Digital Wellbeing-Funktion von Android dabei helfen.
         \n\nBitte suchen Sie in Ihren Telefoneinstellungen nach Digital Wellbeing und aktivieren Sie es.</string>
-    <string name="app_usage_message">Um die Bildschirmzeit auf dem Startbildschirm anzuzeigen oder zu verbergen, erteilen Sie bitte die Erlaubnis für die App-Nutzung oder verweigern Sie sie.
-        \n\nHinweis: Es werden keine Daten zur App-Nutzung gesammelt. Alles wird auf Ihrem Gerät verarbeitet.</string>
     <string name="accessibility_service_description">Die Zugriffsberechtigung ist erforderlich, um das Sperren durch Doppeltippen und die Home-Taste zum Anzeigen der letzten Apps zu ermöglichen. Die von launchpad über diesen Dienst erfassten Daten verlassen Ihr Gerät nicht.</string>
     <string name="open">Verbindung öffnen</string>
     <string name="copy">Kopieren</string>
@@ -103,7 +100,6 @@
     <string name="swipe_left_app_disabled">App nach links wischen deaktiviert</string>
     <string name="swipe_right_app_disabled">App nach rechts wischen deaktiviert</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">Benutzen Sie Ihr Telefon, oder nutzt Ihr Telefon Sie?</string>
-    <string name="screen_time">Bildschirmzeit</string>
     <string name="about_olauncher">Über launchpad</string>
     <string name="learn_more">Erfahren Sie mehr</string>
     <string name="alignment_changed">Ausrichtung geändert ✅</string>
@@ -130,9 +126,6 @@
     <string name="text_colour_preview">Dein Startbildschirm</string>
     <string name="recent_apps">Zuletzt verwendete Apps</string>
     <string name="choose_app">App auswählen…</string>
-    <string name="left_column">Linke Spalte</string>
-    <string name="right_column">Rechte Spalte</string>
-    <string name="recent_apps_permission">Nutzungszugriff erlauben, um zuletzt verwendete Apps anzuzeigen</string>
     <string name="scratchpad_line_height">Zeilenhöhe des Notizblocks</string>
     <string name="clock_appearance">Uhr- &amp; Datumsdarstellung</string>
     <string name="clock">Uhr</string>

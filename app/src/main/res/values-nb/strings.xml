@@ -54,9 +54,6 @@
     <string name="text_colour_preview">Startskjermen din</string>
     <string name="recent_apps">Nylige apper</string>
     <string name="choose_app">Velg app…</string>
-    <string name="left_column">Venstre kolonne</string>
-    <string name="right_column">Høyre kolonne</string>
-    <string name="recent_apps_permission">Gi tilgang til bruksdata for å vise nylige apper</string>
     <string name="scratchpad_line_height">Linjehøyde i kladdeblokken</string>
     <string name="app">App</string>
     <string name="set_as_default_launcher">Angi som standard launcher</string>
@@ -113,8 +110,6 @@
     <string name="keyboard_message">Hei, tastaturet er den raskeste måten å finne og åpne apper på i launchpad. Kan vi be deg la det stå på i noen dager til før du bestemmer deg?
         \n\nValget er alltid ditt.</string>
     <string name="digital_wellbeing_message">Hvis du vil angi tidsbegrensninger for bestemte apper, kan Androids Digital velvære-funksjon hjelpe deg med det. Søk etter Digital velvære i telefoninnstillingene og aktiver den.</string>
-    <string name="app_usage_message">For å vise/skjule skjermtiden din på startskjermen må du tillate eller avslå tillatelsen for appbruk.
-        \n\nMerk: Ingen data om appbruk samles inn. Alt behandles på enheten din.</string>
     <string name="accessibility_service_description">Tilgjengelighetstillatelsen kreves for å aktivere bevegelsen - dobbelttrykk for å låse. Ingen data hentet av launchpad via denne tjenesten forlater enheten din.</string>
     <string name="open">Åpne lenke</string>
     <string name="copy">Kopier</string>
@@ -133,7 +128,6 @@
     <string name="notifications">Varsler</string>
     <string name="accessibility_disclosure">Slå på launchpads tilgjengelighetstjeneste i enhetens innstillinger for å aktivere bevegelsen Dobbelttrykk for å låse.\n\nMerk at denne tjenesten kun brukes til denne bestemte funksjonen. Tilgjengelighetstjenesten vår samler ikke inn eller deler noen data.</string>
     <string name="accept">Godta</string>
-    <string name="permission">Tillatelse</string>
     <string name="double_tap_lock">Dobbelttrykk for å låse</string>
     <string name="enable">Aktiver</string>
     <string name="not_working"><u>Fungerer det ikke?</u></string>
@@ -165,7 +159,6 @@
     <string name="adapter_hide">Skjul</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">Bruker du telefonen din, eller bruker telefonen deg?</string>
     <string name="about_olauncher">Om</string>
-    <string name="screen_time">Skjermtid</string>
     <string name="learn_more">Les mer</string>
     <string name="alignment_changed">Justering endret ✅</string>
     <string name="home_screen">Startskjerm</string>

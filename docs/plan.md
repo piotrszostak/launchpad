@@ -10,7 +10,7 @@ Kierunek i stan kroków. Zakres funkcji jest w `IDEAS.md`, powody wyborów w `do
 - **4 Funkcje „must”**: zrobione przed Etapem 3 (decyzja z 2026-12-27)
 - **3 Próba Compose**: zrobiona, wybrane B: zostają widoki
 - **Porządkowanie na ViewModel i StateFlow**: zrobione 2026-12-28, kroki niżej
-- **Usunięcie czasu ekranu i kolumny ostatnich aplikacji** (`IDEAS.md` nr 8): następne
+- **Usunięcie czasu ekranu i kolumny ostatnich aplikacji** (`IDEAS.md` nr 8): zrobione 2026-12-28
 - **4 Funkcje „później”**: później
 - **Pierwsze wydanie** (tag, numer wersji, ikona): później
 

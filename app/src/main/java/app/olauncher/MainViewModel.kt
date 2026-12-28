@@ -15,20 +15,13 @@ import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
 import app.olauncher.data.PrivateSpace
-import app.olauncher.helper.RecentApp
-import app.olauncher.helper.RecentApps
-import app.olauncher.helper.formattedTimeSpent
 import app.olauncher.helper.getAppsList
 import app.olauncher.helper.getPrivateSpaceApps
 import app.olauncher.helper.getPrivateSpaceUserHandle
-import app.olauncher.helper.hasBeenMinutes
 import app.olauncher.helper.isOlauncherDefault
 import app.olauncher.helper.isPackageInstalled
 import app.olauncher.helper.isPrivateSpaceLocked
 import app.olauncher.helper.showToast
-import app.olauncher.helper.usageStats.getScreenTime
-import java.util.Calendar
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -36,11 +29,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-
-/** Slots 1-4 stay pinned while recent apps fill 5-8. */
-const val PINNED_WITH_RECENTS = 4
-const val RECENT_APPS = 4
 
 /** What a screen asks the activity to do. */
 sealed interface ScreenEvent {
@@ -63,15 +51,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /** Null until first checked. */
     private val _isOlauncherDefault = MutableStateFlow<Boolean?>(null)
     val isOlauncherDefault = _isOlauncherDefault.asStateFlow()
-
-    /** Null until first counted. */
-    private val _screenTime = MutableStateFlow<String?>(null)
-    val screenTime = _screenTime.asStateFlow()
-    private var screenTimeJob: Job? = null
-
-    private val _recentApps = MutableStateFlow<List<RecentApp>>(emptyList())
-    val recentApps = _recentApps.asStateFlow()
-    private var recentAppsJob: Job? = null
 
     // Suppress backToHomeScreen during Private Space lock/unlock auth
     var isPrivateSpaceToggling = false
@@ -116,8 +95,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             Constants.FLAG_SET_CLOCK_APP -> saveClockApp(appModel)
 
             Constants.FLAG_SET_CALENDAR_APP -> saveCalendarApp(appModel)
-
-            Constants.FLAG_SET_SCREEN_TIME_APP -> saveScreenTimeApp(appModel)
         }
     }
 
@@ -224,14 +201,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private fun saveScreenTimeApp(appModel: AppModel) {
-        if (appModel is AppModel.App) {
-            prefs.screenTimeAppPackage = appModel.appPackage
-            prefs.screenTimeAppUser = appModel.user.toString()
-            prefs.screenTimeAppClassName = appModel.activityClassName
-        }
-    }
-
     private fun launchApp(packageName: String, activityClassName: String?, userHandle: UserHandle) {
         val launcher = appContext.getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
         val activityInfo = launcher.getActivityList(packageName, userHandle)
@@ -286,51 +255,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun isOlauncherDefault() {
         _isOlauncherDefault.value = isOlauncherDefault(appContext)
-    }
-
-    /** Apps already pinned to the home screen and hidden ones are left out. */
-    fun getRecentApps() {
-        val pinned = (1..prefs.homeAppsNum.coerceAtMost(PINNED_WITH_RECENTS))
-            .map { prefs.getAppPackage(it) }
-        val exclude = pinned.toSet() + prefs.hiddenApps.map { it.substringBefore('|') }
-        val showIcons = prefs.showAppIcons
-        recentAppsJob?.cancel()
-        recentAppsJob = viewModelScope.launch {
-            _recentApps.value = withContext(Dispatchers.IO) {
-                runCatching { RecentApps.query(appContext, exclude, RECENT_APPS) }
-                    .getOrDefault(emptyList())
-                    .map { RecentApp(it, if (showIcons) it.getBadgedIcon(0) else null) }
-            }
-        }
-    }
-
-    fun getTodaysScreenTime() {
-        // Skip the once-a-minute limit when there's nothing to show yet, e.g. after a process restart
-        if (_screenTime.value != null &&
-            prefs.screenTimeLastUpdated.hasBeenMinutes(1).not()
-        ) {
-            return
-        }
-        if (screenTimeJob?.isActive == true) return
-
-        screenTimeJob = viewModelScope.launch {
-            // Start of today in millis
-            val calendar = Calendar.getInstance().apply {
-                set(Calendar.HOUR_OF_DAY, 0)
-                set(Calendar.MINUTE, 0)
-                set(Calendar.SECOND, 0)
-                set(Calendar.MILLISECOND, 0)
-            }
-            val startTime = calendar.timeInMillis
-            val endTime = System.currentTimeMillis()
-
-            // Querying a whole day of usage events is slow, so keep it off the main thread
-            val timeSpent = withContext(Dispatchers.IO) {
-                getScreenTime(appContext, startTime, endTime)
-            }
-            _screenTime.value = appContext.formattedTimeSpent(timeSpent)
-            prefs.screenTimeLastUpdated = endTime
-        }
     }
 
     fun getPrivateSpaceAppList() {

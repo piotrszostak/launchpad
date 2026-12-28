@@ -52,8 +52,6 @@
         \n\nA escolha é sempre sua!</string>
     <string name="digital_wellbeing_message">Se você deseja definir limites de tempo para determinados aplicativos, o recurso Bem-estar digital do Android pode ajudá-lo a fazer isso.
         \n\nProcure Bem-estar Digital nas configurações do seu telefone e ative-o.</string>
-    <string name="app_usage_message">Para exibir/ocultar o tempo de tela na tela inicial, permita ou negue a permissão de uso do aplicativo.
-        \n\nNota: Não são coletados dados de uso do aplicativo. Tudo é processado no seu dispositivo.</string>
     <string name="accessibility_service_description">A permissão de acessibilidade é necessária para ativar o toque duplo para bloquear e o botão início para mostrar aplicativos recentes. Quaisquer dados adquiridos pelo launchpad através deste serviço não sairão do seu dispositivo.</string>
     <string name="open">Abrir link</string>
     <string name="copy">Copiar</string>
@@ -73,7 +71,6 @@
     <string name="notifications">Notificações</string>
     <string name="accessibility_disclosure">Ative o serviço de acessibilidade do launchpad nas configurações do seu dispositivo para ativar os gestos de toque duplo para bloquear ou botão início para aplicativos recentes.\n\nObserve que este serviço é usado apenas para esses gestos. Nosso serviço de acessibilidade não coleta nem compartilha nenhum dado.</string>
     <string name="accept">Aceitar</string>
-    <string name="permission">Permissão</string>
     <string name="double_tap_lock">Toque duas vezes para bloquear</string>
     <string name="home_button_show_recents">Botão início para recentes</string>
     <string name="enable">Permitir</string>
@@ -105,7 +102,6 @@
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">Você está usando seu telefone, ou seu telefone está usando você?</string>
     <string name="about_olauncher">Sobre launchpad</string>
     <string name="learn_more">Saber mais</string>
-    <string name="screen_time">Tempo de tela</string>
     <string name="alignment_changed">Alinhamento alterado ✅</string>
     <string name="home_screen">Tela inicial</string>
     <string name="hey">Oi</string>
@@ -130,9 +126,6 @@
     <string name="text_colour_preview">Sua tela inicial</string>
     <string name="recent_apps">Apps recentes</string>
     <string name="choose_app">Escolher app…</string>
-    <string name="left_column">Coluna esquerda</string>
-    <string name="right_column">Coluna direita</string>
-    <string name="recent_apps_permission">Permita o acesso ao uso para mostrar os apps recentes</string>
     <string name="scratchpad_line_height">Altura da linha do bloco de notas</string>
     <string name="clock_appearance">Aparência do relógio e da data</string>
     <string name="clock">Relógio</string>

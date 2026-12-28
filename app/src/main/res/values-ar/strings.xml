@@ -28,7 +28,6 @@
     <string name="accessibility_disclosure">يرجى تشغيل خدمة الوصول في launchpad في إعدادات جهازك لتمكين إيماءة النقر المزدوج للقفل أو زر الشاشة الرئيسية لعرض التطبيقات الأخيرة.
     \n\nيرجى ملاحظة أن هذه الخدمة تُستخدم فقط لهذه الإيماءات. خدمة الوصول لدينا لا تجمع أو تشارك أي بيانات.</string>
     <string name="accept">يقبل</string>
-    <string name="permission">إذن</string>
     <string name="double_tap_lock">النقر المزدوج للقفل</string>
     <string name="home_button_show_recents">زر الرئيسية للتطبيقات الأخيرة</string>
     <string name="enable">تشغيل</string>
@@ -81,8 +80,6 @@
     <string name="keyboard_message">مرحبًا ، لوحة المفاتيح هي أسرع طريقة للعثور على التطبيقات وتشغيلها في launchpad. هل يمكننا أن نطلب منك الاحتفاظ بهذا الأمر لبضعة أيام أخرى ثم اتخاذ القرار؟ الاختيار دائما لك.</string>
     <string name="digital_wellbeing_message">إذا كنت تريد تعيين حدود زمنية لتطبيقات معينة، فيمكن أن تساعدك ميزة الرفاهية الرقمية في Android على القيام بذلك.
         \n\nيرجى البحث عن الرفاهية الرقمية في إعدادات هاتفك وتمكينها.</string>
-    <string name="app_usage_message">لعرض/إخفاء وقت استخدام الشاشة على الشاشة الرئيسية، يرجى السماح أو منع إذن استخدام التطبيق.
-        \n\nملاحظة: لا يتم جمع أي بيانات حول استخدام التطبيقات. يتم معالجة كل شيء على جهازك.</string>
     <string name="accessibility_service_description">إذن الوصول مطلوب لتمكين النقر المزدوج للقفل وزر الشاشة الرئيسية لعرض التطبيقات الأخيرة. أي بيانات حصل عليها launchpad عبر هذه الخدمة لن تترك جهازك.</string>
     <string name="open">افتح الرابط</string>
     <string name="copy">ينسخ</string>
@@ -102,7 +99,6 @@
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">هل تستخدم هاتفك أم أن هاتفك يستخدمك؟</string>
     <string name="about_olauncher">عن launchpad</string>
     <string name="learn_more">تعلم أكثر</string>
-    <string name="screen_time">وقت الشاشة</string>
     <string name="alignment_changed">تم تغيير المحاذاة ✅</string>
     <string name="home_screen">الشاشة الرئيسية</string>
     <string name="hey">مرحبا</string>
@@ -127,9 +123,6 @@
     <string name="text_colour_preview">شاشتك الرئيسية</string>
     <string name="recent_apps">التطبيقات الأخيرة</string>
     <string name="choose_app">اختيار تطبيق…</string>
-    <string name="left_column">العمود الأيسر</string>
-    <string name="right_column">العمود الأيمن</string>
-    <string name="recent_apps_permission">اسمح بالوصول إلى بيانات الاستخدام لعرض التطبيقات الأخيرة</string>
     <string name="scratchpad_line_height">ارتفاع السطر في المفكرة</string>
     <string name="clock_appearance">مظهر الساعة والتاريخ</string>
     <string name="clock">الساعة</string>

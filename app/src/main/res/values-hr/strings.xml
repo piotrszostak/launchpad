@@ -51,8 +51,6 @@
         \n\nIzbor je uvijek vaš.</string>
     <string name="digital_wellbeing_message">Ako želite postaviti vremenska ograničenja za određene aplikacije, značajka Digital Wellbeing na Androidu može vam pomoći u tome.
         \n\nPotražite Digital Wellbeing u postavkama telefona i omogućite ga.</string>
-    <string name="app_usage_message">Da biste prikazali/sakrili vrijeme korištenja ekrana na početnom zaslonu, molimo dozvolite ili onemogućite dopuštenje korištenja aplikacije.
-        \n\nNapomena: Ne prikupljaju se podaci o korištenju aplikacije. Sve se obrađuje na vašem uređaju.</string>
     <string name="accessibility_service_description">Dozvola za pristupačnost potrebna je za omogućavanje zaključavanja dvostrukim dodirom i tipke Početna za prikaz nedavnih aplikacija. Bilo koji podatci prikupljeni ovim servisom neće napustiti tvoj uređaj.</string>
     <string name="open">Otvori poveznicu</string>
     <string name="copy">Kopiraj</string>
@@ -70,10 +68,8 @@
     <string name="search">Pretraživanje</string>
     <string name="notifications">Obavijesti</string>
     <string name="learn_more">Saznajte više</string>
-    <string name="screen_time">Vrijeme na ekranu</string>
     <string name="accessibility_disclosure">Molimo vas da uključite launchpadovu uslugu pristupa u postavkama vašeg uređaja kako biste omogućili geste dvostrukog dodira za zaključavanje ili tipke Početna za prikaz nedavnih aplikacija.\n\nImajte na umu da se ova usluga koristi samo za te geste. Naša usluga pristupa ne prikuplja niti dijeli bilo kakve podatke.</string>
     <string name="accept">Prihvati</string>
-    <string name="permission">Dozvola</string>
     <string name="double_tap_lock">Dvostruki dodir za zaključavanje</string>
     <string name="home_button_show_recents">Tipka za početnu stranicu za nedavne</string>
     <string name="enable">Omogući</string>
@@ -128,9 +124,6 @@
     <string name="text_colour_preview">Vaš početni zaslon</string>
     <string name="recent_apps">Nedavne aplikacije</string>
     <string name="choose_app">Odaberi aplikaciju…</string>
-    <string name="left_column">Lijevi stupac</string>
-    <string name="right_column">Desni stupac</string>
-    <string name="recent_apps_permission">Dopustite pristup podacima o upotrebi za prikaz nedavnih aplikacija</string>
     <string name="scratchpad_line_height">Visina retka bilježnice</string>
     <string name="clock_appearance">Izgled sata i datuma</string>
     <string name="clock">Sat</string>

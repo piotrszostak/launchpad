@@ -54,9 +54,6 @@
     <string name="text_colour_preview">Η αρχική σας οθόνη</string>
     <string name="recent_apps">Πρόσφατες εφαρμογές</string>
     <string name="choose_app">Επιλογή εφαρμογής…</string>
-    <string name="left_column">Αριστερή στήλη</string>
-    <string name="right_column">Δεξιά στήλη</string>
-    <string name="recent_apps_permission">Επιτρέψτε την πρόσβαση χρήσης για εμφάνιση των πρόσφατων εφαρμογών</string>
     <string name="scratchpad_line_height">Ύψος γραμμής σημειωματάριου</string>
     <string name="app">Εφαρμογή</string>
     <string name="set_as_default_launcher">Ορισμός ως προεπιλεγμένου launcher</string>
@@ -113,8 +110,6 @@
     <string name="keyboard_message">Γεια σας, το πληκτρολόγιο είναι ο ταχύτερος τρόπος για να βρείτε και να ανοίξετε εφαρμογές στο launchpad. Μπορούμε να σας ζητήσουμε να το αφήσετε ενεργό για λίγες ακόμη ημέρες και μετά να αποφασίσετε;
         \n\nΗ επιλογή είναι πάντα δική σας.</string>
     <string name="digital_wellbeing_message">Αν θέλετε να ορίσετε χρονικά όρια για συγκεκριμένες εφαρμογές, η λειτουργία Ψηφιακή Ευεξία του Android μπορεί να σας βοηθήσει. Αναζητήστε το Ψηφιακή Ευεξία στις ρυθμίσεις του τηλεφώνου σας και ενεργοποιήστε το.</string>
-    <string name="app_usage_message">Για να εμφανίσετε/αποκρύψετε τον χρόνο οθόνης στην αρχική οθόνη, επιτρέψτε ή απορρίψτε την άδεια χρήσης εφαρμογών.
-        \n\nΣημείωση: Δεν συλλέγονται δεδομένα χρήσης εφαρμογών. Όλα επεξεργάζονται στη συσκευή σας.</string>
     <string name="accessibility_service_description">Η άδεια προσβασιμότητας απαιτείται για την ενεργοποίηση της χειρονομίας - διπλό πάτημα για κλείδωμα. Κανένα δεδομένο που αποκτάται από το launchpad μέσω αυτής της υπηρεσίας δεν εγκαταλείπει τη συσκευή σας.</string>
     <string name="open">Άνοιγμα συνδέσμου</string>
     <string name="copy">Αντιγραφή</string>
@@ -134,7 +129,6 @@
     <string name="accessibility_disclosure">Ενεργοποιήστε την υπηρεσία προσβασιμότητας του launchpad στις ρυθμίσεις της συσκευής σας για να ενεργοποιήσετε τη χειρονομία Διπλό πάτημα για κλείδωμα.
     \n\nΣημειώστε ότι αυτή η υπηρεσία χρησιμοποιείται μόνο για αυτή τη συγκεκριμένη λειτουργία. Η υπηρεσία προσβασιμότητάς μας δεν συλλέγει ούτε μοιράζεται δεδομένα.</string>
     <string name="accept">Αποδοχή</string>
-    <string name="permission">Άδεια</string>
     <string name="double_tap_lock">Διπλό πάτημα για κλείδωμα</string>
     <string name="enable">Ενεργοποίηση</string>
     <string name="not_working"><u>Δεν λειτουργεί;</u></string>
@@ -166,7 +160,6 @@
     <string name="adapter_hide">Απόκρυψη</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">Χρησιμοποιείτε το τηλέφωνό σας ή το τηλέφωνο χρησιμοποιεί εσάς;</string>
     <string name="about_olauncher">Σχετικά</string>
-    <string name="screen_time">Χρόνος οθόνης</string>
     <string name="learn_more">Μάθετε περισσότερα</string>
     <string name="alignment_changed">Η στοίχιση άλλαξε ✅</string>
     <string name="home_screen">Αρχική οθόνη</string>

@@ -26,7 +26,6 @@
     <string name="notifications">Powiadomienia</string>
     <string name="accessibility_disclosure">Włącz usługę ułatwień dostępu aplikacji launchpad w ustawieniach telefonu. Bez niej nie działa blokowanie ekranu podwójnym dotknięciem ani otwieranie ostatnich aplikacji przesunięciem.\n\nUsługa służy tylko do tych gestów. Nie zbiera ani nie udostępnia żadnych danych.</string>
     <string name="accept">Akceptuj</string>
-    <string name="permission">Uprawnienie</string>
     <string name="double_tap_lock">Kliknij dwukrotnie, aby zablokować</string>
     <string name="home_button_show_recents">Przycisk ekranu głównego dla ostatnich</string>
     <string name="enable">Włącz</string>
@@ -81,8 +80,6 @@
     <string name="keyboard_message">Cześć, klawiatura to najszybszy sposób znajdowania i uruchamiania aplikacji w launcherze launchpad. Czy możemy poprosić o pozostawienie tego włączonego jeszcze przez kilka dni, a następnie podjęcie decyzji?\n\nWybór zawsze należy do Ciebie.</string>
     <string name="digital_wellbeing_message">Jeśli chcesz ustawić limity czasowe dla niektórych aplikacji, funkcja Cyfrowa równowaga w systemie Android może Ci w tym pomóc.
         \n\nWyszukaj opcję Cyfrowa równowaga w ustawieniach telefonu i włącz ją.</string>
-    <string name="app_usage_message">Aby wyświetlić/ukryć czas ekranu na ekranie głównym, pozwól lub zabroń aplikacji na dostęp do danych o użyciu.
-        \n\nUwaga: Nie są gromadzone żadne dane o użyciu aplikacji. Wszystko jest przetwarzane na Twoim urządzeniu.</string>
     <string name="accessibility_service_description">Usługa ułatwień dostępu jest potrzebna do dwóch gestów: podwójnego dotknięcia, które blokuje ekran, i przesunięcia, które otwiera ostatnie aplikacje. Dane, które widzi launchpad dzięki tej usłudze, nie opuszczają telefonu.</string>
     <string name="open">Otwórz łącze</string>
     <string name="copy">Kopiuj</string>
@@ -103,7 +100,6 @@
     <string name="swipe_right_app_disabled">Gest Przesuń w prawo jest wyłączony</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">Czy używasz telefonu, czy telefon używa ciebie?</string>
     <string name="about_olauncher">O aplikacji launchpad</string>
-    <string name="screen_time">Czas ekranowy</string>
     <string name="learn_more">Ucz się więcej</string>
     <string name="alignment_changed">Wyrównanie zmienione ✅</string>
     <string name="home_screen">Ekran główny</string>
@@ -129,9 +125,6 @@
     <string name="text_colour_preview">Twój ekran główny</string>
     <string name="recent_apps">Ostatnie aplikacje</string>
     <string name="choose_app">Wybierz aplikację…</string>
-    <string name="left_column">Lewa kolumna</string>
-    <string name="right_column">Prawa kolumna</string>
-    <string name="recent_apps_permission">Zezwól na dostęp do danych o użyciu, aby pokazywać ostatnie aplikacje</string>
     <string name="scratchpad_line_height">Wysokość linii notatnika</string>
     <string name="clock_appearance">Wygląd zegara i daty</string>
     <string name="clock">Zegar</string>

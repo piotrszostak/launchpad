@@ -14,7 +14,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
 import android.widget.SeekBar
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.os.bundleOf
@@ -31,13 +30,9 @@ import app.olauncher.data.Constants
 import app.olauncher.data.DEFAULT_LINK_COLOR
 import app.olauncher.data.MAX_HOME_APPS
 import app.olauncher.data.Prefs
-import app.olauncher.data.RECENTS_LEFT
-import app.olauncher.data.RECENTS_OFF
-import app.olauncher.data.RECENTS_RIGHT
 import app.olauncher.databinding.FragmentSettingsBinding
 import app.olauncher.helper.Backup
 import app.olauncher.helper.HOME_ZONE_STEPS
-import app.olauncher.helper.appUsagePermissionGranted
 import app.olauncher.helper.collectWhileStarted
 import app.olauncher.helper.getColorFromAttr
 import app.olauncher.helper.homeZonePercent
@@ -110,8 +105,6 @@ class SettingsFragment :
         populateScratchpadOptions()
         populateTextColour()
         binding.appIcons.isChecked = prefs.showAppIcons
-        populateRecentApps()
-        populateScreenTimeOnOff()
         populateLockSettings()
         populateTextSize()
         populateScratchpadSize()
@@ -218,17 +211,6 @@ class SettingsFragment :
         when (view.id) {
             R.id.hiddenApps -> showHiddenApps()
 
-            // Row is hidden below Q (populateScreenTimeOnOff)
-            R.id.screenTimeOnOff -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                if (requireContext().appUsagePermissionGranted()) {
-                    prefs.screenTimeVisible =
-                        !prefs.screenTimeVisible
-                } else {
-                    viewModel.send(ScreenEvent.ShowDialog(Constants.Dialog.DIGITAL_WELLBEING))
-                }
-                populateScreenTimeOnOff()
-            }
-
             R.id.appInfo -> openAppInfo(
                 requireContext(),
                 Process.myUserHandle(),
@@ -276,29 +258,6 @@ class SettingsFragment :
                 ) {
                     prefs.homeTextColor = it
                     populateTextColour()
-                }
-            }
-
-            R.id.recentApps -> pick(
-                R.string.recent_apps,
-                listOf(
-                    getString(R.string.off) to RECENTS_OFF,
-                    getString(R.string.left_column) to RECENTS_LEFT,
-                    getString(R.string.right_column) to RECENTS_RIGHT
-                ),
-                prefs.recentAppsColumn
-            ) {
-                prefs.recentAppsColumn = it
-                populateRecentApps()
-                updateHomeAppsNum(prefs.homeAppsNum, save = false)
-                if (it != RECENTS_OFF && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
-                    !requireContext().appUsagePermissionGranted()
-                ) {
-                    requireContext().showToast(
-                        getString(R.string.recent_apps_permission),
-                        Toast.LENGTH_LONG
-                    )
-                    startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
                 }
             }
 
@@ -496,10 +455,10 @@ class SettingsFragment :
         listOf(
             binding.autoShowKeyboard, binding.autoLaunchSingle, binding.scratchpadFont,
             binding.scratchpadAccent, binding.formatToolbarToggle,
-            binding.toggleLock, binding.screenTimeOnOff, binding.alignment, binding.statusBar,
+            binding.toggleLock, binding.alignment, binding.statusBar,
             binding.dateTime, binding.swipeLeftApp, binding.swipeRightApp, binding.swipeDownAction,
             binding.textSizeValue, binding.scratchpadSizeValue, binding.scratchpadLineSpacing,
-            binding.textColour, binding.appIcons, binding.recentApps, binding.appSpacingValue,
+            binding.textColour, binding.appIcons, binding.appSpacingValue,
             binding.appTextScaleValue, binding.homeBottomMarginValue,
             binding.homeColumnsValue, binding.dateTimeTop
         ).forEach { v -> (v.parent as View).setOnClickListener { onClick(v) } }
@@ -663,12 +622,8 @@ class SettingsFragment :
     }
 
     private fun updateHomeAppsNum(num: Int, save: Boolean = true) {
-        // Recent apps take slots 5-8 (HomeFragment.populateHomeScreen), so only 4 pinned apps fit; the saved count is kept for when they're off.
-        val recentsOn =
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && prefs.recentAppsColumn != RECENTS_OFF
-        val max = if (recentsOn) 4 else MAX_HOME_APPS
-        binding.homeAppsNum.text = num.coerceAtMost(max).toString()
-        binding.homeAppsNumBar.max = max
+        binding.homeAppsNum.text = num.coerceAtMost(MAX_HOME_APPS).toString()
+        binding.homeAppsNumBar.max = MAX_HOME_APPS
         binding.homeAppsNumBar.progress = num
         if (!save) return
         prefs.homeAppsNum = num
@@ -723,37 +678,12 @@ class SettingsFragment :
         binding.textSizeValue.text = formatted
     }
 
-    private fun populateScreenTimeOnOff() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            binding.screenTimeOnOff.isChecked =
-                requireContext().appUsagePermissionGranted() && prefs.screenTimeVisible
-        } else {
-            binding.screenTimeLayout.visibility = View.GONE
-        }
-    }
-
     private fun populateScratchpadOptions() {
         binding.scratchpadFont.setText(SCRATCHPAD_FONTS[prefs.scratchpadFont] ?: R.string.font_sans)
         binding.scratchpadAccent.text = String.format("#%06X", prefs.scratchpadAccent and 0xFFFFFF)
         binding.scratchpadAccent.setTextColor(prefs.scratchpadAccent)
         binding.formatToolbarToggle.isChecked = prefs.formatToolbar
         binding.toolbarButtons.isVisible = prefs.formatToolbar
-    }
-
-    private fun populateRecentApps() {
-        // Usage access check needs API 29, same as screen time.
-        if (Build.VERSION.SDK_INT <
-            Build.VERSION_CODES.Q
-        ) {
-            binding.recentAppsLayout.visibility = View.GONE
-        }
-        binding.recentApps.setText(
-            when (prefs.recentAppsColumn) {
-                RECENTS_LEFT -> R.string.left_column
-                RECENTS_RIGHT -> R.string.right_column
-                else -> R.string.off
-            }
-        )
     }
 
     private fun populateTextColour() {

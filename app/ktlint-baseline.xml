@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <baseline version="1.0">
     <file name="app/src/main/java/app/olauncher/data/Constants.kt">
-        <error line="88" column="101" source="standard:max-line-length" />
-        <error line="93" column="101" source="standard:max-line-length" />
-        <error line="95" column="101" source="standard:max-line-length" />
+        <error line="85" column="101" source="standard:max-line-length" />
     </file>
     <file name="app/src/main/java/app/olauncher/data/Prefs.kt">
-        <error line="16" column="17" source="standard:property-naming" />
+        <error line="12" column="17" source="standard:property-naming" />
+        <error line="13" column="17" source="standard:property-naming" />
+        <error line="14" column="17" source="standard:property-naming" />
+        <error line="15" column="17" source="standard:property-naming" />
         <error line="17" column="17" source="standard:property-naming" />
         <error line="18" column="17" source="standard:property-naming" />
         <error line="19" column="17" source="standard:property-naming" />
+        <error line="20" column="17" source="standard:property-naming" />
         <error line="21" column="17" source="standard:property-naming" />
         <error line="22" column="17" source="standard:property-naming" />
         <error line="23" column="17" source="standard:property-naming" />
@@ -46,13 +48,13 @@
         <error line="54" column="17" source="standard:property-naming" />
         <error line="55" column="17" source="standard:property-naming" />
         <error line="56" column="17" source="standard:property-naming" />
-        <error line="57" column="17" source="standard:property-naming" />
         <error line="58" column="17" source="standard:property-naming" />
         <error line="59" column="17" source="standard:property-naming" />
         <error line="60" column="17" source="standard:property-naming" />
         <error line="61" column="17" source="standard:property-naming" />
         <error line="62" column="17" source="standard:property-naming" />
         <error line="63" column="17" source="standard:property-naming" />
+        <error line="64" column="17" source="standard:property-naming" />
         <error line="65" column="17" source="standard:property-naming" />
         <error line="66" column="17" source="standard:property-naming" />
         <error line="67" column="17" source="standard:property-naming" />
@@ -60,21 +62,11 @@
         <error line="69" column="17" source="standard:property-naming" />
         <error line="70" column="17" source="standard:property-naming" />
         <error line="71" column="17" source="standard:property-naming" />
-        <error line="72" column="17" source="standard:property-naming" />
         <error line="73" column="17" source="standard:property-naming" />
         <error line="74" column="17" source="standard:property-naming" />
         <error line="75" column="17" source="standard:property-naming" />
         <error line="76" column="17" source="standard:property-naming" />
-        <error line="77" column="17" source="standard:property-naming" />
-        <error line="78" column="17" source="standard:property-naming" />
-        <error line="79" column="17" source="standard:property-naming" />
-        <error line="80" column="17" source="standard:property-naming" />
-        <error line="81" column="17" source="standard:property-naming" />
-        <error line="83" column="17" source="standard:property-naming" />
-        <error line="84" column="17" source="standard:property-naming" />
-        <error line="85" column="17" source="standard:property-naming" />
-        <error line="86" column="17" source="standard:property-naming" />
-        <error line="290" column="5" source="standard:kdoc" />
+        <error line="270" column="5" source="standard:kdoc" />
     </file>
     <file name="app/src/main/java/app/olauncher/helper/ScratchpadSync.kt">
         <error line="5" column="1" source="standard:no-wildcard-imports" />

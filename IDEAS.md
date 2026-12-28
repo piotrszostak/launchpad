@@ -8,7 +8,7 @@ Wynik wywiadu z właścicielem (Etap 2, 2026-12-27) i słabych miejsc z `ARCHITE
 | 2 | Strefa aplikacji: wysokość i liczba | zrobione 2026-12-27 | średnia | nie |
 | 3 | Pasek nad klawiaturą od nowa | zrobione 2026-12-27 | średnia/duża | nie |
 | 7 | Jedna strona startowa i jeden scratchpad | zrobione 2026-12-27 | średnia | nie |
-| 8 | Usunąć czas ekranu i kolumnę ostatnich aplikacji | następne | mała/średnia | nie |
+| 8 | Usunąć czas ekranu i kolumnę ostatnich aplikacji | zrobione 2026-12-28 | mała/średnia | nie |
 | 4 | Synchronizacja: widoczne błędy (praca poza głównym wątkiem zrobiona 2026-12-28) | później | średnia | nie |
 | 5 | Schowek z historią na pasku | później | średnia | nie |
 | 6 | Porządki w kodzie | zrobione 2026-12-28 | mała | nie |

@@ -51,8 +51,6 @@
     <string name="keyboard_message">Bonjour, le clavier est le moyen le plus rapide de trouver et de lancer des applications dans launchpad. Pouvons-nous vous demander de garder cela activé pendant quelques jours de plus, puis de décider? Le choix vous appartient toujours.</string>
     <string name="digital_wellbeing_message">Si vous souhaitez définir des limites de temps pour certaines applications, la fonctionnalité Digital Wellbeing d\'Android peut vous aider à le faire.
         \n\nVeuillez rechercher Digital Wellbeing dans les paramètres de votre téléphone et l\'activer.</string>
-    <string name="app_usage_message">Pour afficher/masquer le temps d\'écran sur l\'écran d\'accueil, autorisez ou refusez l\'autorisation d\'utilisation de l\'application.
-        \n\nRemarque : Aucune donnée d\'utilisation de l\'application n\'est collectée. Tout est traité sur votre appareil.</string>
     <string name="accessibility_service_description">L\'autorisation d\'accessibilité est requise pour activer le double appui pour verrouiller et le bouton d\'accueil pour afficher les applications récentes. Toutes les données acquises par launchpad via ce service ne quitteront pas votre appareil.</string>
     <string name="open">Ouvrir le lien</string>
     <string name="copy">Copier</string>
@@ -71,7 +69,6 @@
     <string name="notifications">Notifications</string>
     <string name="accessibility_disclosure">Veuillez activer le service d\'accessibilité d\'launchpad dans les paramètres de votre appareil pour utiliser les gestes Double appui pour verrouiller ou Bouton d\'accueil pour les applications récentes.\n\nVeuillez noter que ce service est utilisé uniquement pour ces gestes. Notre service d\'accessibilité ne collecte ni ne partage aucune donnée.</string>
     <string name="accept">Accepter</string>
-    <string name="permission">Autorisation</string>
     <string name="double_tap_lock">Appuyer deux fois pour verrouiller</string>
     <string name="home_button_show_recents">Bouton d\'accueil pour les récents</string>
     <string name="enable">Activer</string>
@@ -104,7 +101,6 @@
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">Utilisez-vous votre téléphone, ou votre téléphone vous utilise-t-il?</string>
     <string name="about_olauncher">À propos launchpad</string>
     <string name="learn_more">Apprendre encore plus</string>
-    <string name="screen_time">Temps d\'écran</string>
     <string name="alignment_changed">Alignement changé ✅</string>
     <string name="home_screen">Écran d\'accueil</string>
     <string name="hey">Salut</string>
@@ -129,9 +125,6 @@
     <string name="text_colour_preview">Votre écran d\'accueil</string>
     <string name="recent_apps">Applis récentes</string>
     <string name="choose_app">Choisir une application…</string>
-    <string name="left_column">Colonne de gauche</string>
-    <string name="right_column">Colonne de droite</string>
-    <string name="recent_apps_permission">Autoriser l\'accès aux données d\'utilisation pour afficher les applis récentes</string>
     <string name="scratchpad_line_height">Interligne du bloc-notes</string>
     <string name="clock_appearance">Apparence de l\'horloge et de la date</string>
     <string name="clock">Horloge</string>

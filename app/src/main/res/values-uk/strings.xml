@@ -52,8 +52,6 @@
         \n\nВибір завжди за вами.</string>
     <string name="digital_wellbeing_message">Якщо ви хочете встановити часові обмеження для певних програм, функція цифрового добробуту Android може допомогти вам це зробити.
         \n\nЗнайдіть Digital Wellbeing у налаштуваннях телефону та ввімкніть його.</string>
-    <string name="app_usage_message">Щоб показати/ховати час роботи з екраном на головному екрані, будь ласка, дозвольте або забороніть дозвіл на використання програми.
-        \n\nПримітка: Не збираються дані про використання програми. Все обробляється на вашому пристрої.</string>
     <string name="accessibility_service_description">Дозвіл на доступ потрібний, щоб увімкнути подвійне торкання для блокування та кнопку «Домому» для показу нещодавніх додатків. Будь-які дані, отримані launchpad через цей сервіс, не залишать ваш пристрій.</string>
     <string name="open">Відкрити посилання</string>
     <string name="copy">Копіювати</string>
@@ -73,7 +71,6 @@
     <string name="notifications">Повідомлення</string>
     <string name="accessibility_disclosure">Увімкніть службу доступності launchpad у налаштуваннях Вашого пристрою, щоб увімкнути жести подвійного торкання для блокування або кнопки «Домому» для нещодавніх додатків.\n\nЗверніть увагу, що ця служба використовується лише для цих жестів. Наша служба доступності не збирає та не поширює жодних даних.</string>
     <string name="accept">Прийняти</string>
-    <string name="permission">Дозвіл</string>
     <string name="double_tap_lock">Блокування подвійним дотиком</string>
     <string name="home_button_show_recents">Кнопка додому для нещодавніх</string>
     <string name="enable">Включити</string>
@@ -105,7 +102,6 @@
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">Ви користуєтеся своїм телефоном, чи ваш телефон використовує вас?</string>
     <string name="about_olauncher">Про нас launchpad</string>
     <string name="learn_more">Вивчайте більше</string>
-    <string name="screen_time">Час екрану</string>
     <string name="alignment_changed">Вирівнювання змінено ✅</string>
     <string name="home_screen">Головний екран</string>
     <string name="hey">Привіт</string>
@@ -130,9 +126,6 @@
     <string name="text_colour_preview">Ваш головний екран</string>
     <string name="recent_apps">Нещодавні додатки</string>
     <string name="choose_app">Вибрати застосунок…</string>
-    <string name="left_column">Ліва колонка</string>
-    <string name="right_column">Права колонка</string>
-    <string name="recent_apps_permission">Дозвольте доступ до даних про використання, щоб показувати нещодавні додатки</string>
     <string name="scratchpad_line_height">Міжрядковий інтервал блокнота</string>
     <string name="clock_appearance">Вигляд годинника й дати</string>
     <string name="clock">Годинник</string>

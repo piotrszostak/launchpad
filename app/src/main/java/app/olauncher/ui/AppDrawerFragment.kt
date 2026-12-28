@@ -50,12 +50,11 @@ class AppDrawerFragment : BaseFragment() {
     private var flag = Constants.FLAG_LAUNCH_APP
     private var canRename = false
 
-    // Clock/date/screen-time pickers offer Reset when a custom app is set; blank prefs mean the system default
+    // Clock/date pickers offer Reset when a custom app is set; blank prefs mean the system default
     private val canReset by lazy {
         when (flag) {
             Constants.FLAG_SET_CLOCK_APP -> prefs.clockAppPackage
             Constants.FLAG_SET_CALENDAR_APP -> prefs.calendarAppPackage
-            Constants.FLAG_SET_SCREEN_TIME_APP -> prefs.screenTimeAppPackage
             else -> ""
         }.isNotBlank()
     }
@@ -91,7 +90,7 @@ class AppDrawerFragment : BaseFragment() {
     private fun initViews() {
         if (flag == Constants.FLAG_HIDDEN_APPS) {
             binding.search.queryHint = getString(R.string.hidden_apps)
-        } else if (flag in Constants.FLAG_SET_HOME_APP_1..Constants.FLAG_SET_SCREEN_TIME_APP ||
+        } else if (flag in Constants.FLAG_SET_HOME_APP_1..Constants.FLAG_SET_CALENDAR_APP ||
             Constants.homeSlot(flag) != null
         ) {
             binding.search.queryHint = "Please select an app"
@@ -343,13 +342,6 @@ class AppDrawerFragment : BaseFragment() {
                         prefs.calendarAppClassName =
                             ""
                         prefs.calendarAppUser = ""
-                    }
-
-                    Constants.FLAG_SET_SCREEN_TIME_APP -> {
-                        prefs.screenTimeAppPackage = ""
-                        prefs.screenTimeAppClassName =
-                            ""
-                        prefs.screenTimeAppUser = ""
                     }
                 }
                 findNavController().popBackStack()

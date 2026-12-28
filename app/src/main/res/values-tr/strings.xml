@@ -26,7 +26,6 @@
     <string name="notifications">Bildirimler</string>
     <string name="accessibility_disclosure">Kilitlemek için çift dokunma veya son uygulamalar için ana ekran düğmesi hareketlerini etkinleştirmek için lütfen cihazınızın ayarlarında launchpad\'ın erişilebilirlik hizmetini açın.\n\nBu hizmetin yalnızca bu hareketler için kullanıldığını lütfen unutmayın. Erişilebilirlik hizmetimiz herhangi bir veri toplamaz veya paylaşmaz.</string>
     <string name="accept">Kabul et</string>
-    <string name="permission">İzin</string>
     <string name="double_tap_lock">Kilitlemek için iki kez dokunun</string>
     <string name="home_button_show_recents">Ana ekran düğmesi son uygulamalar için</string>
     <string name="enable">Etkinleştir</string>
@@ -82,8 +81,6 @@
         \n\nSeçim her zaman sizindir.</string>
     <string name="digital_wellbeing_message">Belirli uygulamalar için zaman sınırları belirlemek istiyorsanız Android\'in Dijital Denge özelliği bunu yapmanıza yardımcı olacaktır.
         \n\nLütfen telefon ayarlarınızda Dijital Denge\'yi arayın ve etkinleştirin.</string>
-    <string name="app_usage_message">Ana ekranınızda ekran sürenizi göstermek/gizlemek için lütfen uygulama kullanım iznini onaylayın veya reddedin.
-        \n\nNot: Uygulama kullanım verileri toplanmaz. Her şey cihazınızda işlenir.</string>
     <string name="accessibility_service_description">Kilitlemek için çift dokunmayı ve son uygulamaları göstermek için ana ekran düğmesini etkinleştirmek için erişilebilirlik izni gereklidir. launchpad tarafından bu hizmet aracılığıyla elde edilen hiçbir veri cihazınızdan ayrılmayacaktır.</string>
     <string name="open">Linki aç</string>
     <string name="copy">Kopyala</string>
@@ -105,7 +102,6 @@
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">Sen mi telefonunu, kullanıyorsun yoksa telefon mu seni kullanıyor?</string>
     <string name="about_olauncher">launchpad Hakkında</string>
     <string name="learn_more">Daha fazla bilgi</string>
-    <string name="screen_time">Ekran süresi</string>
     <string name="alignment_changed">Hizalama değiştirildi ✅</string>
     <string name="home_screen">Ana ekran</string>
     <string name="hey">Merhaba</string>
@@ -130,9 +126,6 @@
     <string name="text_colour_preview">Ana ekranınız</string>
     <string name="recent_apps">Son uygulamalar</string>
     <string name="choose_app">Uygulama seç…</string>
-    <string name="left_column">Sol sütun</string>
-    <string name="right_column">Sağ sütun</string>
-    <string name="recent_apps_permission">Son uygulamaları göstermek için kullanım erişimine izin verin</string>
     <string name="scratchpad_line_height">Not defteri satır yüksekliği</string>
     <string name="clock_appearance">Saat ve tarih görünümü</string>
     <string name="clock">Saat</string>

@@ -10,9 +10,6 @@
     <string name="text_colour_preview">Your home screen</string>
     <string name="recent_apps">Recent apps</string>
     <string name="choose_app">Choose app…</string>
-    <string name="left_column">Left column</string>
-    <string name="right_column">Right column</string>
-    <string name="recent_apps_permission">Allow usage access to show recent apps</string>
     <string name="scratchpad_line_height">Scratchpad line height</string>
     <string name="settings_app_list">App list</string>
     <string name="settings_clock">Clock and date</string>

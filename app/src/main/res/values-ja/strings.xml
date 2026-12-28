@@ -27,7 +27,6 @@
     <string name="notifications">通知</string>
     <string name="accessibility_disclosure">ダブルタップでロックまたはホームボタンで最近のアプリのジェスチャーを有効にするには、デバイスの設定で launchpad のアクセシビリティ サービスをオンにしてください。\n\nこのサービスはこれらのジェスチャーにのみ使用されます。アクセシビリティ サービスはデータを収集したり共有したりすることはありません。</string>
     <string name="accept">受け入れる</string>
-    <string name="permission">許可</string>
     <string name="double_tap_lock">ダブルタップしてロックします</string>
     <string name="home_button_show_recents">ホームボタンで最近のアプリ</string>
     <string name="enable">有効</string>
@@ -82,8 +81,6 @@
     <string name="keyboard_message">こんにちは、キーボードは launchpad でアプリを見つけて起動する最も速い方法です。もう数日間これをオンにしてから判断していただくようお願いできますか?選択は常にあなた次第です。</string>
     <string name="digital_wellbeing_message">特定のアプリに時間制限を設定したい場合は、Android の Digital Wellbeing 機能を使用すると便利です。
         \n\n携帯電話の設定で Digital Wellbeing を検索し、有効にしてください。</string>
-    <string name="app_usage_message">ホーム画面で画面時間を表示/非表示するには、アプリの使用権限を許可または拒否してください。
-        \n\n注意: アプリの使用データは収集されません。すべての処理はあなたのデバイスで行われます。</string>
     <string name="accessibility_service_description">ダブルタップしてロックおよびホームボタンで最近のアプリを表示するには、アクセシビリティ許可が必要です。このサービスを通じて launchpad が取得したデータは、デバイスから流出することはありません。</string>
     <string name="open">リンクを開く</string>
     <string name="copy">コピー</string>
@@ -101,7 +98,6 @@
     <string name="swipe_left_app_enabled">アプリを左にスワイプ有効化</string>
     <string name="swipe_right_app_enabled">アプリを右にスワイプ有効</string>
     <string name="swipe_left_app_disabled">左にスワイプするとアプリが無効になります</string>
-    <string name="screen_time">スクリーンタイム</string>
     <string name="swipe_right_app_disabled">アプリを右にスワイプすると無効になります</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">あなたは電話を使っていますか、それともあなたの電話があなたを使っていますか？</string>
     <string name="about_olauncher">アバウト launchpad</string>
@@ -130,9 +126,6 @@
     <string name="text_colour_preview">ホーム画面</string>
     <string name="recent_apps">最近使ったアプリ</string>
     <string name="choose_app">アプリを選択…</string>
-    <string name="left_column">左の列</string>
-    <string name="right_column">右の列</string>
-    <string name="recent_apps_permission">最近使ったアプリを表示するには使用状況へのアクセスを許可してください</string>
     <string name="scratchpad_line_height">メモの行の高さ</string>
     <string name="clock_appearance">時計と日付の表示</string>
     <string name="clock">時計</string>

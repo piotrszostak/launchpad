@@ -2,7 +2,6 @@ package app.olauncher.ui
 
 import android.app.admin.DevicePolicyManager
 import android.content.Context
-import android.content.Intent
 import android.content.pm.LauncherApps
 import android.content.res.Configuration
 import android.graphics.Color
@@ -25,7 +24,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.annotation.RequiresApi
 import androidx.appcompat.widget.TooltipCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.os.bundleOf
@@ -44,15 +42,12 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import app.olauncher.MainViewModel
 import app.olauncher.NoteViewModel
-import app.olauncher.PINNED_WITH_RECENTS
 import app.olauncher.R
 import app.olauncher.ScreenEvent
 import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.data.MAX_HOME_APPS
 import app.olauncher.data.Prefs
-import app.olauncher.data.RECENTS_LEFT
-import app.olauncher.data.RECENTS_OFF
 import app.olauncher.databinding.FragmentHomeBinding
 import app.olauncher.helper.ClockAppearance
 import app.olauncher.helper.HOME_ZONE_MAX_PERCENT
@@ -63,9 +58,7 @@ import app.olauncher.helper.MarkdownStyler
 import app.olauncher.helper.NoteHistory
 import app.olauncher.helper.NoteTool
 import app.olauncher.helper.NoteTools
-import app.olauncher.helper.RecentApp
 import app.olauncher.helper.SwipeAction
-import app.olauncher.helper.appUsagePermissionGranted
 import app.olauncher.helper.applyAppLabelStyle
 import app.olauncher.helper.collectWhileStarted
 import app.olauncher.helper.dpToPx
@@ -106,14 +99,11 @@ class HomeFragment :
     private var usingNoteTool = false
     private var undoing = false
     private var syncPollJob: Job? = null
-    private val recentApps get() = viewModel.recentApps.value
-    private val recentsOn get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
-        prefs.recentAppsColumn != RECENTS_OFF
 
     /** Rows per column the grid was last built with. */
     private var arrangedRows = 0
 
-    /** Slots 9-14, absent while recent apps fill the second column. */
+    /** Slots 9-14. */
     private var extraSlots: List<TextView> = emptyList()
     private val slots get() = with(binding) {
         listOf(homeApp1, homeApp2, homeApp3, homeApp4, homeApp5, homeApp6, homeApp7, homeApp8)
@@ -165,19 +155,15 @@ class HomeFragment :
     /** Layout settings: space under the apps, one app column, clock above the note (portrait only). */
     private fun applyHomeLayout() {
         binding.homeAppsLayout.updatePadding(bottom = prefs.homeBottomMargin.dpToPx())
-        // Recent apps fill slots 5-8, so they keep the two columns of four from the layout file.
-        extraSlots = emptyList() // a recreated view must not keep the old binding's slots
-        if (!recentsOn) {
-            extraSlots = (9..MAX_HOME_APPS).map { n ->
-                val slot = layoutInflater.inflate(
-                    R.layout.home_app_slot,
-                    binding.homeAppsGrid,
-                    false
-                )
-                (slot as TextView).apply { tag = "$n" }
-            }
-            arrangeColumns(MAX_HOME_APPS / 2)
+        extraSlots = (9..MAX_HOME_APPS).map { n ->
+            val slot = layoutInflater.inflate(
+                R.layout.home_app_slot,
+                binding.homeAppsGrid,
+                false
+            )
+            (slot as TextView).apply { tag = "$n" }
         }
+        arrangeColumns(MAX_HOME_APPS / 2)
         listOf(binding.homeColumns, binding.dateTimeLayout).forEach {
             it.addOnLayoutChangeListener { _, _, top, _, bottom, _, oldTop, _, oldBottom ->
                 if (bottom - top != oldBottom - oldTop && _binding != null) fitBeforeDraw()
@@ -271,10 +257,7 @@ class HomeFragment :
             changed = true
         }
 
-        val columns = if (recentsOn) 2 else prefs.homeColumns
-        val pinned = prefs.homeAppsNum.coerceAtMost(
-            if (recentsOn) PINNED_WITH_RECENTS else MAX_HOME_APPS
-        )
+        val columns = prefs.homeColumns
         // Same width as in the layout, so measuring leaves the text laid out as it is drawn.
         val width = View.MeasureSpec.makeMeasureSpec(
             binding.homeAppsGrid.width / columns,
@@ -285,7 +268,7 @@ class HomeFragment :
             it.measuredHeight - it.paddingTop - it.paddingBottom
         }
         val grid = fitHomeGrid(
-            apps = if (recentsOn) 2 * PINNED_WITH_RECENTS else pinned,
+            apps = prefs.homeAppsNum.coerceAtMost(MAX_HOME_APPS),
             columns = columns,
             available = zone - used,
             textHeight = textHeight,
@@ -294,16 +277,12 @@ class HomeFragment :
             minPadding = MIN_APP_PADDING_DP.dpToPx()
         )
 
-        if (!recentsOn && grid.perColumn != arrangedRows) {
+        if (grid.perColumn != arrangedRows) {
             arrangeColumns(grid.perColumn)
             changed = true
         }
         slots.forEachIndexed { i, slot ->
-            val visible = when {
-                !recentsOn -> i < grid.visible
-                i < PINNED_WITH_RECENTS -> i < minOf(pinned, grid.perColumn)
-                else -> i - PINNED_WITH_RECENTS < minOf(recentApps.size, grid.perColumn)
-            }
+            val visible = i < grid.visible
             if (slot.isVisible != visible) {
                 slot.isVisible = visible
                 changed = true
@@ -360,16 +339,9 @@ class HomeFragment :
 
             R.id.setDefaultLauncher -> viewModel.send(ScreenEvent.ChooseLauncher)
 
-            R.id.tvScreenTime -> openScreenTimeDigitalWellbeing()
-
             else -> {
                 try { // Launch app
-                    val appLocation = view.tag.toString().toInt()
-                    if (recentsOn && appLocation > 4) {
-                        launchRecentApp(appLocation - 5)
-                    } else {
-                        homeAppClicked(appLocation)
-                    }
+                    homeAppClicked(view.tag.toString().toInt())
                 } catch (e: Exception) {
                     e.printStackTrace()
                 }
@@ -404,8 +376,6 @@ class HomeFragment :
     }
 
     override fun onLongClick(view: View): Boolean {
-        // Recent slots aren't pinnable.
-        if (recentsOn && (view.tag?.toString()?.toIntOrNull() ?: 0) > 4) return true
         if (view in slots) {
             val slot = view.tag.toString().toInt()
             showAppList(
@@ -419,8 +389,6 @@ class HomeFragment :
             R.id.clock -> showAppList(Constants.FLAG_SET_CLOCK_APP)
 
             R.id.date -> showAppList(Constants.FLAG_SET_CALENDAR_APP)
-
-            R.id.tvScreenTime -> showAppList(Constants.FLAG_SET_SCREEN_TIME_APP)
 
             R.id.setDefaultLauncher -> {
                 prefs.hideSetDefaultLauncher = true
@@ -447,19 +415,13 @@ class HomeFragment :
                 binding.setDefaultLauncher.isVisible = !it && !prefs.hideSetDefaultLauncher
             }
         }
-        viewModel.screenTime.filterNotNull().collectWhileStarted(viewLifecycleOwner) {
-            binding.tvScreenTime.text = it
-        }
-        viewModel.recentApps.collectWhileStarted(viewLifecycleOwner) {
-            if (recentsOn) showRecentApps(it)
-        }
         noteViewModel.text.collectWhileStarted(viewLifecycleOwner, ::showNote)
     }
 
     private fun initSwipeTouchListener() {
         val context = requireContext()
         binding.mainLayout.setOnTouchListener(getSwipeGestureListener(context, binding.mainLayout))
-        (slots + listOf(binding.clock, binding.date, binding.tvScreenTime))
+        (slots + listOf(binding.clock, binding.date))
             .forEach { it.setOnTouchListener(getViewSwipeTouchListener(context, it)) }
     }
 
@@ -472,8 +434,6 @@ class HomeFragment :
         binding.date.setOnLongClickListener(this)
         binding.setDefaultLauncher.setOnClickListener(this)
         binding.setDefaultLauncher.setOnLongClickListener(this)
-        binding.tvScreenTime.setOnClickListener(this)
-        binding.tvScreenTime.setOnLongClickListener(this)
 
         // These fire only on d-pad/keyboard events; touch is consumed by ViewSwipeTouchListener
         slots.forEach {
@@ -882,32 +842,13 @@ class HomeFragment :
         binding.date.text = dateText.replace(".,", ",")
     }
 
-    @RequiresApi(Build.VERSION_CODES.Q)
-    private fun populateScreenTime() {
-        if (requireContext().appUsagePermissionGranted().not()) return
-        if (!prefs.screenTimeVisible) {
-            binding.tvScreenTime.visibility = View.GONE
-            return
-        }
-
-        viewModel.getTodaysScreenTime()
-        binding.tvScreenTime.visibility = View.VISIBLE
-    }
-
     private fun populateHomeScreen() {
         populateDateTime()
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            populateScreenTime()
-        }
-
-        val homeAppsNum =
-            prefs.homeAppsNum.coerceAtMost(if (recentsOn) PINNED_WITH_RECENTS else MAX_HOME_APPS)
-        if (recentsOn) populateRecentApps()
         slots.forEach { it.applyAppLabelStyle(prefs, R.dimen.home_app_padding_vertical) }
         fitBeforeDraw() // decides which slots are visible
 
-        slots.take(homeAppsNum).forEachIndexed { i, view ->
+        slots.take(prefs.homeAppsNum).forEachIndexed { i, view ->
             val location = i + 1
             if (!setHomeAppText(
                     view,
@@ -994,40 +935,6 @@ class HomeFragment :
         }
         textView.text = ""
         return false
-    }
-
-    /** Slots 5–8 list recently used apps; "left column" just moves the pinned column to the right. */
-    private fun populateRecentApps() {
-        binding.homeAppsGrid.let { grid ->
-            val pinnedColumn = binding.homeApp1.parent as View
-            val index = if (prefs.recentAppsColumn == RECENTS_LEFT) 1 else 0
-            if (grid.indexOfChild(pinnedColumn) != index) {
-                grid.removeView(pinnedColumn)
-                grid.addView(pinnedColumn, index)
-            }
-        }
-        viewModel.getRecentApps()
-    }
-
-    private fun showRecentApps(apps: List<RecentApp>) {
-        listOf(binding.homeApp5, binding.homeApp6, binding.homeApp7, binding.homeApp8)
-            .forEachIndexed { i, slot ->
-                val recent = apps.getOrNull(i)
-                slot.text = recent?.app?.label
-                slot.alpha = RECENT_APP_ALPHA
-                slot.setLeadingIcon(recent?.icon)
-            }
-        fitBeforeDraw()
-    }
-
-    private fun launchRecentApp(index: Int) {
-        val app = recentApps.getOrNull(index)?.app ?: return
-        launchApp(
-            app.label.toString(),
-            app.componentName.packageName,
-            app.componentName.className,
-            app.user.toString()
-        )
     }
 
     private fun launchAppOrShortcut(
@@ -1228,37 +1135,6 @@ class HomeFragment :
         }
     }
 
-    private fun openScreenTimeDigitalWellbeing() {
-        if (prefs.screenTimeAppPackage.isNotBlank()) {
-            launchApp(
-                "Screen Time",
-                prefs.screenTimeAppPackage,
-                prefs.screenTimeAppClassName,
-                prefs.screenTimeAppUser
-            )
-            return
-        }
-        val intent = Intent()
-        try {
-            intent.setClassName(
-                Constants.DIGITAL_WELLBEING_PACKAGE_NAME,
-                Constants.DIGITAL_WELLBEING_ACTIVITY
-            )
-            startActivity(intent)
-        } catch (e: Exception) {
-            e.printStackTrace()
-            try {
-                intent.setClassName(
-                    Constants.DIGITAL_WELLBEING_SAMSUNG_PACKAGE_NAME,
-                    Constants.DIGITAL_WELLBEING_SAMSUNG_ACTIVITY
-                )
-                startActivity(intent)
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-        }
-    }
-
     private fun showLongPressToast() =
         requireContext().showToast(getString(R.string.long_press_to_select_app))
 
@@ -1364,6 +1240,3 @@ private const val SWIPE_MIN_PX = 100
 
 /** Tightest space above and below an app label; keeps rows tappable. */
 private const val MIN_APP_PADDING_DP = 4
-
-/** Recents read as a quieter column next to the pinned apps. */
-private const val RECENT_APP_ALPHA = 0.6f
