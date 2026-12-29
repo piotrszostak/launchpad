@@ -233,7 +233,13 @@
                     <TextView
                         android:id="@+id/scratchpadSizeValue"
                         style="@style/SettingsSummary"
-                        tools:text="1.0" />
+                        tools:text="100%" />
+
+                    <SeekBar
+                        android:id="@+id/scratchpadSizeBar"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:contentDescription="@string/scratchpad_text_size" />
                 </LinearLayout>
 
                 <LinearLayout style="@style/SettingsRow">
@@ -304,7 +310,30 @@
                     <TextView
                         android:id="@+id/textSizeValue"
                         style="@style/SettingsSummary"
-                        tools:text="1.0" />
+                        tools:text="100%" />
+
+                    <SeekBar
+                        android:id="@+id/textSizeBar"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:contentDescription="@string/text_size" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/SettingsRow">
+
+                    <TextView
+                        style="@style/SettingsTitle"
+                        android:text="@string/app_text_size" />
+
+                    <TextView
+                        android:id="@+id/appTextScaleValue"
+                        style="@style/SettingsSummary" />
+
+                    <SeekBar
+                        android:id="@+id/appTextScaleBar"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:contentDescription="@string/app_text_size" />
                 </LinearLayout>
 
                 <LinearLayout style="@style/SettingsSwitchRow">
@@ -328,17 +357,6 @@
 
                     <TextView
                         android:id="@+id/appSpacingValue"
-                        style="@style/SettingsSummary" />
-                </LinearLayout>
-
-                <LinearLayout style="@style/SettingsRow">
-
-                    <TextView
-                        style="@style/SettingsTitle"
-                        android:text="@string/app_text_size" />
-
-                    <TextView
-                        android:id="@+id/appTextScaleValue"
                         style="@style/SettingsSummary" />
                 </LinearLayout>
             </LinearLayout>

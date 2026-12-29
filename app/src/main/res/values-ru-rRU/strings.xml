@@ -77,7 +77,7 @@
     <string name="not_working"><u>Не работает?</u></string>
     <string name="info">Информация</string>
     <string name="delete">Удалить</string>
-    <string name="text_size">Размер текста</string>
+    <string name="text_size">Размер всего текста</string>
     <string name="enabled">Включено</string>
     <string name="disabled">Выключено</string>
     <string name="please_turn_on_double_tap_to_unlock">Пожалуйста, включите двойное касание для блокировки</string>
@@ -154,7 +154,8 @@
     <string name="backup_failed">Не удалось сохранить файл</string>
     <string name="restore_failed">Не текстовый файл или больше 1 МБ</string>
     <string name="app_spacing">Отступы приложений</string>
-    <string name="app_text_size">Размер текста приложений</string>
+    <string name="app_text_size">Размер названий приложений</string>
+    <string name="percent_out_of_range">Введите число от %1$d до %2$d</string>
     <string name="home_bottom_margin">Отступ под приложениями главного экрана</string>
     <string name="home_columns">Колонки приложений главного экрана</string>
     <string name="date_time_top">Часы сверху</string>

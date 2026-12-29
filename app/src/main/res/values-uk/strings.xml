@@ -77,7 +77,7 @@
     <string name="not_working"><u>Не працює?</u></string>
     <string name="info">Інформація</string>
     <string name="delete">Видалити</string>
-    <string name="text_size">Розмір тексту</string>
+    <string name="text_size">Розмір усього тексту</string>
     <string name="enabled">Включено</string>
     <string name="disabled">Виключено</string>
     <string name="please_turn_on_double_tap_to_unlock">Будь ласка, увімкніть подвійний дотик для блокування</string>
@@ -154,7 +154,8 @@
     <string name="backup_failed">Не вдалося зберегти файл</string>
     <string name="restore_failed">Не текстовий файл або більше 1 МБ</string>
     <string name="app_spacing">Відступи додатків</string>
-    <string name="app_text_size">Розмір тексту додатків</string>
+    <string name="app_text_size">Розмір назв додатків</string>
+    <string name="percent_out_of_range">Введіть число від %1$d до %2$d</string>
     <string name="home_bottom_margin">Відступ під додатками головного екрана</string>
     <string name="home_columns">Колонки додатків головного екрана</string>
     <string name="date_time_top">Годинник угорі</string>

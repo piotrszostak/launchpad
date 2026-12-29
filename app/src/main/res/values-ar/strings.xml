@@ -34,7 +34,7 @@
     <string name="not_working">لا يعمل؟</string>
     <string name="info">معلومات</string>
     <string name="delete">يمسح</string>
-    <string name="text_size">حجم الخط</string>
+    <string name="text_size">حجم النص بالكامل</string>
     <string name="enabled">ممكّن</string>
     <string name="disabled">مُطفأ</string>
     <string name="please_turn_on_double_tap_to_unlock">يرجى تشغيل النقر المزدوج لفتح القفل</string>
@@ -151,7 +151,8 @@
     <string name="backup_failed">تعذّر حفظ الملف</string>
     <string name="restore_failed">ليس ملفًا نصيًا، أو أكبر من 1 ميغابايت</string>
     <string name="app_spacing">تباعد التطبيقات</string>
-    <string name="app_text_size">حجم نص التطبيقات</string>
+    <string name="app_text_size">حجم أسماء التطبيقات</string>
+    <string name="percent_out_of_range">أدخل رقمًا من %1$d إلى %2$d</string>
     <string name="home_bottom_margin">المسافة أسفل تطبيقات الشاشة الرئيسية</string>
     <string name="home_columns">أعمدة تطبيقات الشاشة الرئيسية</string>
     <string name="date_time_top">الساعة في الأعلى</string>

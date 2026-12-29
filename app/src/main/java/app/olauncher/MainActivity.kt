@@ -124,6 +124,7 @@ class MainActivity : AppCompatActivity() {
         isResumed = true
         viewModel.isPrivateSpaceToggling = false
         viewModel.isPickingDocument = false
+        viewModel.isResizingText = false
         // Pick up shortcuts pinned (e.g. PWAs) or removed while we were in the background
         viewModel.getAppList()
     }
@@ -231,7 +232,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun backToHomeScreen() {
-        if (viewModel.isPrivateSpaceToggling || viewModel.isPickingDocument) return
+        if (viewModel.isPrivateSpaceToggling ||
+            viewModel.isPickingDocument ||
+            viewModel.isResizingText
+        ) {
+            return
+        }
         binding.messageLayout.visibility = View.GONE
         if (navController.currentDestination?.id != R.id.mainFragment) {
             navController.popBackStack(R.id.mainFragment, false)

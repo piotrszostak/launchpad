@@ -73,6 +73,8 @@
 - **2026-12-29, launchpad (debug, kod z `416c9fd`) jest domyślnym launcherem na co dzień.** Wybór właściciela: nowa, pusta notatka i tylko skróty z ekranu głównego Scratchpada (8 aplikacji w tej samej kolejności); reszta ustawień Scratchpada nieprzeniesiona. Scratchpad i Olauncher CF na razie zostają; odrzucone: odinstalowanie obu od razu. Założenie: wersja debug, nie wydanie, bo wydanie na stałe właściciel odrzucił wcześniej, a kopia danych działa tylko w debug.
 - **2026-12-29, pasek nad klawiaturą domyślnie włączony.** Wybór właściciela: przy pisaniu notatki paska nie było widać, bo był domyślnie wyłączony, a o przełączniku trudno się dowiedzieć. Zmienia założenie z 2026-12-27. Odrzucone: zostawić wyłączony. Kto zapisał własny wybór przełącznikiem, zachowuje go.
 - **2026-12-29, ikona „Usuń wiersz” na pasku: znak X** (Material Icons `clear`). Wybór właściciela zamiast trzech kresek z małym x. Odrzucone: kosz (podobny do „Wyczyść ✓”), klawisz kasowania (kojarzy się z jedną literą).
+- **2026-12-29, rozmiary tekstu suwakiem co 25% z wpisywaniem dowolnej liczby; „Rozmiar całego tekstu” i „Rozmiar nazw aplikacji” zamiast dwóch podobnych nazw.** Uwaga właściciela: nazwy myliły, a lista rozmiarów była za długa. Odrzucone: długa lista co 0,1.
+  - Założenia: zapisane wartości bez zmian (0,8 to 80%); po zmianie całego tekstu launcher zostaje w ustawieniach (dotąd wracał na ekran główny); okno wpisywania u góry ekranu, bo wyśrodkowane chowało przyciski pod klawiaturą; listy odstępów i wysokości wiersza zostają.
 
 ## 2026-12-29 – aktualizacja z centrali cac44d5 → 6483352
 

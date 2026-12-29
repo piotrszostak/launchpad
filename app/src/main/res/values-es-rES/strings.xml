@@ -77,7 +77,7 @@
     <string name="not_working"><u>¿No funciona?</u></string>
     <string name="info">Información</string>
     <string name="delete">Desinstalar</string>
-    <string name="text_size">Tamaño del texto</string>
+    <string name="text_size">Tamaño de todo el texto</string>
     <string name="enabled">Activado</string>
     <string name="disabled">Desactivado</string>
     <string name="please_turn_on_double_tap_to_unlock">Active el bloqueo con doble toque</string>
@@ -154,7 +154,8 @@
     <string name="backup_failed">No se pudo guardar el archivo</string>
     <string name="restore_failed">No es un archivo de texto o supera 1 MB</string>
     <string name="app_spacing">Espaciado de apps</string>
-    <string name="app_text_size">Tamaño del texto de las apps</string>
+    <string name="app_text_size">Tamaño de los nombres de las apps</string>
+    <string name="percent_out_of_range">Introduce un número del %1$d al %2$d</string>
     <string name="home_bottom_margin">Espacio bajo las apps de inicio</string>
     <string name="home_columns">Columnas de apps de inicio</string>
     <string name="date_time_top">Reloj arriba</string>

@@ -76,7 +76,7 @@
     <string name="not_working"><u>Ne radi?</u></string>
     <string name="info">Informacije</string>
     <string name="delete">Izbriši</string>
-    <string name="text_size">Veličina teksta</string>
+    <string name="text_size">Veličina cijelog teksta</string>
     <string name="enabled">Omogućeno</string>
     <string name="disabled">Onemogućeno</string>
     <string name="please_turn_on_double_tap_to_unlock">Molimo vas da uključite dvostruki dodir za otključavanje</string>
@@ -152,7 +152,8 @@
     <string name="backup_failed">Datoteku nije moguće spremiti</string>
     <string name="restore_failed">Nije tekstualna datoteka ili je veća od 1 MB</string>
     <string name="app_spacing">Razmak aplikacija</string>
-    <string name="app_text_size">Veličina teksta aplikacija</string>
+    <string name="app_text_size">Veličina naziva aplikacija</string>
+    <string name="percent_out_of_range">Unesite broj od %1$d do %2$d</string>
     <string name="home_bottom_margin">Prostor ispod početnih aplikacija</string>
     <string name="home_columns">Stupci početnih aplikacija</string>
     <string name="date_time_top">Sat na vrhu</string>

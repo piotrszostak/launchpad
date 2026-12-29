@@ -141,7 +141,7 @@
     <string name="not_working"><u>Nefunguje to?</u></string>
     <string name="info">Informace</string>
     <string name="delete">Odinstalovat</string>
-    <string name="text_size">Velikost textu</string>
+    <string name="text_size">Velikost veškerého textu</string>
     <string name="scratchpad_text_size">Velikost textu zápisníku</string>
     <string name="enabled">Povoleno</string>
     <string name="disabled">Zakázáno</string>
@@ -177,7 +177,8 @@
     <string name="notification_bar">Panel oznámení</string>
     <string name="private_space">Soukromý prostor</string>
     <string name="app_spacing">Rozestup aplikací</string>
-    <string name="app_text_size">Velikost textu aplikací</string>
+    <string name="app_text_size">Velikost názvů aplikací</string>
+    <string name="percent_out_of_range">Zadejte číslo od %1$d do %2$d</string>
     <string name="home_bottom_margin">Místo pod aplikacemi na ploše</string>
     <string name="home_columns">Sloupce aplikací na ploše</string>
     <string name="date_time_top">Hodiny nahoře</string>

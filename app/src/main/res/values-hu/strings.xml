@@ -78,7 +78,7 @@
     <string name="not_working"><u>Nem működik?</u></string>
     <string name="info">Információ</string>
     <string name="delete">Törlés</string>
-    <string name="text_size">Szövegméret</string>
+    <string name="text_size">A teljes szöveg mérete</string>
     <string name="enabled">Engedélyezve</string>
     <string name="disabled">Letiltva</string>
     <string name="please_turn_on_double_tap_to_unlock">Kérjük, kapcsolja be a dupla koppintást a lezáráshoz</string>
@@ -155,7 +155,8 @@
     <string name="backup_failed">Nem sikerült menteni a fájlt</string>
     <string name="restore_failed">Nem szöveges fájl, vagy nagyobb mint 1 MB</string>
     <string name="app_spacing">Alkalmazások távolsága</string>
-    <string name="app_text_size">Alkalmazások szövegmérete</string>
+    <string name="app_text_size">Alkalmazásnevek mérete</string>
+    <string name="percent_out_of_range">Adjon meg egy számot %1$d és %2$d között</string>
     <string name="home_bottom_margin">Hely a kezdőképernyő alkalmazásai alatt</string>
     <string name="home_columns">Kezdőképernyő-alkalmazások oszlopai</string>
     <string name="date_time_top">Óra felül</string>

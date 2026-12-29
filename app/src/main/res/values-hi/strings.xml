@@ -141,7 +141,7 @@
     <string name="not_working"><u>काम नहीं कर रहा?</u></string>
     <string name="info">जानकारी</string>
     <string name="delete">अनइंस्टॉल करें</string>
-    <string name="text_size">टेक्स्ट का आकार</string>
+    <string name="text_size">पूरे टेक्स्ट का आकार</string>
     <string name="scratchpad_text_size">नोटपैड टेक्स्ट का आकार</string>
     <string name="enabled">चालू है</string>
     <string name="disabled">बंद है</string>
@@ -177,7 +177,8 @@
     <string name="notification_bar">नोटिफिकेशन बार</string>
     <string name="private_space">प्राइवेट स्पेस</string>
     <string name="app_spacing">ऐप के बीच अंतर</string>
-    <string name="app_text_size">ऐप टेक्स्ट का आकार</string>
+    <string name="app_text_size">ऐप के नामों का आकार</string>
+    <string name="percent_out_of_range">%1$d से %2$d तक की संख्या डालें</string>
     <string name="home_bottom_margin">होम ऐप के नीचे जगह</string>
     <string name="home_columns">होम ऐप के कॉलम</string>
     <string name="date_time_top">घड़ी ऊपर</string>

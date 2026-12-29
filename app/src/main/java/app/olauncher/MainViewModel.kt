@@ -58,6 +58,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     // Suppress backToHomeScreen while the sync folder picker (a separate task) is in front
     var isPickingDocument = false
 
+    /** The screen is rebuilt in the new text size: stay in the settings instead of going home. */
+    var isResizingText = false
+
     // Each event is handled once; those sent while the activity is away wait for it
     private val _events = Channel<ScreenEvent>(Channel.UNLIMITED)
     val events = _events.receiveAsFlow()

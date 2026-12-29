@@ -72,7 +72,7 @@
     <string name="not_working"><u>לא עובד?</u></string>
     <string name="info">מידע</string>
     <string name="delete">מחיקה</string>
-    <string name="text_size">גודל הטקסט</string>
+    <string name="text_size">גודל כל הטקסט</string>
     <string name="enabled">מופעל</string>
     <string name="disabled">מושבת</string>
     <string name="please_turn_on_double_tap_to_unlock">נא להפעיל את מחוות ההקשה הכפולה בשביל לצורך הנעילה</string>
@@ -150,7 +150,8 @@
     <string name="backup_failed">לא ניתן לשמור את הקובץ</string>
     <string name="restore_failed">זה לא קובץ טקסט, או שהוא גדול מ-1 MB</string>
     <string name="app_spacing">ריווח בין אפליקציות</string>
-    <string name="app_text_size">גודל טקסט האפליקציות</string>
+    <string name="app_text_size">גודל שמות האפליקציות</string>
+    <string name="percent_out_of_range">יש להזין מספר מ-%1$d עד %2$d</string>
     <string name="home_bottom_margin">רווח מתחת לאפליקציות מסך הבית</string>
     <string name="home_columns">עמודות של אפליקציות מסך הבית</string>
     <string name="date_time_top">שעון למעלה</string>

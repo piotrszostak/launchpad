@@ -138,7 +138,7 @@
     <string name="not_working"><u>작동하지 않나요?</u></string>
     <string name="info">정보</string>
     <string name="delete">제거</string>
-    <string name="text_size">텍스트 크기</string>
+    <string name="text_size">전체 텍스트 크기</string>
     <string name="scratchpad_text_size">메모장 글자 크기</string>
     <string name="enabled">활성</string>
     <string name="disabled">비활성</string>
@@ -174,7 +174,8 @@
     <string name="notification_bar">알림 표시줄</string>
     <string name="private_space">개인 공간</string>
     <string name="app_spacing">앱 간격</string>
-    <string name="app_text_size">앱 글자 크기</string>
+    <string name="app_text_size">앱 이름 크기</string>
+    <string name="percent_out_of_range">%1$d~%2$d 사이의 숫자를 입력하세요</string>
     <string name="home_bottom_margin">홈 앱 아래 여백</string>
     <string name="home_columns">홈 앱 열 수</string>
     <string name="date_time_top">시계를 위쪽에</string>

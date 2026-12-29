@@ -140,7 +140,7 @@
     <string name="not_working"><u>Eikö toimi?</u></string>
     <string name="info">Tiedot</string>
     <string name="delete">Poista asennus</string>
-    <string name="text_size">Tekstin koko</string>
+    <string name="text_size">Kaiken tekstin koko</string>
     <string name="scratchpad_text_size">Muistion tekstikoko</string>
     <string name="enabled">Käytössä</string>
     <string name="disabled">Ei käytössä</string>
@@ -176,7 +176,8 @@
     <string name="notification_bar">Ilmoituspalkki</string>
     <string name="private_space">Yksityinen tila</string>
     <string name="app_spacing">Sovellusten väli</string>
-    <string name="app_text_size">Sovellusten tekstikoko</string>
+    <string name="app_text_size">Sovellusten nimien koko</string>
+    <string name="percent_out_of_range">Anna luku väliltä %1$d–%2$d</string>
     <string name="home_bottom_margin">Tila aloitusnäytön sovellusten alla</string>
     <string name="home_columns">Aloitusnäytön sovellusten sarakkeet</string>
     <string name="date_time_top">Kello ylhäällä</string>

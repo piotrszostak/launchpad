@@ -15,6 +15,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
 import android.widget.SeekBar
+import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.net.toUri
@@ -48,9 +49,13 @@ import app.olauncher.helper.isAccessServiceEnabled
 import app.olauncher.helper.isTablet
 import app.olauncher.helper.openAppInfo
 import app.olauncher.helper.openUrl
+import app.olauncher.helper.percentStep
+import app.olauncher.helper.percentSteps
 import app.olauncher.helper.rateApp
+import app.olauncher.helper.scalePercent
 import app.olauncher.helper.shareApp
 import app.olauncher.helper.showToast
+import app.olauncher.helper.stepPercent
 import app.olauncher.helper.syncFolderName
 import app.olauncher.listener.DeviceAdmin
 import java.util.Date
@@ -117,7 +122,7 @@ class SettingsFragment :
         populateTextColour()
         binding.appIcons.isChecked = prefs.showAppIcons
         populateLockSettings()
-        populateTextSize()
+        initTextSizes()
         populateScratchpadSize()
         populateLayoutSettings()
         populateAlignment()
@@ -307,15 +312,6 @@ class SettingsFragment :
                 prefs.dateTimeVisibility
             ) { toggleDateTime(it) }
 
-            R.id.textSizeValue -> pick(
-                R.string.text_size,
-                scales(if (isTablet(requireContext())) 2.0f else 1.5f),
-                prefs.textSizeScale
-            ) {
-                prefs.textSizeScale = it
-                requireActivity().recreate()
-            }
-
             R.id.clockAppearance -> findNavController().navigate(
                 R.id.action_settingsFragment_to_clockAppearanceFragment
             )
@@ -323,16 +319,6 @@ class SettingsFragment :
             R.id.toolbarButtons -> findNavController().navigate(
                 R.id.action_settingsFragment_to_noteToolsFragment
             )
-
-            // Applied when the home view is rebuilt on return, so no activity recreate needed.
-            R.id.scratchpadSizeValue -> pick(
-                R.string.scratchpad_text_size,
-                bigScales(),
-                prefs.scratchpadTextScale
-            ) {
-                prefs.scratchpadTextScale = it
-                populateScratchpadSize()
-            }
 
             R.id.scratchpadLineSpacing -> pick(
                 R.string.scratchpad_line_height,
@@ -351,16 +337,6 @@ class SettingsFragment :
 
             R.id.appSpacingValue -> pick(R.string.app_spacing, scales(2.0f), prefs.appSpacing) {
                 prefs.appSpacing =
-                    it
-                populateLayoutSettings()
-            }
-
-            R.id.appTextScaleValue -> pick(
-                R.string.app_text_size,
-                bigScales(),
-                prefs.appTextScale
-            ) {
-                prefs.appTextScale =
                     it
                 populateLayoutSettings()
             }
@@ -465,9 +441,9 @@ class SettingsFragment :
             binding.scratchpadAccent, binding.formatToolbarToggle,
             binding.toggleLock, binding.alignment, binding.statusBar,
             binding.dateTime, binding.swipeLeftApp, binding.swipeRightApp, binding.swipeDownAction,
-            binding.textSizeValue, binding.scratchpadSizeValue, binding.scratchpadLineSpacing,
+            binding.scratchpadLineSpacing,
             binding.textColour, binding.appIcons, binding.appSpacingValue,
-            binding.appTextScaleValue, binding.homeBottomMarginValue,
+            binding.homeBottomMarginValue,
             binding.homeColumnsValue, binding.dateTimeTop, binding.syncFolder
         ).forEach { v -> (v.parent as View).setOnClickListener { onClick(v) } }
         listOf(
@@ -606,9 +582,12 @@ class SettingsFragment :
         )
     }
 
+    // Through decorView: a rebuilt screen gets here before its window has one, and asking the window crashes.
     private fun showStatusBar() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            requireActivity().window.insetsController?.show(WindowInsets.Type.statusBars())
+            requireActivity().window.decorView.windowInsetsController?.show(
+                WindowInsets.Type.statusBars()
+            )
         } else {
             @Suppress("DEPRECATION", "InlinedApi")
             requireActivity().window.decorView.apply {
@@ -620,7 +599,9 @@ class SettingsFragment :
 
     private fun hideStatusBar() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            requireActivity().window.insetsController?.hide(WindowInsets.Type.statusBars())
+            requireActivity().window.decorView.windowInsetsController?.hide(
+                WindowInsets.Type.statusBars()
+            )
         } else {
             @Suppress("DEPRECATION")
             requireActivity().window.decorView.apply {
@@ -706,13 +687,8 @@ class SettingsFragment :
             it / 10f
     }
 
-    /** [scales] to 2.0, then coarse steps up to 5× for low-vision use. */
-    private fun bigScales() =
-        scales(2.0f) + listOf(2.5f, 3f, 4f, 5f).map { String.format("%.1f", it) to it }
-
     private fun populateLayoutSettings() {
         binding.appSpacingValue.text = String.format("%.1f", prefs.appSpacing)
-        binding.appTextScaleValue.text = String.format("%.1f", prefs.appTextScale)
         binding.homeBottomMarginValue.text = "${prefs.homeBottomMargin} dp"
         binding.homeZoneValue.text = prefs.homeZonePercent.let {
             if (it == 0) getString(R.string.home_zone_auto) else "$it%"
@@ -732,14 +708,87 @@ class SettingsFragment :
     }
 
     private fun populateScratchpadSize() {
-        val formatted = String.format("%.1f", prefs.scratchpadTextScale)
-        binding.scratchpadSizeValue.text = formatted
         binding.scratchpadLineSpacing.text = String.format("%.1f", prefs.scratchpadLineSpacing)
     }
 
-    private fun populateTextSize() {
-        val formatted = String.format("%.1f", prefs.textSizeScale)
-        binding.textSizeValue.text = formatted
+    private fun initTextSizes() {
+        bindTextSize(
+            binding.textSizeValue,
+            binding.textSizeBar,
+            R.string.text_size,
+            50..if (isTablet(requireContext())) 200 else 150,
+            prefs.textSizeScale
+        ) {
+            prefs.textSizeScale = it
+            viewModel.isResizingText = true
+            requireActivity().recreate()
+        }
+        // These two apply when the home view is rebuilt on return, so no activity recreate needed.
+        bindTextSize(
+            binding.appTextScaleValue,
+            binding.appTextScaleBar,
+            R.string.app_text_size,
+            50..500,
+            prefs.appTextScale
+        ) { prefs.appTextScale = it }
+        bindTextSize(
+            binding.scratchpadSizeValue,
+            binding.scratchpadSizeBar,
+            R.string.scratchpad_text_size,
+            50..500,
+            prefs.scratchpadTextScale
+        ) { prefs.scratchpadTextScale = it }
+    }
+
+    /** A slider in coarse steps; tapping the row types an exact percent. */
+    private fun bindTextSize(
+        value: TextView,
+        bar: SeekBar,
+        title: Int,
+        range: IntRange,
+        scale: Float,
+        save: (Float) -> Unit
+    ) {
+        var percent = scalePercent(scale)
+        fun commit(picked: Int) {
+            value.text = "$picked%"
+            if (picked == percent) return
+            percent = picked
+            save(picked / 100f)
+        }
+        // A rebuilt screen would otherwise get the old bar position back over the saved size.
+        bar.isSaveEnabled = false
+        value.text = "$percent%"
+        bar.max = percentSteps(range)
+        bar.progress = percentStep(percent, range)
+        bar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            private var dragging = false
+            private var moved = false
+
+            override fun onProgressChanged(bar: SeekBar, step: Int, fromUser: Boolean) {
+                if (!fromUser) return
+                val picked = stepPercent(step, range)
+                // Keys and screen readers move the bar without a drag, so nothing would save it later.
+                if (!dragging) return commit(picked)
+                moved = true
+                value.text = "$picked%"
+            }
+            override fun onStartTrackingTouch(bar: SeekBar) {
+                dragging = true
+                moved = false
+            }
+            override fun onStopTrackingTouch(bar: SeekBar) {
+                dragging = false
+                // An untouched bar keeps a typed size that falls between two steps.
+                if (moved) commit(stepPercent(bar.progress, range))
+            }
+        })
+        (value.parent as View).setOnClickListener {
+            showPercentInput(getString(title), percent, range) {
+                bar.progress = percentStep(it, range)
+                commit(it)
+            }
+        }
     }
 
     private fun populateScratchpadOptions() {
