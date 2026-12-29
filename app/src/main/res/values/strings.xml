@@ -146,4 +146,6 @@
     <string name="restricted_settings_hint">If the switch is greyed out (Android 13+): open App info → ⋮ → Allow restricted settings, then try again.</string>
     <string name="home_zone_height">Clock and apps height</string>
     <string name="home_zone_auto">Automatic</string>
+    <string name="swipe_default_camera">Camera</string>
+    <string name="swipe_default_phone">Phone</string>
 </resources>

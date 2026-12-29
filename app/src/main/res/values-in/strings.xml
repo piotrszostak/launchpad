@@ -189,4 +189,6 @@
     <string name="settings_app_list">Daftar aplikasi</string>
     <string name="settings_clock">Jam dan tanggal</string>
     <string name="settings_backup">Cadangan dan sinkronisasi</string>
+    <string name="swipe_default_camera">Kamera</string>
+    <string name="swipe_default_phone">Telepon</string>
 </resources><!-- Indonesian -->

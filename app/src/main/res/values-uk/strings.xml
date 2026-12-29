@@ -191,4 +191,6 @@
     <string name="settings_app_list">Список додатків</string>
     <string name="settings_clock">Годинник і дата</string>
     <string name="settings_backup">Копія та синхронізація</string>
+    <string name="swipe_default_camera">Камера</string>
+    <string name="swipe_default_phone">Телефон</string>
 </resources><!-- Ukrainian -->

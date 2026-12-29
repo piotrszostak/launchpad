@@ -188,4 +188,6 @@
     <string name="settings_app_list">Sovelluslista</string>
     <string name="settings_clock">Kello ja päivämäärä</string>
     <string name="settings_backup">Varmuuskopiointi ja synkronointi</string>
+    <string name="swipe_default_camera">Kamera</string>
+    <string name="swipe_default_phone">Puhelin</string>
 </resources>

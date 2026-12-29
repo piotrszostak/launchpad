@@ -186,4 +186,6 @@
     <string name="settings_app_list">앱 목록</string>
     <string name="settings_clock">시계 및 날짜</string>
     <string name="settings_backup">백업 및 동기화</string>
+    <string name="swipe_default_camera">카메라</string>
+    <string name="swipe_default_phone">전화</string>
 </resources>

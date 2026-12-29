@@ -190,4 +190,6 @@
     <string name="settings_app_list">Lista aplikacji</string>
     <string name="settings_clock">Zegar i data</string>
     <string name="settings_backup">Kopia i synchronizacja</string>
+    <string name="swipe_default_camera">Aparat</string>
+    <string name="swipe_default_phone">Telefon</string>
 </resources><!-- Polish -->

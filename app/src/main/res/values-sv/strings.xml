@@ -189,4 +189,6 @@
     <string name="settings_app_list">Applista</string>
     <string name="settings_clock">Klocka och datum</string>
     <string name="settings_backup">Säkerhetskopia och synk</string>
+    <string name="swipe_default_camera">Kamera</string>
+    <string name="swipe_default_phone">Telefon</string>
 </resources><!-- Swedish -->

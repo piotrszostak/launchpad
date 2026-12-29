@@ -189,4 +189,6 @@
     <string name="settings_app_list">รายการแอป</string>
     <string name="settings_clock">นาฬิกาและวันที่</string>
     <string name="settings_backup">การสำรองข้อมูลและซิงค์</string>
+    <string name="swipe_default_camera">กล้อง</string>
+    <string name="swipe_default_phone">โทรศัพท์</string>
 </resources>

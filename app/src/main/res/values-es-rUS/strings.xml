@@ -189,4 +189,6 @@
     <string name="settings_app_list">Cajón de apps</string>
     <string name="settings_clock">Reloj y fecha</string>
     <string name="settings_backup">Respaldo y sincronización</string>
+    <string name="swipe_default_camera">Cámara</string>
+    <string name="swipe_default_phone">Teléfono</string>
 </resources><!-- Spanish -->

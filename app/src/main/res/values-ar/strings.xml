@@ -188,4 +188,6 @@
     <string name="settings_app_list">قائمة التطبيقات</string>
     <string name="settings_clock">الساعة والتاريخ</string>
     <string name="settings_backup">النسخ الاحتياطي والمزامنة</string>
+    <string name="swipe_default_camera">الكاميرا</string>
+    <string name="swipe_default_phone">الهاتف</string>
 </resources>

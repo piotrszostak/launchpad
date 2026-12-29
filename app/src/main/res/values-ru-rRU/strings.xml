@@ -191,4 +191,6 @@
     <string name="settings_app_list">Список приложений</string>
     <string name="settings_clock">Часы и дата</string>
     <string name="settings_backup">Копия и синхронизация</string>
+    <string name="swipe_default_camera">Камера</string>
+    <string name="swipe_default_phone">Телефон</string>
 </resources><!-- Russian -->

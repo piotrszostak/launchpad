@@ -187,4 +187,6 @@
     <string name="settings_app_list">רשימת האפליקציות</string>
     <string name="settings_clock">שעון ותאריך</string>
     <string name="settings_backup">גיבוי וסנכרון</string>
+    <string name="swipe_default_camera">מצלמה</string>
+    <string name="swipe_default_phone">טלפון</string>
 </resources>

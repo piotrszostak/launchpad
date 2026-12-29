@@ -191,4 +191,6 @@
     <string name="settings_app_list">App-Liste</string>
     <string name="settings_clock">Uhr und Datum</string>
     <string name="settings_backup">Sicherung und Sync</string>
+    <string name="swipe_default_camera">Kamera</string>
+    <string name="swipe_default_phone">Telefon</string>
 </resources>

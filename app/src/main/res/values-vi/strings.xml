@@ -189,4 +189,6 @@
     <string name="settings_app_list">Danh sách ứng dụng</string>
     <string name="settings_clock">Đồng hồ và ngày</string>
     <string name="settings_backup">Sao lưu và đồng bộ</string>
+    <string name="swipe_default_camera">Máy ảnh</string>
+    <string name="swipe_default_phone">Điện thoại</string>
 </resources>

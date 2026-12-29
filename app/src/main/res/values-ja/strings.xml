@@ -191,4 +191,6 @@
     <string name="settings_app_list">アプリ一覧</string>
     <string name="settings_clock">時計と日付</string>
     <string name="settings_backup">バックアップと同期</string>
+    <string name="swipe_default_camera">カメラ</string>
+    <string name="swipe_default_phone">電話</string>
 </resources> <!-- Japanese -->

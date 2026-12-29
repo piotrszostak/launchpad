@@ -189,4 +189,6 @@
     <string name="settings_app_list">Seznam aplikací</string>
     <string name="settings_clock">Hodiny a datum</string>
     <string name="settings_backup">Záloha a synchronizace</string>
+    <string name="swipe_default_camera">Fotoaparát</string>
+    <string name="swipe_default_phone">Telefon</string>
 </resources>

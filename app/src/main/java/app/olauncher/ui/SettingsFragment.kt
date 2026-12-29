@@ -806,9 +806,17 @@ class SettingsFragment :
 
     private fun populateSwipeApps() {
         val recents = getString(R.string.recent_apps)
-        binding.swipeLeftApp.text = if (prefs.swipeLeftRecents) recents else prefs.appNameSwipeLeft
-        binding.swipeRightApp.text =
-            if (prefs.swipeRightRecents) recents else prefs.appNameSwipeRight
+        // Until an app is chosen the saved names are English defaults.
+        binding.swipeLeftApp.text = when {
+            prefs.swipeLeftRecents -> recents
+            prefs.appPackageSwipeLeft.isEmpty() -> getString(R.string.swipe_default_camera)
+            else -> prefs.appNameSwipeLeft
+        }
+        binding.swipeRightApp.text = when {
+            prefs.swipeRightRecents -> recents
+            prefs.appPackageSwipeRight.isEmpty() -> getString(R.string.swipe_default_phone)
+            else -> prefs.appNameSwipeRight
+        }
         binding.swipeLeftApp.alpha = if (prefs.swipeLeftEnabled) 1f else 0.5f
         binding.swipeRightApp.alpha = if (prefs.swipeRightEnabled) 1f else 0.5f
     }

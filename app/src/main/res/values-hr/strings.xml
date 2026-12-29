@@ -189,4 +189,6 @@
     <string name="settings_app_list">Popis aplikacija</string>
     <string name="settings_clock">Sat i datum</string>
     <string name="settings_backup">Sigurnosna kopija i sinkronizacija</string>
+    <string name="swipe_default_camera">Kamera</string>
+    <string name="swipe_default_phone">Telefon</string>
 </resources><!-- Croatian -->

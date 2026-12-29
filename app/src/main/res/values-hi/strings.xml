@@ -189,4 +189,6 @@
     <string name="settings_app_list">ऐप सूची</string>
     <string name="settings_clock">घड़ी और तारीख</string>
     <string name="settings_backup">बैकअप और सिंक</string>
+    <string name="swipe_default_camera">कैमरा</string>
+    <string name="swipe_default_phone">फ़ोन</string>
 </resources>

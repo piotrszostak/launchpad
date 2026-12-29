@@ -190,4 +190,6 @@
     <string name="settings_app_list">Liste d\'applis</string>
     <string name="settings_clock">Horloge et date</string>
     <string name="settings_backup">Sauvegarde et synchro</string>
+    <string name="swipe_default_camera">Appareil photo</string>
+    <string name="swipe_default_phone">Téléphone</string>
 </resources><!-- French -->

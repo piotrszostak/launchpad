@@ -191,4 +191,6 @@
     <string name="settings_app_list">Elenco app</string>
     <string name="settings_clock">Orologio e data</string>
     <string name="settings_backup">Backup e sincronizzazione</string>
+    <string name="swipe_default_camera">Fotocamera</string>
+    <string name="swipe_default_phone">Telefono</string>
 </resources><!-- Italian -->

@@ -93,7 +93,7 @@ class AppDrawerFragment : BaseFragment() {
         } else if (flag in Constants.FLAG_SET_HOME_APP_1..Constants.FLAG_SET_CALENDAR_APP ||
             Constants.homeSlot(flag) != null
         ) {
-            binding.search.queryHint = "Please select an app"
+            binding.search.queryHint = getString(R.string.choose_app)
         }
         if (canReset) {
             binding.appRename.setText(R.string.reset)

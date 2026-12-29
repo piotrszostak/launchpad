@@ -189,4 +189,6 @@
     <string name="settings_app_list">Lista de aplicații</string>
     <string name="settings_clock">Ceas și dată</string>
     <string name="settings_backup">Backup și sincronizare</string>
+    <string name="swipe_default_camera">Cameră foto</string>
+    <string name="swipe_default_phone">Telefon</string>
 </resources>

@@ -189,4 +189,6 @@
     <string name="settings_app_list">Λίστα εφαρμογών</string>
     <string name="settings_clock">Ρολόι και ημερομηνία</string>
     <string name="settings_backup">Αντίγραφα ασφαλείας και συγχρονισμός</string>
+    <string name="swipe_default_camera">Κάμερα</string>
+    <string name="swipe_default_phone">Τηλέφωνο</string>
 </resources>

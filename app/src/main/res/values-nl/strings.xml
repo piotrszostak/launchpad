@@ -191,4 +191,6 @@
     <string name="settings_app_list">App-lijst</string>
     <string name="settings_clock">Klok en datum</string>
     <string name="settings_backup">Back-up en synchronisatie</string>
+    <string name="swipe_default_camera">Camera</string>
+    <string name="swipe_default_phone">Telefoon</string>
 </resources><!-- Dutch -->

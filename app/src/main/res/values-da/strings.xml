@@ -188,4 +188,6 @@
     <string name="settings_app_list">Appliste</string>
     <string name="settings_clock">Ur og dato</string>
     <string name="settings_backup">Sikkerhedskopi og synkronisering</string>
+    <string name="swipe_default_camera">Kamera</string>
+    <string name="swipe_default_phone">Telefon</string>
 </resources>

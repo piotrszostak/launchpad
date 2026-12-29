@@ -192,4 +192,6 @@
     <string name="settings_app_list">Alkalmazáslista</string>
     <string name="settings_clock">Óra és dátum</string>
     <string name="settings_backup">Biztonsági mentés és szinkronizálás</string>
+    <string name="swipe_default_camera">Kamera</string>
+    <string name="swipe_default_phone">Telefon</string>
 </resources><!-- Hungarian -->

@@ -191,4 +191,6 @@
     <string name="settings_app_list">Gaveta de apps</string>
     <string name="settings_clock">Relógio e data</string>
     <string name="settings_backup">Backup e sincronização</string>
+    <string name="swipe_default_camera">Câmera</string>
+    <string name="swipe_default_phone">Telefone</string>
 </resources><!-- Portuguese -->

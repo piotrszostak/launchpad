@@ -191,4 +191,6 @@
     <string name="settings_app_list">Uygulama listesi</string>
     <string name="settings_clock">Saat ve tarih</string>
     <string name="settings_backup">Yedekleme ve senkronizasyon</string>
+    <string name="swipe_default_camera">Kamera</string>
+    <string name="swipe_default_phone">Telefon</string>
 </resources><!-- Turkish -->
