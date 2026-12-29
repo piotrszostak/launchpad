@@ -793,8 +793,12 @@ class HomeFragment :
         }
         pad.letterSpacing = if (small) 0.02f else 0f
         pad.setLineSpacing(0f, prefs.scratchpadLineSpacing)
-        // Halo scales with the glyphs (3px at the default 17sp on xxhdpi) instead of a fixed blur.
-        pad.setShadowLayer(pad.textSize * 0.06f, 0f, 0f, pad.shadowColor)
+        // Halo scales with the glyphs. Strong, so the note stays readable on a wallpaper close to its
+        // own colour: dark around light text, light around a dark colour chosen by the user.
+        val darkText = prefs.homeTextColor.let {
+            it != 0 && ColorUtils.calculateLuminance(it) < 0.5
+        }
+        pad.setShadowLayer(pad.textSize * 0.12f, 0f, 0f, if (darkText) Color.WHITE else Color.BLACK)
     }
 
     private fun styleScratchpadMarkdown(editable: Editable) {
