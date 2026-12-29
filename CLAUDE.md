@@ -120,6 +120,8 @@ Release ma inny identyfikator niż debug, więc instaluje się obok, z własnymi
 - W trakcie pracy dodawaj `--offline` do `narzedzia/gradle.sh`: bez tego Gradle czeka na listę pakietów SDK z sieci.
 - Stare uwagi ktlinta w `app/ktlint-baseline.xml` są zapisane po numerach linii. Linie dodane w środku `Prefs.kt` potrafią je „obudzić”; nowe ustawienia dopisuj na końcu klasy `Prefs` zamiast odświeżać stan wyjściowy. Gdy trzeba usunąć linie ze środka: wygeneruj stan wyjściowy od nowa do osobnego pliku (`ktlint --baseline=<nowy plik>`), porównaj liczbę uwag na plik i regułę ze starym i podmień tylko, gdy żadna nie przybyła.
 - Nowy napis musi mieć tłumaczenie we wszystkich `values-*`, inaczej lint zatrzyma commit („is not translated in…”).
+- Część ekranów ma też układ w `layout-land`. Klasę widoku zmieniaj w obu plikach: przy różnych klasach powiązanie układu daje zwykłe `View` i kompilacja pada z „Unresolved reference”.
+- Test uruchamiający `MainActivity` musi mieć regułę `FreshViewModels`: androidx trzyma obiekt aplikacji z pierwszego testu i bez niej ekran pracuje na cudzych danych, a wynik zależy od kolejności testów.
 - Smoke z „nie widać mainLayout”: najpierw sprawdź `package` w `.kopie/smoke/start.xml`. Przychodzące połączenie zasłania launcher; wtedy nie ruszaj telefonu do końca rozmowy.
 - Pamięć porównuj z drugiego odczytu `dumpsys meminfo` (4 s po pierwszym): pierwszy po starcie dolicza ok. 100 tys. kB pamięci systemu.
 - „Panel podglądu” w zasadach niżej oznacza tu telefon przez adb (zrzut `screencap` i `uiautomator dump`).

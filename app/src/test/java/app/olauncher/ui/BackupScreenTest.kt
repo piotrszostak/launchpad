@@ -34,6 +34,9 @@ import org.robolectric.shadows.ShadowToast
 @Config(sdk = [35])
 class BackupScreenTest {
     @get:Rule
+    val freshViewModels = FreshViewModels()
+
+    @get:Rule
     val folder = TemporaryFolder()
 
     private val prefs by lazy { Prefs(RuntimeEnvironment.getApplication()) }
