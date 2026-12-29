@@ -154,7 +154,11 @@ class HomeFragment :
 
     /** Layout settings: space under the apps, one app column, clock above the note (portrait only). */
     private fun applyHomeLayout() {
-        binding.homeAppsLayout.updatePadding(bottom = prefs.homeBottomMargin.dpToPx())
+        applyBottomSpace(navigationBar = 0)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.homeAppsLayout) { _, insets ->
+            applyBottomSpace(insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom)
+            insets
+        }
         extraSlots = (9..MAX_HOME_APPS).map { n ->
             val slot = layoutInflater.inflate(
                 R.layout.home_app_slot,
@@ -186,6 +190,24 @@ class HomeFragment :
             binding.date.updatePadding(bottom = 0)
             binding.scratchpad.updatePadding(top = 4.dpToPx())
         }
+    }
+
+    /** The user's space under the apps, but never so little that the navigation bar covers a hint. */
+    private fun applyBottomSpace(navigationBar: Int) {
+        val chosen = prefs.homeBottomMargin.dpToPx()
+        val hint = binding.firstRunTips.isVisible || binding.setDefaultLauncher.isVisible
+        val space = if (hint) chosen.coerceAtLeast(navigationBar) else chosen
+        if (binding.homeAppsLayout.paddingBottom == space) return
+        binding.homeAppsLayout.updatePadding(bottom = space)
+        fitBeforeDraw()
+    }
+
+    private fun showHint(hint: View, show: Boolean) {
+        if (hint.isVisible == show) return
+        hint.isVisible = show
+        // The hint takes room from the apps, also when the zone itself keeps its height.
+        fitBeforeDraw()
+        ViewCompat.requestApplyInsets(binding.homeAppsLayout)
     }
 
     /** Rebuilds the grid as columns filled top to bottom, [perColumn] apps in all but the last. */
@@ -392,7 +414,7 @@ class HomeFragment :
 
             R.id.setDefaultLauncher -> {
                 prefs.hideSetDefaultLauncher = true
-                binding.setDefaultLauncher.visibility = View.GONE
+                showHint(binding.setDefaultLauncher, false)
                 if (viewModel.isOlauncherDefault.value != true) {
                     requireContext().showToast(R.string.set_as_default_launcher)
                     findNavController().navigate(R.id.action_mainFragment_to_settingsFragment)
@@ -403,16 +425,11 @@ class HomeFragment :
     }
 
     private fun initObservers() {
-        if (prefs.firstSettingsOpen) {
-            binding.firstRunTips.visibility = View.VISIBLE
-            binding.setDefaultLauncher.visibility = View.GONE
-        } else {
-            binding.firstRunTips.visibility = View.GONE
-        }
+        showHint(binding.firstRunTips, prefs.firstSettingsOpen)
 
         viewModel.isOlauncherDefault.filterNotNull().collectWhileStarted(viewLifecycleOwner) {
             if (!binding.firstRunTips.isVisible) {
-                binding.setDefaultLauncher.isVisible = !it && !prefs.hideSetDefaultLauncher
+                showHint(binding.setDefaultLauncher, !it && !prefs.hideSetDefaultLauncher)
             }
         }
         noteViewModel.text.collectWhileStarted(viewLifecycleOwner, ::showNote)

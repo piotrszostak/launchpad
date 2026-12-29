@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?><!-- Polish -->
 <resources>
     <string name="app">Aplikacja</string>
-    <string name="set_as_default_launcher">Ustaw jako domyślny program uruchamiający</string>
-    <string name="set_as_default_launcher_u"><u>Ustaw jako domyślny program uruchamiający</u></string>
+    <string name="set_as_default_launcher">Ustaw jako domyślny ekran główny</string>
+    <string name="set_as_default_launcher_u"><u>Ustaw jako domyślny ekran główny</u></string>
     <string name="_0">0</string>
     <string name="_1">1</string>
     <string name="_2">2</string>
@@ -52,7 +52,7 @@
     <string name="on">Tak</string>
     <string name="black">Czarny</string>
     <string name="white">Biały</string>
-    <string name="change_default_launcher">Zmień domyślny program uruchamiający</string>
+    <string name="change_default_launcher">Zmień domyślny ekran główny</string>
     <string name="privacy">Prywatność</string>
     <string name="share">Udostępnij</string>
     <string name="rate">Oceń</string>
@@ -90,7 +90,7 @@
     <string name="date_only">Tylko data</string>
     <string name="bottom_on">Dół: włączony</string>
     <string name="bottom_off">Dół: wyłączone</string>
-    <string name="please_set_olauncher_as_default_first">Najpierw ustaw launchpad jako domyślny program uruchamiający</string>
+    <string name="please_set_olauncher_as_default_first">Najpierw ustaw launchpad jako domyślny ekran główny</string>
     <string name="app_not_found">Nie znaleziono aplikacji</string>
     <string name="unable_to_launch_app">Nie można uruchomić aplikacji</string>
     <string name="search_for_Launcher_or_home_app">Wyszukaj program uruchamiający lub aplikację domową</string>
