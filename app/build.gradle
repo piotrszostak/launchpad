@@ -26,10 +26,14 @@ android {
 
     signingConfigs {
         release {
-            storeFile file(System.getenv("RELEASE_KEYSTORE_PATH") ?: "release.keystore")
-            storePassword System.getenv("RELEASE_KEYSTORE_PASSWORD")
-            keyAlias System.getenv("RELEASE_KEY_ALIAS")
-            keyPassword System.getenv("RELEASE_KEY_PASSWORD")
+            // Ścieżka klucza i hasła są w ~/.gradle/gradle.properties właściciela, poza projektem.
+            def releaseKeystore = findProperty("RELEASE_KEYSTORE_PATH")
+            if (releaseKeystore) {
+                storeFile file(releaseKeystore)
+                storePassword findProperty("RELEASE_KEYSTORE_PASSWORD")
+                keyAlias findProperty("RELEASE_KEY_ALIAS")
+                keyPassword findProperty("RELEASE_KEY_PASSWORD")
+            }
         }
         // Stały klucz debug w projekcie (poza gitem): w sandboksie ~/.android jest niewidoczny i klucz powstawałby
         // przy każdym budowaniu od nowa, a APK z innym kluczem nie zainstaluje się jako aktualizacja.
@@ -49,8 +53,8 @@ android {
         release {
             debuggable false
             minifyEnabled true
-            // unsigned unless signing env is set: `just release` signs with apksigner 34 (F-Droid needs it)
-            if (System.getenv("RELEASE_KEYSTORE_PASSWORD")) signingConfig signingConfigs.release
+            // Bez klucza właściciela (sesja agenta, świeży klon) APK zostaje niepodpisany.
+            if (findProperty("RELEASE_KEYSTORE_PATH")) signingConfig signingConfigs.release
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
