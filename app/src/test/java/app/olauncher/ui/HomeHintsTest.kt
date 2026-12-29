@@ -9,7 +9,9 @@ import android.view.View
 import android.view.ViewGroup
 import app.olauncher.MainActivity
 import app.olauncher.R
+import app.olauncher.data.MAX_HOME_APPS
 import app.olauncher.data.Prefs
+import app.olauncher.helper.HOME_ZONE_MAX_PERCENT
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -36,17 +38,40 @@ class HomeHintsTest {
     @Test
     fun defaultLauncherLinkSitsUnderTheApps() = checkHint(R.id.setDefaultLauncher, firstRun = false)
 
-    private fun checkHint(id: Int, firstRun: Boolean) {
-        useOtherLauncherAsDefault()
+    /** The link coming up over an already full grid used to be squeezed to a few invisible pixels. */
+    @Test
+    @Config(qualifiers = "en-w411dp-h911dp-420dpi")
+    fun defaultLauncherLinkKeepsItsHeightUnderAFullGrid() {
+        Prefs(RuntimeEnvironment.getApplication()).apply {
+            homeAppsNum = MAX_HOME_APPS
+            homeZonePercent = HOME_ZONE_MAX_PERCENT
+        }
+        checkHint(R.id.setDefaultLauncher, firstRun = false, showLater = true)
+    }
+
+    private fun checkHint(id: Int, firstRun: Boolean, showLater: Boolean = false) {
+        if (!showLater) useOtherLauncherAsDefault()
         val prefs = Prefs(RuntimeEnvironment.getApplication())
         prefs.firstOpen = false
         prefs.firstSettingsOpen = firstRun
         prefs.launcherRestartTimestamp = System.currentTimeMillis()
-        val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val activity = controller.get()
         shadowOf(Looper.getMainLooper()).idle()
 
         val hint = activity.findViewById<View>(id)
+        if (showLater) {
+            assertEquals(View.GONE, hint.visibility)
+            controller.pause()
+            useOtherLauncherAsDefault()
+            controller.resume()
+            shadowOf(Looper.getMainLooper()).idle()
+        }
         assertEquals(View.VISIBLE, hint.visibility)
+        val minHeight = (48 * activity.resources.displayMetrics.density).toInt()
+        if (id == R.id.setDefaultLauncher) {
+            assertTrue("the link keeps its height, was ${hint.height}", hint.height >= minHeight)
+        }
         val lastApp = activity.findViewById<View>(R.id.homeApp3)
         assertEquals(View.VISIBLE, lastApp.visibility)
         val root = activity.findViewById<ViewGroup>(R.id.mainLayout)

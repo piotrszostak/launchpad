@@ -255,6 +255,17 @@ class HomeFragment :
         root.invalidate()
     }
 
+    /** Full height of a hint; laid out under a full grid it only gets the few pixels left over. */
+    private fun hintHeight(hint: View): Int {
+        val layout = binding.homeAppsLayout
+        val width = layout.width - layout.paddingLeft - layout.paddingRight
+        hint.measure(
+            View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.AT_MOST),
+            View.MeasureSpec.UNSPECIFIED
+        )
+        return hint.measuredHeight
+    }
+
     /** Sizes the zone under the note and shows as many apps as fit. True if anything changed. */
     private fun fitHomeZone(): Boolean {
         val landscape =
@@ -264,7 +275,7 @@ class HomeFragment :
         val layout = binding.homeAppsLayout
         val used = layout.paddingTop + layout.paddingBottom +
             layout.children.filter { it.isVisible && it !== binding.homeAppsGridContainer }
-                .sumOf { it.height }
+                .sumOf { if (it === binding.dateTimeLayout) it.height else hintHeight(it) }
         // Sizing itself, the zone leaves the note its share also when the clock sits above the note.
         val clockOnTop = binding.dateTimeLayout.takeIf {
             it.isVisible && it.parent === binding.homeColumns
