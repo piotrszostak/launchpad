@@ -156,7 +156,10 @@ class HomeFragment :
     private fun applyHomeLayout() {
         applyBottomSpace(navigationBar = 0)
         ViewCompat.setOnApplyWindowInsetsListener(binding.homeAppsLayout) { _, insets ->
-            applyBottomSpace(insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom)
+            // Insets also reach the view while it animates out, after the binding is gone.
+            if (_binding != null) {
+                applyBottomSpace(insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom)
+            }
             insets
         }
         extraSlots = (9..MAX_HOME_APPS).map { n ->
