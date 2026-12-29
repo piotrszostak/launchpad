@@ -72,7 +72,7 @@ Po testach przywróć dokładnie zapisane wartości. Usługi dostępności przyw
 4. Sprawdź, że backup nie jest pusty i da się go wylistować (`tar -tf`). Bez poprawnego backupu niczego nie czyść.
 
 #### Przywrócenie po testach (obowiązkowe)
-1. Jeśli fork jest domyślnym launcherem, najpierw tymczasowo ustaw jako domyślny inny zainstalowany launcher, np. oryginalny Scratchpad albo systemowy:
+1. Jeśli fork jest domyślnym launcherem, najpierw tymczasowo ustaw jako domyślny inny **doinstalowany** launcher, np. oryginalny Scratchpad, nigdy systemowy (`com.nothing.launcher`, pułapka o gestach niżej):
    `cmd role add-role-holder android.app.role.HOME <inny_pakiet>`
    Inaczej system wznowi fork po `force-stop` i fork nadpisze dane w trakcie przywracania.
 2. Zainstaluj aktualną wersję debug i zatrzymaj ją (`am force-stop`).
@@ -101,6 +101,7 @@ Release ma inny identyfikator niż debug, więc instaluje się obok, z własnymi
 - Build wymaga JDK 21 i Android SDK (`local.properties`, poza gitem).
 
 ### Pułapki
+- Launchera Nothing (`com.nothing.launcher`) nigdy nie ustawiaj jako domyślnego, nawet na chwilę: jego ekran powitalny blokuje gesty „ekran główny” i „ostatnie” (zostaje samo „wstecz”) i zeruje `user_setup_complete`. Skrypty z `scripts/` sprawdzają nawigację (`scripts/nawigacja.sh`); po teście bez nich sprawdź ją sam. Naprawa: `settings put secure user_setup_complete 1` i `am force-stop com.nothing.introduction`.
 - Pakiety kodu to nadal `app.olauncher`, więc ekran uruchamiasz przez `am start -n app.launchpad.launcher.debug/app.olauncher.MainActivity`.
 - Od 2026-12-29 domyślnym launcherem właściciela jest launchpad debug, używany na co dzień, z prawdziwą notatką: przed każdym testem, który pisze w notatce albo zmienia ustawienia, zrób `scripts/backup.sh`, a po nim przywróć dane. Oryginalny Scratchpad nadal jest zainstalowany i wygląda prawie tak samo; przed dotknięciami sprawdzaj `dumpsys activity activities | grep topResumedActivity`.
 - `sdkmanager` z nowych narzędzi Google'a wieszał się i domyślnie wysyła statystyki. Pakiety SDK pobieraj jako zip z `dl.google.com/android/repository` i sprawdzaj sumę z `repository2-3.xml`.

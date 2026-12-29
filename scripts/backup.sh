@@ -8,12 +8,16 @@ SERIAL="${1:?Podaj serial urządzenia (adb devices)}"
 PKG="app.launchpad.launcher.debug"
 DIR=".kopie/$(date +%Y-%m-%d_%H%M%S)"
 A="adb -s $SERIAL"
+. scripts/nawigacja.sh
 
 # W sandboksie sesji agenta adb nie widzi telefonu; bez tego stan byłby pusty.
 if [ "$($A get-state 2>/dev/null)" != "device" ]; then
     echo "BŁĄD: urządzenie $SERIAL niedostępne dla adb." >&2
     exit 1
 fi
+
+# Zepsuta nawigacja przed testem ma wyjść na jaw od razu, a nie zostać uznana za stan wyjściowy.
+check_navigation || exit 1
 
 mkdir -p "$DIR"
 

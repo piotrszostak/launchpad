@@ -9,6 +9,7 @@ PKG="app.launchpad.launcher.debug"
 APK="app/build/outputs/apk/debug/app-debug.apk"
 A="adb -s $SERIAL"
 OUT=".kopie/smoke"
+. scripts/nawigacja.sh
 
 if [ "$($A get-state 2>/dev/null)" != "device" ]; then
     echo "BŁĄD: urządzenie $SERIAL niedostępne dla adb." >&2
@@ -69,6 +70,8 @@ if grep -nE " E AndroidRuntime|FATAL|ANR in" "$OUT/logcat.txt" >"$OUT/awarie.txt
 else
     echo "OK   logcat bez AndroidRuntime/FATAL/ANR"
 fi
+
+check_navigation || fail=1
 
 if [ "$fail" != 0 ]; then
     echo "Smoke: BŁĄD (szczegóły w $OUT/)" >&2

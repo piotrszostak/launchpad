@@ -10,6 +10,7 @@ PKG="app.launchpad.launcher.debug"
 APK="app/build/outputs/apk/debug/app-debug.apk"
 A="adb -s $SERIAL"
 STATE="$DIR/stan-systemu.txt"
+. scripts/nawigacja.sh
 
 if [ "$($A get-state 2>/dev/null)" != "device" ]; then
     echo "BŁĄD: urządzenie $SERIAL niedostępne dla adb." >&2
@@ -31,15 +32,17 @@ home=$(value home)
 }
 
 # Gdy fork jest launcherem, system wznowi go po force-stop i nadpisze przywracane dane,
-# więc na czas przywracania domyślny musi być inny launcher. FallbackHome z ustawień to nie launcher.
+# więc na czas przywracania domyślny musi być inny launcher. Tylko doinstalowany (-3): launcher
+# producenta uruchamia ekran powitalny, który blokuje gesty nawigacji.
 temp_home="$home"
 if [ "$home" = "$PKG" ]; then
+    installed=$($A shell pm list packages -3 | tr -d '\r' | sed 's/^package://')
     temp_home=$($A shell cmd package query-activities --brief \
         -a android.intent.action.MAIN -c android.intent.category.HOME |
         tr -d '\r' | sed -n 's|^ *\([A-Za-z0-9_.]*\)/.*|\1|p' |
-        grep -vxF -e "$PKG" -e com.android.settings | head -n 1) || true
+        grep -vxF "$PKG" | grep -xF "$installed" | head -n 1) || true
     [ -n "$temp_home" ] || {
-        echo "BŁĄD: na telefonie nie ma innego launchera niż fork; danych nie ruszam." >&2
+        echo "BŁĄD: na telefonie nie ma innego doinstalowanego launchera niż fork; danych nie ruszam." >&2
         exit 1
     }
     echo "Na czas przywracania domyślny launcher: $temp_home"
@@ -104,4 +107,5 @@ if ! diff "$STATE" "$now"; then
     echo "BŁĄD: stan telefonu różni się od zapisanego (wyżej różnice)." >&2
     exit 1
 fi
+check_navigation || exit 1
 echo "Stan systemu przywrócony i zgodny z $STATE"
