@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Root frame only hosts the format toolbar overlay above the whole home layout (so it gets touches
-     anywhere it rides, e.g. over the bottom half) -->
+     anywhere it rides, e.g. over the bottom half). It takes the focus when the note loses it, so the
+     system focus highlight is off: it would lay a white veil over the whole wallpaper. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mainLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:defaultFocusHighlightEnabled="false"
     android:focusableInTouchMode="true"
-    tools:context=".ui.HomeFragment">
+    tools:context=".ui.HomeFragment"
+    tools:targetApi="o">
 
 <!-- Placeholder layout for locking screen-->
 <FrameLayout

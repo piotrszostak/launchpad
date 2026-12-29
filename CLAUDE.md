@@ -130,6 +130,7 @@ Release ma inny identyfikator niż debug, więc instaluje się obok, z własnymi
 - Okno z polem tekstowym ustawiaj u góry ekranu (wzór: `ui/PercentDialog.kt`): wyśrodkowane chowa przyciski pod klawiaturą, a `ADJUST_RESIZE` tego nie naprawia.
 - `recreate()` wraca na ekran główny (`onStop` → `backToHomeScreen`). Gdy ekran ma zostać, ustaw flagę w `MainViewModel` (wzór: `isResizingText`). Odtwarzany ekran działa już w `onCreate`, zanim okno jest gotowe: pasek stanu tylko przez `window.decorView.windowInsetsController`.
 - Po `adb install -r` odczekaj ok. 5 s przed `am start`: start w trakcie podmiany daje w logu awarię z kodu Androida, nie naszego.
+- Widok na cały ekran, który przyjmuje fokus (`focusableInTouchMode`), musi mieć `defaultFocusHighlightEnabled="false"`: inaczej Android kładzie na niego białą poświatę, także przy obsłudze dotykiem. W teście podświetlenie widać dopiero w drugim rysowaniu, po sekundzie (wzór: `HomeFocusHighlightTest`).
 - „Panel podglądu” w zasadach niżej oznacza tu telefon przez adb (zrzut `screencap` i `uiautomator dump`).
 
 # Jak ze mną pracować
