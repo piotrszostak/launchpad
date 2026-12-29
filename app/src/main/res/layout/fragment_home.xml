@@ -290,7 +290,7 @@
     </FrameLayout>
 </LinearLayout>
 
-    <!-- Opt-in (Settings > Formatting toolbar); shown only while the keyboard is up.
+    <!-- On by default (Settings > Formatting toolbar); shown only while the keyboard is up.
          Undo stays put, the other buttons scroll; HomeFragment adds them in the user's order. -->
     <LinearLayout
         android:id="@+id/formatToolbar"

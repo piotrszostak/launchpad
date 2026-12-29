@@ -238,7 +238,7 @@ class Prefs(context: Context) {
         set(value) = prefs.edit { putBoolean(SHOW_APP_ICONS, value).apply() }
 
     var formatToolbar: Boolean
-        get() = prefs.getBoolean(FORMAT_TOOLBAR, false)
+        get() = prefs.getBoolean(FORMAT_TOOLBAR, true)
         set(value) = prefs.edit { putBoolean(FORMAT_TOOLBAR, value).apply() }
 
     var scratchpadTextScale: Float

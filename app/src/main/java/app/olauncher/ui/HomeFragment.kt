@@ -674,7 +674,7 @@ class HomeFragment :
         initFormatToolbar()
     }
 
-    /** Opt-in toolbar: sits above the keyboard, and the bottom half steps aside so the note keeps room. */
+    /** Toolbar (on by default): sits above the keyboard, and the bottom half steps aside so the note keeps room. */
     private fun initFormatToolbar() {
         val toolbar = binding.formatToolbar
         if (!prefs.formatToolbar) return
