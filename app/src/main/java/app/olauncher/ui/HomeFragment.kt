@@ -56,6 +56,7 @@ import app.olauncher.helper.MarkdownAction
 import app.olauncher.helper.MarkdownEdit
 import app.olauncher.helper.MarkdownFormatter
 import app.olauncher.helper.MarkdownStyler
+import app.olauncher.helper.NoteFont
 import app.olauncher.helper.NoteHistory
 import app.olauncher.helper.NoteTool
 import app.olauncher.helper.NoteTools
@@ -793,13 +794,14 @@ class HomeFragment :
         val pad = binding.scratchpad
         val small = scale < 1f
         pad.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f * scale / prefs.textSizeScale)
-        val base = Typeface.create(prefs.scratchpadFont, Typeface.NORMAL)
+        val font = NoteFont.of(prefs.scratchpadFont)
+        val base = font.typeface(requireContext())
         pad.typeface = when {
             !small -> base
 
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.P -> Typeface.create(base, 500, false)
 
-            prefs.scratchpadFont == "sans-serif" -> Typeface.create(
+            font == NoteFont.SANS -> Typeface.create(
                 "sans-serif-medium",
                 Typeface.NORMAL
             )

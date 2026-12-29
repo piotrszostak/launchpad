@@ -15,7 +15,7 @@ fun AlertDialog.dismissWithView(fragment: Fragment) {
 /** Standard single-choice settings picker; [onPick] gets the chosen index (skipped if unchanged). */
 fun Fragment.showChoices(
     title: CharSequence,
-    labels: List<String>,
+    labels: List<CharSequence>,
     checked: Int,
     onPick: (Int) -> Unit
 ) {
@@ -33,7 +33,7 @@ fun Fragment.showChoices(
 /** Pick one of [options] (label to value), pre-selecting [current]. */
 fun <T> Fragment.showChoices(
     title: CharSequence,
-    options: List<Pair<String, T>>,
+    options: List<Pair<CharSequence, T>>,
     current: T,
     onPick: (T) -> Unit
 ) = showChoices(

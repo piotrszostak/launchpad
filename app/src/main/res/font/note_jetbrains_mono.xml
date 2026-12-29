@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<font-family xmlns:app="http://schemas.android.com/apk/res-auto">
+    <font
+        app:font="@font/jetbrains_mono"
+        app:fontStyle="normal"
+        app:fontVariationSettings="'wght' 400"
+        app:fontWeight="400" />
+    <font
+        app:font="@font/jetbrains_mono"
+        app:fontStyle="normal"
+        app:fontVariationSettings="'wght' 500"
+        app:fontWeight="500" />
+    <font
+        app:font="@font/jetbrains_mono"
+        app:fontStyle="normal"
+        app:fontVariationSettings="'wght' 700"
+        app:fontWeight="700" />
+    <font
+        app:font="@font/jetbrains_mono_italic"
+        app:fontStyle="italic"
+        app:fontVariationSettings="'wght' 400"
+        app:fontWeight="400" />
+    <font
+        app:font="@font/jetbrains_mono_italic"
+        app:fontStyle="italic"
+        app:fontVariationSettings="'wght' 500"
+        app:fontWeight="500" />
+    <font
+        app:font="@font/jetbrains_mono_italic"
+        app:fontStyle="italic"
+        app:fontVariationSettings="'wght' 700"
+        app:fontWeight="700" />
+</font-family>

@@ -41,6 +41,7 @@ import app.olauncher.data.Prefs
 import app.olauncher.databinding.FragmentSettingsBinding
 import app.olauncher.helper.Backup
 import app.olauncher.helper.HOME_ZONE_STEPS
+import app.olauncher.helper.NoteFont
 import app.olauncher.helper.SyncError
 import app.olauncher.helper.collectWhileStarted
 import app.olauncher.helper.getColorFromAttr
@@ -247,13 +248,10 @@ class SettingsFragment :
 
             R.id.scratchpadFont -> pick(
                 R.string.scratchpad_font,
-                SCRATCHPAD_FONTS.map {
-                    getString(it.value) to
-                        it.key
-                },
-                prefs.scratchpadFont
+                NoteFont.entries.map { it.sample(requireContext()) to it },
+                NoteFont.of(prefs.scratchpadFont)
             ) {
-                prefs.scratchpadFont = it
+                prefs.scratchpadFont = it.key
                 populateScratchpadOptions()
             }
 
@@ -677,7 +675,7 @@ class SettingsFragment :
 
     private fun <T> pick(
         title: Int,
-        options: List<Pair<String, T>>,
+        options: List<Pair<CharSequence, T>>,
         current: T,
         onPick: (T) -> Unit
     ) = showChoices(getString(title), options, current, onPick)
@@ -793,7 +791,7 @@ class SettingsFragment :
     }
 
     private fun populateScratchpadOptions() {
-        binding.scratchpadFont.setText(SCRATCHPAD_FONTS[prefs.scratchpadFont] ?: R.string.font_sans)
+        binding.scratchpadFont.text = NoteFont.of(prefs.scratchpadFont).name(requireContext())
         binding.scratchpadAccent.text = String.format("#%06X", prefs.scratchpadAccent and 0xFFFFFF)
         binding.scratchpadAccent.setTextColor(prefs.scratchpadAccent)
         binding.formatToolbarToggle.isChecked = prefs.formatToolbar
@@ -927,10 +925,3 @@ private fun SyncError.label() = when (this) {
     SyncError.UNREADABLE -> R.string.sync_unreadable
     SyncError.WRITE_FAILED -> R.string.sync_write_failed
 }
-
-/** Typeface family -> label, in cycle order. */
-private val SCRATCHPAD_FONTS = linkedMapOf(
-    "sans-serif" to R.string.font_sans,
-    "serif" to R.string.font_serif,
-    "monospace" to R.string.font_mono
-)

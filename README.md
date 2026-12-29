@@ -44,4 +44,4 @@ launchpad is based on Scratchpad Launcher 2026.12.3, commit [`8e50298`](https://
 
 [GPL-3.0](LICENSE), the same as both original projects.
 
-The clock fonts (Space Grotesk, Fraunces, Fredoka, Caveat) are licensed under the [SIL Open Font License 1.1](https://openfontlicense.org). Icon sources are listed in [docs/zrodla-grafik.md](docs/zrodla-grafik.md).
+The clock and note fonts (Space Grotesk, Fraunces, Fredoka, Caveat, Inter, JetBrains Mono, Atkinson Hyperlegible Next) are licensed under the [SIL Open Font License 1.1](https://openfontlicense.org); the licences of the last three are in [docs/licencje](docs/licencje). Icon sources are listed in [docs/zrodla-grafik.md](docs/zrodla-grafik.md).

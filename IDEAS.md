@@ -12,7 +12,7 @@ Wynik wywiadu z właścicielem (Etap 2, 2026-12-27) i słabych miejsc z `ARCHITE
 | 4 | Synchronizacja: widoczne błędy | zrobione 2026-12-28 | średnia | nie |
 | 5 | Schowek z historią na pasku | odrzucone 2026-12-28 | średnia | nie |
 | 6 | Porządki w kodzie | zrobione 2026-12-28 | mała | nie |
-| 9 | Własne czcionki notatki | później (2026-12-29) | średnia | nie |
+| 9 | Własne czcionki notatki | zrobione 2026-12-29 | średnia | nie |
 
 Wygląd poza punktami 2 i 3 zostaje bez zmian.
 
@@ -59,5 +59,4 @@ Właściciel używa Syncthinga i nie widzi problemów, dlatego nie „must”. Z
 Odrzucony przez właściciela: wystarcza przycisk „Wklej”, który wkleja aktualnie skopiowany tekst (`docs/decyzje.md`). Android pozwala czytać schowek tylko, gdy launcher jest na ekranie; zapisywana historia mogłaby przechować skopiowane hasła.
 
 ### 9. Własne czcionki notatki
-- Życzenie właściciela z 2026-12-29, do zrobienia później. Dziś notatka ma do wyboru trzy czcionki systemowe: bezszeryfową, szeryfową i maszynową.
-- Do ustalenia przed budową: czy właściciel wczytuje własny plik czcionki z telefonu, czy wybiera z zestawu dołączonego do aplikacji (licencja zgodna z GPL-3.0).
+- Zrobione 2026-12-29: dziewięć czcionek do wyboru w ustawieniach notatki, bez wczytywania własnego pliku (szczegóły w `docs/decyzje.md`).

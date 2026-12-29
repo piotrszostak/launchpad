@@ -78,6 +78,8 @@
 - **2026-12-29, nazwy aplikacji i tekst notatki najwyżej 200%** (dotąd 500%). Życzenie właściciela. Dotyczy suwaka, wpisywania i powiększania notatki dwoma palcami.
   - Założenia: większy rozmiar zapisany wcześniej albo w starej kopii działa jako 200%, a zapisana liczba zostaje w danych; „Rozmiar całego tekstu” bez zmian (150%, na tablecie 200%).
 - **2026-12-29, launcher Nothing nigdy nie jest domyślny, nawet na chwilę.** Podczas przywracania danych po teście jego ekran powitalny zablokował gesty „ekran główny” i „ostatnie”. Właściciel: ma się to nie powtórzyć. Skrypt przywracania wybiera tylko launcher doinstalowany, a kopia, przywracanie i smoke kończą się błędem, gdy gesty są zablokowane. Odrzucone: naprawianie blokady po cichu (ukryłoby przyczynę).
+- **2026-12-29, czcionki notatki: gotowy zestaw w aplikacji, bez wczytywania własnego pliku** (`IDEAS.md` nr 9). Wybór właściciela: do Sans, Serif i Mono dochodzą Space Grotesk, Fraunces i Caveat (już były dla zegara) oraz nowe Inter, JetBrains Mono i Atkinson Hyperlegible; w oknie wyboru każda nazwa jest napisana swoją czcionką. Odrzucone: własny plik z telefonu, próbka zdania pod nazwą, zwykła lista.
+  - Założenia: Fredoka pominięta, bo nie ma polskich liter; Atkinson w nowszej wersji Next, bo ma średnią grubość potrzebną przy małym tekście; pogrubienie używa prawdziwej grubej odmiany, a czcionki bez własnej kursywy Android pochyla sam; format danych bez zmian, nieznana czcionka (np. z nowszej kopii) działa jako Sans.
 
 ## 2026-12-29 – aktualizacja z centrali cac44d5 → 6483352
 
