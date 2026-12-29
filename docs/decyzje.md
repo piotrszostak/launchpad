@@ -62,3 +62,6 @@
   - proponowana nazwa kopii to `launchpad-backup-RRRR-MM-DD.json`; format w środku pliku bez zmian, stare kopie się wczytują. Odrzucone: nazwa bez daty, zostawienie nazwy po Scratchpadzie.
   - wiersz „Gest w dół” widoczny na stałe w grupie gestów (nie dało się go odsłonić: nagłówek „Gesty” nie reagował na dotyk). Odrzucone: zostawić ukryty.
   - po „Na koniec” lista aplikacji zostaje w tym samym miejscu. Odrzucone: przewijanie za przeniesioną aplikacją.
+- **2026-12-29, pierwsza własna wersja to `1.0.0` (versionCode 27), tag `launchpad-v1.0.0`.** Wybór właściciela: numeracja forka zaczyna się od nowa. Tag ma przedrostek, bo `v1.0.0` jest w historii Scratchpada. Odrzucone: `2027.1.0` w stylu Scratchpada.
+- **2026-12-29, test release bez odinstalowywania wersji debug.** Wybór właściciela: obie mają różne identyfikatory i działają obok siebie, a dane w debug są bezpieczniejsze.
+- **2026-12-29, ikona: wybór z gotowych CC0, a gdy żadna się nie spodoba, rysuje ją agent.** Wybór właściciela; wyjątek od ogólnej zasady „grafik nie generujesz”, tylko dla tej ikony.

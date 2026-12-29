@@ -41,7 +41,7 @@ Projekt jest na razie prywatny, ale prowadź go tak, żeby dało się go w każd
 - W plikach, które mają nagłówek z prawami autorskimi i które zmieniasz, dopisz krótką adnotację o modyfikacji (rok, ja jako autor zmian). Nie kasuj istniejących nagłówków.
 - Jeśli oryginał ma w aplikacji ekran z informacją o licencji albo autorach, zachowaj go. Dodaj tam informację o forku.
 - Nazwa i ikona forka nie mogą sugerować, że to oficjalny Olauncher ani Scratchpad.
-- Każda wersja, którą mógłbym komuś dać (release), ma tag w git (`vX.Y.Z`), żeby źródła dokładnie odpowiadały APK. versionCode zwiększaj przy każdym releasie.
+- Każda wersja, którą mógłbym komuś dać (release), ma tag w git (`launchpad-vX.Y.Z`; same `vX.Y.Z` są zajęte przez historię Scratchpada), żeby źródła dokładnie odpowiadały APK. versionCode zwiększaj przy każdym releasie.
 - Nie wprowadzaj zależności ani zasobów (fontów, ikon), których licencja nie pozwala na dystrybucję w projekcie GPL-3.0.
 
 ### Testowanie na telefonie przez adb
@@ -84,7 +84,7 @@ Po testach przywróć dokładnie zapisane wartości. Usługi dostępności przyw
 7. Jeśli przywrócenie się nie uda, zatrzymaj się, nie kombinuj na ślepo i podaj mi ścieżkę do backupu.
 
 #### Build release (R8)
-run-as działa tylko w buildach debug. Kolejność: backup z wersji debug → odinstaluj → test release → odinstaluj release → zainstaluj debug → przywróć backup.
+Release ma inny identyfikator niż debug, więc instaluje się obok, z własnymi pustymi danymi. Debug zostaje na telefonie. Kolejność: backup z wersji debug → zainstaluj release → test → odinstaluj release. run-as działa tylko w buildach debug.
 
 #### Sposób testowania
 - Używaj m.in.: `am start` / `input keyevent KEYCODE_HOME`, `input tap|swipe|text`, `uiautomator dump`, `exec-out screencap -p` (zrzuty tylko lokalnie, folder w .gitignore), `logcat` (wyczyść przed testem, potem szukaj AndroidRuntime, FATAL, ANR).
