@@ -72,6 +72,7 @@
 - **2026-12-29, `scripts/restore.sh` działa też, gdy zapisanym domyślnym launcherem był sam fork.** Założenie: na czas przywracania domyślny jest pierwszy inny launcher z listy systemu (na telefonie właściciela `com.nothing.launcher`), bo system wznowiłby forka i nadpisał dane; na końcu wraca zapisany.
 - **2026-12-29, launchpad (debug, kod z `416c9fd`) jest domyślnym launcherem na co dzień.** Wybór właściciela: nowa, pusta notatka i tylko skróty z ekranu głównego Scratchpada (8 aplikacji w tej samej kolejności); reszta ustawień Scratchpada nieprzeniesiona. Scratchpad i Olauncher CF na razie zostają; odrzucone: odinstalowanie obu od razu. Założenie: wersja debug, nie wydanie, bo wydanie na stałe właściciel odrzucił wcześniej, a kopia danych działa tylko w debug.
 - **2026-12-29, pasek nad klawiaturą domyślnie włączony.** Wybór właściciela: przy pisaniu notatki paska nie było widać, bo był domyślnie wyłączony, a o przełączniku trudno się dowiedzieć. Zmienia założenie z 2026-12-27. Odrzucone: zostawić wyłączony. Kto zapisał własny wybór przełącznikiem, zachowuje go.
+- **2026-12-29, ikona „Usuń wiersz” na pasku: znak X** (Material Icons `clear`). Wybór właściciela zamiast trzech kresek z małym x. Odrzucone: kosz (podobny do „Wyczyść ✓”), klawisz kasowania (kojarzy się z jedną literą).
 
 ## 2026-12-29 – aktualizacja z centrali cac44d5 → 6483352
 
