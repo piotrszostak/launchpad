@@ -22,10 +22,10 @@ Cel: pierwsza własna wersja z tagiem, podpisana kluczem właściciela, sprawdzo
 |---|---|---|
 | 1 | Release z R8 buduje się i daje się podpisać (próbnie kluczem debug) | zrobiony 2026-12-29: 2,9 MB |
 | 2 | Kopia do pliku i przywracanie sprawdzane w bramce na prawdziwym ekranie ustawień | zrobiony 2026-12-29 (`BackupScreenTest`) |
-| 3 | Próbny release na telefonie: start, gesty, notatka, ustawienia, kopia i przywracanie, czcionka 1,5 | czeka na użytkownika: telefon zablokowany PIN-em |
+| 3 | Próbny release na telefonie: start, gesty, notatka, ustawienia, kopia i przywracanie, czcionka 1,5 | w toku: 2026-12-29 start, notatka i lista aplikacji OK; reszta czeka na wolny telefon |
 | 4 | Numer wersji: `1.0.0` (kod 27), tag `launchpad-v1.0.0` | zrobiony 2026-12-29 |
 | 5 | Docelowa ikona | zrobiony 2026-12-29: rakieta z Maki (CC0) |
-| 6 | Klucz release | czeka na użytkownika: tworzy i trzyma go sam, poza repo |
+| 6 | Klucz release | czeka na użytkownika: tworzy go sam, dane w `~/.gradle/gradle.properties` |
 | 7 | Test właściwej wersji i tag | po krokach 3–6 |
 
 ## Etap 3, próba Compose (zakończony)
