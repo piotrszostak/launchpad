@@ -25,15 +25,30 @@ value() {
 }
 
 home=$(value home)
-case "$home" in
-"" | "$PKG")
-    echo "BŁĄD: zapisany domyślny launcher to '$home'; potrzebny inny, żeby przywrócić dane forka." >&2
+[ -n "$home" ] || {
+    echo "BŁĄD: w $STATE nie ma domyślnego launchera." >&2
     exit 1
-    ;;
-esac
+}
 
-# Gdy fork jest launcherem, system wznowi go po force-stop i nadpisze przywracane dane.
-$A shell cmd role add-role-holder android.app.role.HOME "$home"
+# Gdy fork jest launcherem, system wznowi go po force-stop i nadpisze przywracane dane,
+# więc na czas przywracania domyślny musi być inny launcher. FallbackHome z ustawień to nie launcher.
+temp_home="$home"
+if [ "$home" = "$PKG" ]; then
+    temp_home=$($A shell cmd package query-activities --brief \
+        -a android.intent.action.MAIN -c android.intent.category.HOME |
+        tr -d '\r' | sed -n 's|^ *\([A-Za-z0-9_.]*\)/.*|\1|p' |
+        grep -vxF -e "$PKG" -e com.android.settings | head -n 1) || true
+    [ -n "$temp_home" ] || {
+        echo "BŁĄD: na telefonie nie ma innego launchera niż fork; danych nie ruszam." >&2
+        exit 1
+    }
+    echo "Na czas przywracania domyślny launcher: $temp_home"
+fi
+$A shell cmd role add-role-holder android.app.role.HOME "$temp_home"
+if [ "$($A shell cmd role get-role-holders android.app.role.HOME)" != "$temp_home" ]; then
+    echo "BŁĄD: nie udało się ustawić launchera $temp_home; danych nie ruszam." >&2
+    exit 1
+fi
 
 if [ -f "$DIR/main.tar" ] || ls "$DIR"/user-*.tar >/dev/null 2>&1; then
     $A install -r "$APK"
