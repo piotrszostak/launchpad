@@ -1,30 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Health Icons "i-note_action", CC0 1.0. Źródło: docs/zrodla-grafik.md -->
+<!-- Mapbox Maki "rocket", CC0 1.0. Źródło: docs/zrodla-grafik.md -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <group
-        android:scaleX="1.4"
-        android:scaleY="1.4"
-        android:translateX="20.4"
-        android:translateY="20.4">
+        android:scaleX="3"
+        android:scaleY="3"
+        android:translateX="34.35"
+        android:translateY="28.65">
         <path
             android:fillColor="#1A1E1D"
-            android:fillType="evenOdd"
-            android:pathData="M26 6C26.5523 6 27 6.44772 27 7V10.0008C27 10.5531 27.4477 11.0008 28 11.0008C28.5523 11.0008 29 10.5531 29 10.0008V8H30C31.6569 8 33 9.34315 33 11V35C33 36.6569 31.6569 38 30 38H13C11.3431 38 10 36.6569 10 35V11C10 9.34315 11.3431 8 13 8H15V7C15 6.44772 15.4477 6 16 6C16.5523 6 17 6.44772 17 7V10.0008C17 10.5531 17.4477 11.0008 18 11.0008C18.5523 11.0008 19 10.5531 19 10.0008V8H25V7C25 6.44772 25.4477 6 26 6ZM15 18C14.4477 18 14 18.4477 14 19C14 19.5523 14.4477 20 15 20H28C28.5523 20 29 19.5523 29 19C29 18.4477 28.5523 18 28 18H15ZM14 24C14 23.4477 14.4477 23 15 23H22C22.5523 23 23 23.4477 23 24C23 24.5523 22.5523 25 22 25H15C14.4477 25 14 24.5523 14 24ZM15 28C14.4477 28 14 28.4477 14 29C14 29.5523 14.4477 30 15 30H26C26.5523 30 27 29.5523 27 29C27 28.4477 26.5523 28 26 28H15Z" />
-        <path
-            android:fillColor="#1A1E1D"
-            android:fillType="evenOdd"
-            android:pathData="M13 42C9.13401 42 6 38.866 6 35V10H8V35C8 37.7614 10.2386 40 13 40H30V42H13Z" />
-        <path
-            android:fillColor="#1A1E1D"
-            android:fillType="evenOdd"
-            android:pathData="M36 13C36 11.3431 37.3431 10 39 10C40.6569 10 42 11.3431 42 13V16H36V13Z" />
-        <path
-            android:fillColor="#1A1E1D"
-            android:fillType="evenOdd"
-            android:pathData="M36 33V18H42V33L39 37L36 33Z" />
+            android:pathData="m11.5547 2c-2.14407 0-5.02107 1.471-6.95307 4h-1.6016c-1.1573 0-1.8206.8638-2.277302 1.7773l-.6114 1.2227h1.443402 1.4453l1.5 1.5 1.5 1.5v1.4453 1.4434l1.2227-.6113c.9135-.4568 1.7773-1.1201 1.7773-2.2774v-1.6016c2.52897-1.932 3.99997-4.809 3.99997-6.9531v-1.4453zm-2.55467 3c.5523 0 .99997.4477.99997 1s-.44767 1-.99997 1-1-.4477-1-1 .4477-1 1-1zm-6.5 6-.5.5c-.7222.7222-1 2.5-1 2.5s1.698-.198 2.5-1l.5-.5z" />
     </group>
 </vector>

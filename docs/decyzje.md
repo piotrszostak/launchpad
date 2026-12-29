@@ -65,3 +65,4 @@
 - **2026-12-29, pierwsza własna wersja to `1.0.0` (versionCode 27), tag `launchpad-v1.0.0`.** Wybór właściciela: numeracja forka zaczyna się od nowa. Tag ma przedrostek, bo `v1.0.0` jest w historii Scratchpada. Odrzucone: `2027.1.0` w stylu Scratchpada.
 - **2026-12-29, test release bez odinstalowywania wersji debug.** Wybór właściciela: obie mają różne identyfikatory i działają obok siebie, a dane w debug są bezpieczniejsze.
 - **2026-12-29, ikona: wybór z gotowych CC0, a gdy żadna się nie spodoba, rysuje ją agent.** Wybór właściciela; wyjątek od ogólnej zasady „grafik nie generujesz”, tylko dla tej ikony.
+- **2026-12-29, ikona: prosta rakieta z Mapbox Maki (CC0) na dotychczasowym żółtym tle.** Wybór właściciela z sześciu propozycji; zastępuje tymczasową z 2026-12-25. Odrzucone: dwie inne rakiety, papierowy samolot, ołówek w ramce, kartka z ołówkiem, rysowanie własnej.
