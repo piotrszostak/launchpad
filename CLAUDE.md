@@ -125,6 +125,7 @@ Release ma inny identyfikator niż debug, więc instaluje się obok, z własnymi
 - Smoke z „nie widać mainLayout”: najpierw sprawdź `package` w `.kopie/smoke/start.xml`. Przychodzące połączenie zasłania launcher; wtedy nie ruszaj telefonu do końca rozmowy.
 - Pamięć porównuj z drugiego odczytu `dumpsys meminfo` (4 s po pierwszym): pierwszy po starcie dolicza ok. 100 tys. kB pamięci systemu.
 - Emulator (czysty Android 17) nie ruszy w sandboksie, bo nie widać tam `/dev/kvm`: właściciel uruchamia w terminalu `sh .narzedzia/emulatory.sh u01` (serial `emulator-5554`, u02 `5556`, u03 `5558`), Ty sterujesz przez `adb -s`. Język: `settings put system system_locales pl-PL`, klawiatura: `settings put secure show_ime_with_hard_keyboard 1`, potem `reboot`. Każdy start czyści dane; wyłączasz przez `adb -s <serial> emu kill`.
+- Komputer właściciela bywa podłączony do internetu przez telefon (tethering USB, tym samym kablem co adb): restart telefonu odcina też sesję, a po nim tethering trzeba włączyć ręcznie. Przed restartem uprzedź właściciela, a sprawdzenie po starcie zostaw jako skrypt w `/data/local/tmp/`, który czeka na odblokowanie i zapisuje wynik do pliku.
 - „Panel podglądu” w zasadach niżej oznacza tu telefon przez adb (zrzut `screencap` i `uiautomator dump`).
 
 # Jak ze mną pracować
