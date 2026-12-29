@@ -399,12 +399,7 @@ class HomeFragment :
 
     override fun onLongClick(view: View): Boolean {
         if (view in slots) {
-            val slot = view.tag.toString().toInt()
-            showAppList(
-                Constants.homeSlotFlag(slot),
-                prefs.getAppName(slot).isNotEmpty(),
-                true
-            )
+            chooseHomeApp(view.tag.toString().toInt())
             return true
         }
         when (view.id) {
@@ -1024,7 +1019,17 @@ class HomeFragment :
         )
     }
 
+    private fun chooseHomeApp(location: Int) = showAppList(
+        Constants.homeSlotFlag(location),
+        rename = prefs.getAppName(location).isNotEmpty(),
+        includeHiddenApps = true
+    )
+
     private fun homeAppClicked(location: Int) {
+        if (prefs.getAppName(location).isEmpty()) {
+            chooseHomeApp(location)
+            return
+        }
         launchAppOrShortcut(
             appName = prefs.getAppName(location),
             packageName = prefs.getAppPackage(location),
