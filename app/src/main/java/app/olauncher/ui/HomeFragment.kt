@@ -47,6 +47,7 @@ import app.olauncher.ScreenEvent
 import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.data.MAX_HOME_APPS
+import app.olauncher.data.MAX_TEXT_SCALE
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.FragmentHomeBinding
 import app.olauncher.helper.ClockAppearance
@@ -471,7 +472,7 @@ class HomeFragment :
     private fun initScratchpad() {
         applyScratchpadTypography(prefs.scratchpadTextScale)
         binding.scratchpad.onPinch = { scale, done ->
-            val target = (prefs.scratchpadTextScale * scale).coerceIn(0.5f, 5.0f)
+            val target = (prefs.scratchpadTextScale * scale).coerceIn(0.5f, MAX_TEXT_SCALE)
             if (done) {
                 prefs.scratchpadTextScale = Math.round(target * 10f) / 10f
                 applyScratchpadTypography(prefs.scratchpadTextScale)

@@ -36,6 +36,7 @@ import app.olauncher.SyncStatus
 import app.olauncher.data.Constants
 import app.olauncher.data.DEFAULT_LINK_COLOR
 import app.olauncher.data.MAX_HOME_APPS
+import app.olauncher.data.MAX_TEXT_SCALE
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.FragmentSettingsBinding
 import app.olauncher.helper.Backup
@@ -728,14 +729,14 @@ class SettingsFragment :
             binding.appTextScaleValue,
             binding.appTextScaleBar,
             R.string.app_text_size,
-            50..500,
+            50..scalePercent(MAX_TEXT_SCALE),
             prefs.appTextScale
         ) { prefs.appTextScale = it }
         bindTextSize(
             binding.scratchpadSizeValue,
             binding.scratchpadSizeBar,
             R.string.scratchpad_text_size,
-            50..500,
+            50..scalePercent(MAX_TEXT_SCALE),
             prefs.scratchpadTextScale
         ) { prefs.scratchpadTextScale = it }
     }

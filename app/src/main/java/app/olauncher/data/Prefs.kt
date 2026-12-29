@@ -242,7 +242,7 @@ class Prefs(context: Context) {
         set(value) = prefs.edit { putBoolean(FORMAT_TOOLBAR, value).apply() }
 
     var scratchpadTextScale: Float
-        get() = prefs.getFloat(SCRATCHPAD_TEXT_SCALE, 1.0f)
+        get() = prefs.getFloat(SCRATCHPAD_TEXT_SCALE, 1.0f).coerceAtMost(MAX_TEXT_SCALE)
         set(value) = prefs.edit { putFloat(SCRATCHPAD_TEXT_SCALE, value).apply() }
 
     /** Line height multiplier of the note. */
@@ -259,7 +259,7 @@ class Prefs(context: Context) {
 
     /** App label size multiplier, home and drawer, on top of the launcher text size. */
     var appTextScale: Float
-        get() = prefs.getFloat("APP_TEXT_SCALE", 1.0f)
+        get() = prefs.getFloat("APP_TEXT_SCALE", 1.0f).coerceAtMost(MAX_TEXT_SCALE)
         set(value) = prefs.edit { putFloat("APP_TEXT_SCALE", value) }
 
     /** Gap (dp) under the home app grid. */
@@ -479,3 +479,6 @@ class Prefs(context: Context) {
 
 /** Most apps the home screen shows; the saved slots go up to [Constants.HOME_SLOTS]. */
 const val MAX_HOME_APPS = 14
+
+/** Largest app names and note text; bigger sizes saved earlier are read as this. */
+const val MAX_TEXT_SCALE = 2f

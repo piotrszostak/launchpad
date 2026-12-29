@@ -29,7 +29,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowDialog
 
-/** Sizes saved before the sliders stay as they were, and any percent can be typed. */
+/** Any percent can be typed; app name and note sizes saved above the 200% limit are capped. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class TextSizeSettingsTest {
@@ -69,9 +69,10 @@ class TextSizeSettingsTest {
     @Test
     fun savedSizesShowAsPercentAndStay() {
         assertEquals("110%", textOf(R.id.appTextScaleValue))
-        assertEquals("300%", textOf(R.id.scratchpadSizeValue))
+        assertEquals("200%", textOf(R.id.scratchpadSizeValue))
+        assertEquals(2f, prefs.scratchpadTextScale)
         assertEquals("100%", textOf(R.id.textSizeValue))
-        assertEquals(10, activity.findViewById<SeekBar>(R.id.scratchpadSizeBar).progress)
+        assertEquals(6, activity.findViewById<SeekBar>(R.id.scratchpadSizeBar).progress)
         assertEquals(1.1f, prefs.appTextScale)
     }
 
@@ -81,6 +82,16 @@ class TextSizeSettingsTest {
         assertFalse(dialog.isShowing)
         assertEquals(1.35f, prefs.appTextScale)
         assertEquals("135%", textOf(R.id.appTextScaleValue))
+    }
+
+    @Test
+    fun namesAndNoteStopAtTwiceTheSize() {
+        assertTrue(type(R.id.appTextScaleValue, "201").isShowing)
+        assertEquals(1.1f, prefs.appTextScale)
+        assertFalse(type(R.id.appTextScaleValue, "200").isShowing)
+        assertEquals(2f, prefs.appTextScale)
+        prefs.appTextScale = 2.5f
+        assertEquals(2f, prefs.appTextScale)
     }
 
     @Test
@@ -108,9 +119,9 @@ class TextSizeSettingsTest {
     @Test
     fun draggingAwayAndBackPicksTheStep() {
         val bar = activity.findViewById<SeekBar>(R.id.appTextScaleBar)
-        drag(bar, 0.11f)
+        drag(bar, 0.33f)
         assertEquals("an untouched bar keeps the typed size", 1.1f, prefs.appTextScale)
-        drag(bar, 0.11f, 0.5f, 0.11f)
+        drag(bar, 0.33f, 0.8f, 0.33f)
         assertEquals(1f, prefs.appTextScale)
         assertEquals("100%", textOf(R.id.appTextScaleValue))
     }

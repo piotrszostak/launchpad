@@ -75,6 +75,9 @@
 - **2026-12-29, ikona „Usuń wiersz” na pasku: znak X** (Material Icons `clear`). Wybór właściciela zamiast trzech kresek z małym x. Odrzucone: kosz (podobny do „Wyczyść ✓”), klawisz kasowania (kojarzy się z jedną literą).
 - **2026-12-29, rozmiary tekstu suwakiem co 25% z wpisywaniem dowolnej liczby; „Rozmiar całego tekstu” i „Rozmiar nazw aplikacji” zamiast dwóch podobnych nazw.** Uwaga właściciela: nazwy myliły, a lista rozmiarów była za długa. Odrzucone: długa lista co 0,1.
   - Założenia: zapisane wartości bez zmian (0,8 to 80%); po zmianie całego tekstu launcher zostaje w ustawieniach (dotąd wracał na ekran główny); okno wpisywania u góry ekranu, bo wyśrodkowane chowało przyciski pod klawiaturą; listy odstępów i wysokości wiersza zostają.
+- **2026-12-29, nazwy aplikacji i tekst notatki najwyżej 200%** (dotąd 500%). Życzenie właściciela. Dotyczy suwaka, wpisywania i powiększania notatki dwoma palcami.
+  - Założenia: większy rozmiar zapisany wcześniej albo w starej kopii działa jako 200%, a zapisana liczba zostaje w danych; „Rozmiar całego tekstu” bez zmian (150%, na tablecie 200%).
+- **2026-12-29, launcher Nothing nigdy nie jest domyślny, nawet na chwilę.** Podczas przywracania danych po teście jego ekran powitalny zablokował gesty „ekran główny” i „ostatnie”. Właściciel: ma się to nie powtórzyć. Skrypt przywracania wybiera tylko launcher doinstalowany, a kopia, przywracanie i smoke kończą się błędem, gdy gesty są zablokowane. Odrzucone: naprawianie blokady po cichu (ukryłoby przyczynę).
 
 ## 2026-12-29 – aktualizacja z centrali cac44d5 → 6483352
 
