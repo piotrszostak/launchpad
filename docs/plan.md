@@ -12,7 +12,7 @@ Kierunek i stan kroków. Zakres funkcji jest w `IDEAS.md`, powody wyborów w `do
 - **Porządkowanie na ViewModel i StateFlow**: zrobione 2026-12-28, kroki niżej
 - **Usunięcie czasu ekranu i kolumny ostatnich aplikacji** (`IDEAS.md` nr 8): zrobione 2026-12-28
 - **4 Funkcje „później”**: zakończone 2026-12-28 (synchronizacja zrobiona, historia schowka odrzucona)
-- **5 Pierwsze wydanie** (numer wersji, ikona, klucz, tag): teraz, kroki niżej
+- **5 Pierwsze wydanie** (numer wersji, ikona, klucz, tag): zrobione 2026-12-29 (`launchpad-v1.0.0`)
 
 ## Etap 5, pierwsze wydanie
 
