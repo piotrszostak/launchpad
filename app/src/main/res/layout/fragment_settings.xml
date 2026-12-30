@@ -51,6 +51,29 @@
 
             <TextView
                 style="@style/SettingsHeader"
+                android:text="@string/settings_all_text" />
+
+            <LinearLayout style="@style/SettingsCard">
+
+                <LinearLayout style="@style/SettingsRow">
+
+                    <TextView
+                        style="@style/SettingsTitle"
+                        android:text="@string/font" />
+
+                    <TextView
+                        android:id="@+id/appFont"
+                        style="@style/SettingsSummary" />
+                </LinearLayout>
+
+                <app.olauncher.ui.StepperRow
+                    android:id="@+id/textSize"
+                    style="@style/SettingsStepperRow"
+                    app:title="@string/text_size" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/SettingsHeader"
                 android:text="@string/home_screen" />
 
             <LinearLayout style="@style/SettingsCard">
@@ -262,29 +285,6 @@
                     android:id="@+id/toolbarButtons"
                     style="@style/SettingsAction"
                     android:text="@string/toolbar_buttons" />
-            </LinearLayout>
-
-            <TextView
-                style="@style/SettingsHeader"
-                android:text="@string/settings_all_text" />
-
-            <LinearLayout style="@style/SettingsCard">
-
-                <LinearLayout style="@style/SettingsRow">
-
-                    <TextView
-                        style="@style/SettingsTitle"
-                        android:text="@string/font" />
-
-                    <TextView
-                        android:id="@+id/appFont"
-                        style="@style/SettingsSummary" />
-                </LinearLayout>
-
-                <app.olauncher.ui.StepperRow
-                    android:id="@+id/textSize"
-                    style="@style/SettingsStepperRow"
-                    app:title="@string/text_size" />
             </LinearLayout>
 
             <TextView

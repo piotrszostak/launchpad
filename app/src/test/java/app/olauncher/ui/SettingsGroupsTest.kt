@@ -46,11 +46,11 @@ class SettingsGroupsTest {
 
         assertEquals(
             listOf(
+                "Tekst w całej aplikacji",
                 "Ekran główny",
                 "Zegar i data",
                 "Lista aplikacji",
                 "Notatnik",
-                "Tekst w całej aplikacji",
                 "Gesty",
                 "Kopia i synchronizacja",
                 "Informacje"
