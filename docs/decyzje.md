@@ -93,6 +93,8 @@
   - Założenia: `↺` znika też przy kolumnach (są dwie wartości); procent odstępu aplikacji i wysokości linii co 10; zapisane dane i zakresy bez zmian.
 - **2026-12-30, pasek nad klawiaturą bez przypiętego „Cofnij”, z ✕ „Zamknij klawiaturę”; „Tekst w całej aplikacji” na górze ustawień; większe pola wyboru w notatce.** Uwagi właściciela z notatki na telefonie. „Cofnij” przewija się i przesuwa jak inne przyciski (zastępuje przypięcie z 2026-12-27, właściciel wie, że może zniknąć po przewinięciu). „Usuń wiersz” ma kosz, a ✕ działa jak Wstecz i stoi na początku. Odrzucone: ✕ na końcu paska (nie mieści się bez przewijania), grupa tekstu na dole ustawień (trudniej ją znaleźć).
   - Założenia: w zapisanej liście przycisków bez ✕ trafia on na początek, włączony, a format danych jest bez zmian; pole wyboru ma 100% wysokości tekstu (było 75%), bo przy większym obwódki sąsiednich pól stykałyby się przy wysokości linii 100%; ptaszek i obwódka mają kolor przeciwny do pola.
+- **2026-12-30, znaki Markdown podczas edycji: w kolorze linków, pogrubione, wielkości tekstu obok** (`#` wielkości swojego nagłówka). Życzenie właściciela: mają być większe i wyraźniejsze; dotąd były w połowie przezroczyste, a `#` miał 70% wielkości tekstu. Odrzucone: znaki o 25% większe od tekstu (wyższe wiersze, tekst mocniej skacze), znaki w kolorze tekstu (mylą się z treścią).
+  - Założenia: adres w linku `[tekst](adres)` zostaje przygaszony, wyróżnione są tylko nawiasy; poza edycją znaki nadal są ukryte.
 
 ## 2026-12-30 – aktualizacja z centrali 42cba5d → db35cbf
 

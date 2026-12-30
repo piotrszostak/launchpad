@@ -267,7 +267,6 @@ object MarkdownStyler {
 
     private const val TAG = "MarkdownStyler"
     private const val FLAG = Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-    private const val MARKER_DIM_SCALE = 0.7f
     private const val HIGHLIGHT_ALPHA = 0x40
 
     fun apply(
@@ -282,10 +281,17 @@ object MarkdownStyler {
                 editable.removeSpan(it)
             }
 
+            val haloColor = ColorUtils.setAlphaComponent(accentColor, 0x80)
+            fun marker(range: TextRange) = if (editing) {
+                emphasize(editable, range, linkColor, haloColor)
+            } else {
+                hide(editable, range)
+            }
+
             for (match in MarkdownMatcher.findMatches(editable.toString())) {
                 when (match) {
                     is MarkdownMatch.Header -> {
-                        applyHeader(editable, match, dimColor)
+                        applyHeader(editable, match)
                         val shade = ColorUtils.blendARGB(
                             accentColor,
                             dimColor,
@@ -297,7 +303,7 @@ object MarkdownStyler {
                             match.contentRange.end,
                             FLAG
                         )
-                        if (!editing) hide(editable, match.markerRange)
+                        marker(match.markerRange)
                     }
 
                     is MarkdownMatch.Inline -> {
@@ -315,8 +321,6 @@ object MarkdownStyler {
                                     FLAG
                                 )
                             }
-                            dim(editable, match.openMarker, dimColor)
-                            dim(editable, match.closeMarker, dimColor)
                         } else {
                             val span = when (match.style) {
                                 InlineStyle.BOLD -> MarkdownStyleSpan(Typeface.BOLD)
@@ -326,25 +330,18 @@ object MarkdownStyler {
                                 InlineStyle.HIGHLIGHT -> error("handled above")
                                 InlineStyle.CODE -> MarkdownCodeSpan()
                             }
-                            applyEmphasis(
-                                editable,
-                                span,
-                                match.content,
-                                match.openMarker,
-                                match.closeMarker,
-                                dimColor
-                            )
+                            editable.setSpan(span, match.content.start, match.content.end, FLAG)
                         }
+                        marker(match.openMarker)
+                        marker(match.closeMarker)
                     }
 
                     is MarkdownMatch.Link -> {
-                        applyEmphasis(
-                            editable,
+                        editable.setSpan(
                             LinkSpan(match.url),
-                            match.content,
-                            match.openMarker,
-                            match.closeMarker,
-                            dimColor
+                            match.content.start,
+                            match.content.end,
+                            FLAG
                         )
                         editable.setSpan(
                             MarkdownColorSpan(linkColor),
@@ -353,14 +350,24 @@ object MarkdownStyler {
                             FLAG
                         )
                         editable.setSpan(
-                            MarkdownLinkHaloSpan(ColorUtils.setAlphaComponent(accentColor, 0x80)),
+                            MarkdownLinkHaloSpan(haloColor),
                             match.content.start,
                             match.content.end,
                             FLAG
                         )
+                        marker(match.openMarker)
+                        val close = match.closeMarker
+                        if (editing && close.start != close.end) {
+                            // `](address)`: only the brackets stand out, a long address would shout.
+                            marker(TextRange(close.start, close.start + 2))
+                            dim(editable, TextRange(close.start + 2, close.end - 1), dimColor)
+                            marker(TextRange(close.end - 1, close.end))
+                        } else {
+                            marker(close)
+                        }
                     }
 
-                    is MarkdownMatch.Escape -> dim(editable, match.markerRange, dimColor)
+                    is MarkdownMatch.Escape -> marker(match.markerRange)
 
                     is MarkdownMatch.Tag -> editable.setSpan(
                         MarkdownColorSpan(accentColor),
@@ -371,7 +378,7 @@ object MarkdownStyler {
 
                     is MarkdownMatch.Bullet -> {
                         if (editing) {
-                            dim(editable, match.markerRange, dimColor)
+                            marker(match.markerRange)
                         } else {
                             editable.setSpan(
                                 BulletMarkerSpan(),
@@ -384,7 +391,7 @@ object MarkdownStyler {
 
                     is MarkdownMatch.Rule -> {
                         if (editing) {
-                            dim(editable, match.range, dimColor)
+                            marker(match.range)
                         } else {
                             editable.setSpan(
                                 RuleSpan(dimColor),
@@ -398,29 +405,8 @@ object MarkdownStyler {
 
                     is MarkdownMatch.Checkbox -> {
                         applyCheckbox(editable, match, dimColor, accentColor, editing)
-                        if (!editing) {
-                            hide(
-                                editable,
-                                TextRange(match.markerRange.start - 2, match.markerRange.start)
-                            )
-                        }
-                    }
-                }
-                if (!editing) {
-                    when (match) {
-                        is MarkdownMatch.Inline -> {
-                            hide(editable, match.openMarker)
-                            hide(editable, match.closeMarker)
-                        }
-
-                        is MarkdownMatch.Link -> {
-                            hide(editable, match.openMarker)
-                            hide(editable, match.closeMarker)
-                        }
-
-                        is MarkdownMatch.Escape -> hide(editable, match.markerRange)
-
-                        else -> Unit
+                        marker(TextRange(match.markerRange.start - 2, match.markerRange.start))
+                        if (editing) marker(match.markerRange)
                     }
                 }
             }
@@ -429,11 +415,11 @@ object MarkdownStyler {
         }
     }
 
-    private fun applyHeader(editable: Editable, match: MarkdownMatch.Header, dimColor: Int) {
+    private fun applyHeader(editable: Editable, match: MarkdownMatch.Header) {
         val scale = 1.6f - match.level * 0.09f
         editable.setSpan(
             MarkdownSizeSpan(scale),
-            match.contentRange.start,
+            match.markerRange.start,
             match.contentRange.end,
             FLAG
         )
@@ -443,31 +429,6 @@ object MarkdownStyler {
             match.contentRange.end,
             FLAG
         )
-        editable.setSpan(
-            MarkdownSizeSpan(MARKER_DIM_SCALE),
-            match.markerRange.start,
-            match.markerRange.end,
-            FLAG
-        )
-        editable.setSpan(
-            MarkdownColorSpan(dimColor),
-            match.markerRange.start,
-            match.markerRange.end,
-            FLAG
-        )
-    }
-
-    private fun applyEmphasis(
-        editable: Editable,
-        span: MarkdownSpan,
-        content: TextRange,
-        openMarker: TextRange,
-        closeMarker: TextRange,
-        dimColor: Int
-    ) {
-        editable.setSpan(span, content.start, content.end, FLAG)
-        dim(editable, openMarker, dimColor)
-        dim(editable, closeMarker, dimColor)
     }
 
     private fun applyCheckbox(
@@ -477,9 +438,7 @@ object MarkdownStyler {
         accentColor: Int,
         editing: Boolean
     ) {
-        if (editing) {
-            dim(editable, match.markerRange, dimColor)
-        } else {
+        if (!editing) {
             editable.setSpan(
                 CheckboxSpan(match.checked, accentColor),
                 match.markerRange.start,
@@ -507,6 +466,18 @@ object MarkdownStyler {
     private fun dim(editable: Editable, range: TextRange, dimColor: Int) {
         if (range.start == range.end) return
         editable.setSpan(MarkdownColorSpan(dimColor), range.start, range.end, FLAG)
+    }
+
+    /** A raw marker while editing: bold, in the colour and halo of the links, as big as the text. */
+    private fun emphasize(editable: Editable, range: TextRange, color: Int, haloColor: Int) {
+        if (range.start == range.end) return
+        for (span in listOf(
+            MarkdownStyleSpan(Typeface.BOLD),
+            MarkdownColorSpan(color),
+            MarkdownLinkHaloSpan(haloColor)
+        )) {
+            editable.setSpan(span, range.start, range.end, FLAG)
+        }
     }
 
     private fun hide(editable: Editable, range: TextRange) {
