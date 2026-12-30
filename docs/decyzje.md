@@ -95,6 +95,8 @@
   - Założenia: w zapisanej liście przycisków bez ✕ trafia on na początek, włączony, a format danych jest bez zmian; pole wyboru ma 100% wysokości tekstu (było 75%), bo przy większym obwódki sąsiednich pól stykałyby się przy wysokości linii 100%; ptaszek i obwódka mają kolor przeciwny do pola.
 - **2026-12-30, znaki Markdown podczas edycji: szare jak dotąd, pogrubione, wielkości tekstu obok** (`#` wielkości swojego nagłówka). Życzenie właściciela: mają być większe i wyraźniejsze; dotąd były cienkie, a `#` miał 70% wielkości tekstu. Odrzucone: kolor linków (właściciel obejrzał na telefonie i wrócił do szarego), znaki o 25% większe od tekstu (wyższe wiersze, tekst mocniej skacze), znaki w kolorze tekstu (mylą się z treścią).
   - Założenia: adres w linku `[tekst](adres)` nie jest pogrubiony, pogrubione są tylko nawiasy; poza edycją znaki nadal są ukryte.
+- **2026-12-30, lista aplikacji: w pustym polu szukania ` ___` jak w Scratchpadzie zamiast „Szukaj”.** Życzenie właściciela; cofa napis z 2026-12-29 (`e7ff438`).
+  - Założenia: „Wybierz aplikację…” i „Ukryte aplikacje” zostają, bo mówią, po co otwarto listę.
 
 ## 2026-12-30 – aktualizacja z centrali 42cba5d → db35cbf
 
