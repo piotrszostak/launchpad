@@ -131,6 +131,8 @@ Release ma inny identyfikator niż debug, więc instaluje się obok, z własnymi
 - `recreate()` wraca na ekran główny (`onStop` → `backToHomeScreen`). Gdy ekran ma zostać, ustaw flagę w `MainViewModel` (wzór: `isResizingText`). Odtwarzany ekran działa już w `onCreate`, zanim okno jest gotowe: pasek stanu tylko przez `window.decorView.windowInsetsController`.
 - Po `adb install -r` odczekaj ok. 5 s przed `am start`: start w trakcie podmiany daje w logu awarię z kodu Androida, nie naszego.
 - Widok na cały ekran, który przyjmuje fokus (`focusableInTouchMode`), musi mieć `defaultFocusHighlightEnabled="false"`: inaczej Android kładzie na niego białą poświatę, także przy obsłudze dotykiem. W teście podświetlenie widać dopiero w drugim rysowaniu, po sekundzie (wzór: `HomeFocusHighlightTest`).
+- `grep` na telefonie nie zna `\|` i bez błędu nic nie znajduje: w skryptach dla `adb shell` pisz `grep -E 'a|b'`.
+- Liczba w ustawieniach to wiersz `ui/StepperRow.kt` z zakresem w `helper/Steps.kt`; nie dodawaj suwaków ani list. Test przebudowy ekranu ustawień wymaga `controller.windowFocusChanged(true)`: przebudowa czeka na fokus okna.
 - „Panel podglądu” w zasadach niżej oznacza tu telefon przez adb (zrzut `screencap` i `uiautomator dump`).
 
 # Jak ze mną pracować
