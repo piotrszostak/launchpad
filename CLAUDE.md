@@ -133,7 +133,7 @@ Release ma inny identyfikator niż debug, więc instaluje się obok, z własnymi
 - Dwie sesje zmieniające kod w tym folderze blokują sobie commity: bramka chce wszystkich zmian w `app/` w jednym commicie. Druga sesja zaczyna zmiany dopiero po commicie pierwszej.
 - Widok na cały ekran, który przyjmuje fokus (`focusableInTouchMode`), musi mieć `defaultFocusHighlightEnabled="false"`: inaczej Android kładzie na niego białą poświatę, także przy obsłudze dotykiem. W teście podświetlenie widać dopiero w drugim rysowaniu, po sekundzie (wzór: `HomeFocusHighlightTest`).
 - `grep` na telefonie nie zna `\|` i bez błędu nic nie znajduje: w skryptach dla `adb shell` pisz `grep -E 'a|b'`.
-- Liczba w ustawieniach to wiersz `ui/StepperRow.kt` z zakresem w `helper/Steps.kt`; nie dodawaj suwaków ani list. Test przebudowy ekranu ustawień wymaga `controller.windowFocusChanged(true)`: przebudowa czeka na fokus okna.
+- Liczba w ustawieniach to wiersz `ui/StepperRow.kt` z zakresem w `helper/Steps.kt`, bez list; suwak (`ui/SliderRow.kt`) tylko w wyglądzie zegara, gdzie podgląd pokazuje zmianę. Jednostka to procent, a gdzie się nie da, `dp`; nigdy sama liczba (poza liczbą sztuk) ani `sp`. Test przebudowy ekranu ustawień wymaga `controller.windowFocusChanged(true)`: przebudowa czeka na fokus okna.
 - „Panel podglądu” w zasadach niżej oznacza tu telefon przez adb (zrzut `screencap` i `uiautomator dump`).
 
 # Jak ze mną pracować
