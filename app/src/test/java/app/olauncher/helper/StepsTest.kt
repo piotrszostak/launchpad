@@ -6,7 +6,7 @@ import org.junit.Test
 
 class StepsTest {
     private val percent = Steps(50..150, step = 5, default = 100, suffix = "%")
-    private val lineHeight = Steps(10..20, step = 1, default = 13, decimals = 1)
+    private val lineHeight = Steps(10..20, step = 1, default = 13)
     private val margin = Steps(-16..64, step = 4, default = 0, suffix = " dp")
     private val zone = Steps(30..70, step = 5, default = 0, suffix = "%", auto = "Automatic")
 
@@ -43,45 +43,23 @@ class StepsTest {
     @Test fun typedNumberIsReadWithinRange() {
         assertEquals(112, percent.parse(" 112 % "))
         assertEquals(50, percent.parse("50"))
-        assertEquals(14, lineHeight.parse("1.4"))
-        assertEquals(14, lineHeight.parse("1,4"))
-        assertEquals(20, lineHeight.parse("2"))
         assertEquals(-8, margin.parse("-8"))
+        assertEquals(4, margin.parse("+4"))
+        assertEquals(4, margin.parse("+4 dp"))
     }
 
     @Test fun wrongNumberIsRejected() {
         listOf("", "49", "151", "abc", "99999999999", "100.5", "-").forEach {
             assertNull(it, percent.parse(it))
         }
-        listOf("0.9", "2.1", "1.35").forEach { assertNull(it, lineHeight.parse(it)) }
+        listOf("9", "21", "13.5").forEach { assertNull(it, lineHeight.parse(it)) }
     }
 
     @Test fun everyLabelCanBeTypedBack() {
         for (value in lineHeight.range) {
-            assertEquals(value, lineHeight.parse(lineHeight.number(value)))
+            assertEquals(value, lineHeight.parse(lineHeight.label(value)))
         }
-        for (value in margin.range) assertEquals(value, margin.parse(margin.number(value)))
-    }
-
-    @Test fun signedLabelShowsPlusButNumberDoesNot() {
-        val size = Steps(-20..40, step = 1, default = 0, suffix = " sp", signed = true)
-        assertEquals("+4 sp", size.label(4))
-        assertEquals("+0 sp", size.label(0))
-        assertEquals("-3 sp", size.label(-3))
-        assertEquals("4", size.number(4))
-        assertEquals(4, size.parse("+4"))
-        assertEquals(4, size.parse("+4 sp"))
-    }
-
-    @Test fun signedDecimalsUseThePhoneSeparator() {
-        val spacing = Steps(-5..20, 1, 0, decimals = 2, suffix = " em", signed = true)
-        assertEquals("+" + String.format("%.2f", 0.05) + " em", spacing.label(5))
-        assertEquals(String.format("%.2f", -0.05) + " em", spacing.label(-5))
-        assertEquals(-5, spacing.parse("-0,05"))
-        for (value in spacing.range) {
-            assertEquals(value, spacing.parse(spacing.number(value)))
-            assertEquals(value, spacing.parse(spacing.label(value)))
-        }
+        for (value in margin.range) assertEquals(value, margin.parse(margin.label(value)))
     }
 
     @Test fun savedScalesShowAsPercent() {

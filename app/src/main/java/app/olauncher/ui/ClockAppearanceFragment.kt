@@ -70,22 +70,39 @@ class ClockAppearanceFragment : BaseFragment() {
             },
             { prefs.dateFormat }
         ) { prefs.dateFormat = it }
-        val size = Steps(ClockAppearance.sizeOffsets, 1, 0, suffix = " sp", signed = true)
-        val spacing =
-            Steps(ClockAppearance.letterSpacings, 1, 0, decimals = 2, signed = true)
-        val margin = Steps(ClockAppearance.margins, 4, 0, suffix = " dp")
-        val gap = Steps(ClockAppearance.gaps, 2, 0, suffix = " dp")
-        binding.clockSize.bind(size, { prefs.clockSizeOffset }) { prefs.clockSizeOffset = it }
-        binding.dateSize.bind(size, { prefs.dateSizeOffset }) { prefs.dateSizeOffset = it }
-        binding.clockSpacing.bind(spacing, { prefs.clockLetterSpacing }) {
+        val clockPercent = { offset: Int ->
+            ClockAppearance.sizePercent(requireContext(), R.dimen.time_size, offset)
+        }
+        val datePercent = { offset: Int ->
+            ClockAppearance.sizePercent(requireContext(), R.dimen.text_large, offset)
+        }
+        binding.clockSize.bind(
+            ClockAppearance.sizeOffsets,
+            sizeSteps(clockPercent),
+            { prefs.clockSizeOffset },
+            clockPercent
+        ) { prefs.clockSizeOffset = it }
+        binding.dateSize.bind(
+            ClockAppearance.sizeOffsets,
+            sizeSteps(datePercent),
+            { prefs.dateSizeOffset },
+            datePercent
+        ) { prefs.dateSizeOffset = it }
+        val spacings = ClockAppearance.letterSpacings
+        val spacing = Steps(spacings, 1, 0, suffix = "%")
+        binding.clockSpacing.bind(spacings, spacing, { prefs.clockLetterSpacing }) {
             prefs.clockLetterSpacing = it
         }
-        binding.dateSpacing.bind(spacing, { prefs.dateLetterSpacing }) {
+        binding.dateSpacing.bind(spacings, spacing, { prefs.dateLetterSpacing }) {
             prefs.dateLetterSpacing = it
         }
-        binding.clockMargin.bind(margin, { prefs.clockMargin }) { prefs.clockMargin = it }
-        binding.dateMargin.bind(margin, { prefs.dateMargin }) { prefs.dateMargin = it }
-        binding.lineGap.bind(gap, { prefs.clockDateGap }) { prefs.clockDateGap = it }
+        val margins = ClockAppearance.margins
+        val margin = Steps(margins, 4, 0, suffix = " dp")
+        binding.clockMargin.bind(margins, margin, { prefs.clockMargin }) { prefs.clockMargin = it }
+        binding.dateMargin.bind(margins, margin, { prefs.dateMargin }) { prefs.dateMargin = it }
+        val gaps = ClockAppearance.gaps
+        val gap = Steps(gaps, 2, 0, suffix = " dp")
+        binding.lineGap.bind(gaps, gap, { prefs.clockDateGap }) { prefs.clockDateGap = it }
 
         binding.reset.setOnClickListener {
             prefs.clockFont = SAME_AS_APP_FONT
@@ -129,9 +146,21 @@ class ClockAppearanceFragment : BaseFragment() {
         }
     }
 
-    private fun StepperRow.bind(steps: Steps, current: () -> Int, save: (Int) -> Unit) {
+    /** The sizes in percent, for typing; [percent] maps a saved offset to one. */
+    private fun sizeSteps(percent: (Int) -> Int): Steps {
+        val offsets = ClockAppearance.sizeOffsets
+        return Steps(percent(offsets.first)..percent(offsets.last), 1, 100, suffix = "%")
+    }
+
+    private fun SliderRow.bind(
+        values: IntRange,
+        shown: Steps,
+        current: () -> Int,
+        toShown: (Int) -> Int = { it },
+        save: (Int) -> Unit
+    ) {
         refreshers += {
-            bind(this@ClockAppearanceFragment, steps, current()) {
+            bind(this@ClockAppearanceFragment, values, shown, current(), toShown) {
                 save(it)
                 refresh()
             }

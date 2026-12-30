@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/sliderTitle"
+            style="@style/SettingsTitle"
+            android:layout_width="0dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            tools:text="@string/letter_spacing" />
+
+        <TextView
+            android:id="@+id/sliderValue"
+            style="@style/StepperValue"
+            android:gravity="center_vertical|end"
+            tools:text="100%" />
+    </LinearLayout>
+
+    <!-- Every row has this id, so restored view state would put one row's position into all of them. -->
+    <SeekBar
+        android:id="@+id/sliderBar"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:saveEnabled="false" />
+</merge>

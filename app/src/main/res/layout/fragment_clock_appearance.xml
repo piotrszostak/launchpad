@@ -94,19 +94,19 @@
                         style="@style/SettingsSummary" />
                 </LinearLayout>
 
-                <app.olauncher.ui.StepperRow
+                <app.olauncher.ui.SliderRow
                     android:id="@+id/clockSize"
-                    style="@style/SettingsStepperRow"
+                    style="@style/SettingsSliderRow"
                     app:title="@string/clock_text_size" />
 
-                <app.olauncher.ui.StepperRow
+                <app.olauncher.ui.SliderRow
                     android:id="@+id/clockSpacing"
-                    style="@style/SettingsStepperRow"
+                    style="@style/SettingsSliderRow"
                     app:title="@string/letter_spacing" />
 
-                <app.olauncher.ui.StepperRow
+                <app.olauncher.ui.SliderRow
                     android:id="@+id/clockMargin"
-                    style="@style/SettingsStepperRow"
+                    style="@style/SettingsSliderRow"
                     app:title="@string/edge_margin" />
 
             </LinearLayout>
@@ -150,24 +150,24 @@
                         style="@style/SettingsSummary" />
                 </LinearLayout>
 
-                <app.olauncher.ui.StepperRow
+                <app.olauncher.ui.SliderRow
                     android:id="@+id/dateSize"
-                    style="@style/SettingsStepperRow"
+                    style="@style/SettingsSliderRow"
                     app:title="@string/clock_text_size" />
 
-                <app.olauncher.ui.StepperRow
+                <app.olauncher.ui.SliderRow
                     android:id="@+id/dateSpacing"
-                    style="@style/SettingsStepperRow"
+                    style="@style/SettingsSliderRow"
                     app:title="@string/letter_spacing" />
 
-                <app.olauncher.ui.StepperRow
+                <app.olauncher.ui.SliderRow
                     android:id="@+id/dateMargin"
-                    style="@style/SettingsStepperRow"
+                    style="@style/SettingsSliderRow"
                     app:title="@string/edge_margin" />
 
-                <app.olauncher.ui.StepperRow
+                <app.olauncher.ui.SliderRow
                     android:id="@+id/lineGap"
-                    style="@style/SettingsStepperRow"
+                    style="@style/SettingsSliderRow"
                     app:title="@string/clock_date_gap" />
 
             </LinearLayout>

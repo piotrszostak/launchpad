@@ -17,4 +17,8 @@
         <!-- Shows ↺ next to a changed value; for rows whose default is not obvious. -->
         <attr name="resettable" format="boolean" />
     </declare-styleable>
+
+    <declare-styleable name="SliderRow">
+        <attr name="title" />
+    </declare-styleable>
 </resources>

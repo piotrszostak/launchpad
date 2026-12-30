@@ -27,7 +27,6 @@ fun Fragment.showNumberInput(
     val field = EditText(context).apply {
         id = R.id.numberField
         inputType = InputType.TYPE_CLASS_NUMBER or
-            (if (steps.decimals > 0) InputType.TYPE_NUMBER_FLAG_DECIMAL else 0) or
             (if (steps.range.first < 0) InputType.TYPE_NUMBER_FLAG_SIGNED else 0)
         imeOptions = EditorInfo.IME_ACTION_DONE
         filters = arrayOf(InputFilter.LengthFilter(6))
@@ -35,7 +34,7 @@ fun Fragment.showNumberInput(
         minWidth = (96 * dp).toInt()
         contentDescription = title
         setSelectAllOnFocus(true)
-        setText(steps.number(current.coerceIn(steps.range)))
+        setText(current.coerceIn(steps.range).toString())
     }
     // A line of its own: the field's built-in error bubble ends up under the keyboard.
     val error = TextView(context).apply {
@@ -69,8 +68,8 @@ fun Fragment.showNumberInput(
         if (number == null) {
             error.text = getString(
                 R.string.number_out_of_range,
-                steps.number(steps.range.first),
-                steps.number(steps.range.last)
+                steps.range.first.toString(),
+                steps.range.last.toString()
             )
             error.isVisible = true
             field.selectAll()

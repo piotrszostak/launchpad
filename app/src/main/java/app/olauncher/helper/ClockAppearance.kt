@@ -60,6 +60,12 @@ object ClockAppearance {
     )
         .format(now).replace(".,", ",")
 
+    /** The size on screen as a percent of the layout's own size, [baseRes]. */
+    fun sizePercent(context: Context, baseRes: Int, offsetSp: Int): Int {
+        val base = context.resources.getDimension(baseRes)
+        return (100 * (base + offsetPx(context, offsetSp)) / base).roundToInt()
+    }
+
     private fun applyHourFormat(clock: TextClock, mode: Int) {
         val (f12, f24) = when (mode) {
             1 -> "h:mm" to "h:mm"
@@ -74,11 +80,12 @@ object ClockAppearance {
     private fun sizePx(context: Context, view: TextView, offsetSp: Int): Float {
         val base =
             (view.getTag(view.id) as? Float) ?: view.textSize.also { view.setTag(view.id, it) }
-        val offset = TypedValue.applyDimension(
-            TypedValue.COMPLEX_UNIT_SP,
-            offsetSp.toFloat(),
-            context.resources.displayMetrics
-        )
-        return base + offset
+        return base + offsetPx(context, offsetSp)
     }
+
+    private fun offsetPx(context: Context, offsetSp: Int) = TypedValue.applyDimension(
+        TypedValue.COMPLEX_UNIT_SP,
+        offsetSp.toFloat(),
+        context.resources.displayMetrics
+    )
 }
