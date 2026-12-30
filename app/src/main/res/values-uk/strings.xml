@@ -175,6 +175,7 @@
     <string name="accent_default">За замовчуванням</string>
     <string name="scratchpad_accent_preview">Посилання у вашій нотатці</string>
     <string name="format_clear_done">Очистити ✓</string>
+    <string name="format_close">Закрити клавіатуру</string>
     <string name="format_undo">Скасувати</string>
     <string name="format_checkbox">Прапорець</string>
     <string name="format_bullet">Маркований список</string>

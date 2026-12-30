@@ -173,6 +173,7 @@
     <string name="accent_default">Standard</string>
     <string name="scratchpad_accent_preview">En länk i din anteckning</string>
     <string name="format_clear_done">Rensa ✓</string>
+    <string name="format_close">Stäng tangentbordet</string>
     <string name="format_undo">Ångra</string>
     <string name="format_checkbox">Kryssruta</string>
     <string name="format_bullet">Punktlista</string>

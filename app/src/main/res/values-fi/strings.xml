@@ -30,6 +30,7 @@
     <string name="accent_default">Oletus</string>
     <string name="scratchpad_accent_preview">Linkki muistiinpanossasi</string>
     <string name="format_clear_done">Tyhjennä ✓</string>
+    <string name="format_close">Sulje näppäimistö</string>
     <string name="format_undo">Kumoa</string>
     <string name="format_checkbox">Valintaruutu</string>
     <string name="format_bullet">Luettelo</string>

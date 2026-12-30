@@ -174,6 +174,7 @@
     <string name="accent_default">Domyślny</string>
     <string name="scratchpad_accent_preview">Link w Twojej notatce</string>
     <string name="format_clear_done">Wyczyść ✓</string>
+    <string name="format_close">Zamknij klawiaturę</string>
     <string name="format_undo">Cofnij</string>
     <string name="format_checkbox">Pole wyboru</string>
     <string name="format_bullet">Lista</string>

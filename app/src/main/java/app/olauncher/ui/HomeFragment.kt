@@ -680,23 +680,16 @@ class HomeFragment :
         val toolbar = binding.formatToolbar
         if (!prefs.formatToolbar) return
         toolbar.setBackgroundColor(Color.BLACK)
-        val (undo, tools) = NoteTools.parse(prefs.noteTools)
-            .filter { it.enabled }.map { it.tool }.partition { it == NoteTool.UNDO }
-        if (undo.isEmpty() && tools.isEmpty()) return
-        binding.formatUndo.isVisible = undo.isNotEmpty()
-        binding.formatDivider.isVisible = undo.isNotEmpty() && tools.isNotEmpty()
-        binding.formatDivider.setBackgroundColor(ColorUtils.setAlphaComponent(Color.WHITE, 0x33))
-        val buttons = tools.associateWith { tool ->
+        val tools = NoteTools.parse(prefs.noteTools).filter { it.enabled }.map { it.tool }
+        if (tools.isEmpty()) return
+        tools.forEach { tool ->
             val button = layoutInflater.inflate(R.layout.note_tool, binding.formatTools, false)
             (button as ImageView).setImageResource(tool.icon)
             button.contentDescription = getString(tool.label)
-            binding.formatTools.addView(button)
-            button
-        } + (NoteTool.UNDO to binding.formatUndo)
-        buttons.forEach { (tool, button) ->
             button.setColorFilter(Color.WHITE)
             TooltipCompat.setTooltipText(button, button.contentDescription) // long-press names it
             button.setOnClickListener { useNoteTool(tool) }
+            binding.formatTools.addView(button)
         }
 
         // The layout never resizes: the toolbar just rides the keyboard's top edge over the bottom half,
@@ -736,6 +729,9 @@ class HomeFragment :
         val end = maxOf(pad.selectionStart, pad.selectionEnd).coerceAtLeast(0)
         fun format(action: MarkdownAction) = MarkdownFormatter.edit(text, start, end, action)
         val edit = when (tool) {
+            // Same as Back in MainActivity
+            NoteTool.CLOSE -> return pad.hideKeyboard()
+
             NoteTool.UNDO -> noteHistory.undo() ?: return
 
             NoteTool.PASTE -> return changeNote {

@@ -30,6 +30,7 @@
     <string name="accent_default">Mặc định</string>
     <string name="scratchpad_accent_preview">Một liên kết trong ghi chú của bạn</string>
     <string name="format_clear_done">Xóa ✓</string>
+    <string name="format_close">Đóng bàn phím</string>
     <string name="format_undo">Hoàn tác</string>
     <string name="format_checkbox">Hộp kiểm</string>
     <string name="format_bullet">Danh sách dấu đầu dòng</string>

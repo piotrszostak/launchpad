@@ -173,6 +173,7 @@
     <string name="accent_default">Predeterminado</string>
     <string name="scratchpad_accent_preview">Un enlace en tu nota</string>
     <string name="format_clear_done">Borrar ✓</string>
+    <string name="format_close">Cerrar teclado</string>
     <string name="format_undo">Deshacer</string>
     <string name="format_checkbox">Casilla</string>
     <string name="format_bullet">Lista con viñetas</string>

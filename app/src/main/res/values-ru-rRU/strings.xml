@@ -175,6 +175,7 @@
     <string name="accent_default">По умолчанию</string>
     <string name="scratchpad_accent_preview">Ссылка в вашей заметке</string>
     <string name="format_clear_done">Очистить ✓</string>
+    <string name="format_close">Закрыть клавиатуру</string>
     <string name="format_undo">Отменить</string>
     <string name="format_checkbox">Флажок</string>
     <string name="format_bullet">Маркированный список</string>

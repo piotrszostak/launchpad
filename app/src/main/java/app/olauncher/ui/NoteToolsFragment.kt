@@ -9,7 +9,6 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.ViewCompat
-import androidx.core.view.isInvisible
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -17,7 +16,6 @@ import app.olauncher.R
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.AdapterNoteToolBinding
 import app.olauncher.databinding.FragmentNoteToolsBinding
-import app.olauncher.helper.NoteTool
 import app.olauncher.helper.NoteTools
 import app.olauncher.helper.dpToPx
 import app.olauncher.helper.getColorFromAttr
@@ -52,9 +50,9 @@ class NoteToolsFragment : BaseFragment() {
         prefs.noteTools = NoteTools.format(items)
     }
 
-    /** False when [to] is outside the list or is the place of the pinned undo. */
+    /** False when [from] or [to] is outside the list. */
     private fun move(from: Int, to: Int): Boolean {
-        if (from !in 1..items.lastIndex || to !in 1..items.lastIndex) return false
+        if (from !in items.indices || to !in items.indices) return false
         items.add(to, items.removeAt(from))
         adapter.notifyItemMoved(from, to)
         save()
@@ -65,11 +63,7 @@ class NoteToolsFragment : BaseFragment() {
         override fun getMovementFlags(
             recyclerView: RecyclerView,
             viewHolder: RecyclerView.ViewHolder
-        ): Int {
-            val pinned = viewHolder.bindingAdapterPosition == 0
-            val directions = ItemTouchHelper.UP or ItemTouchHelper.DOWN
-            return makeMovementFlags(if (pinned) 0 else directions, 0)
-        }
+        ) = makeMovementFlags(ItemTouchHelper.UP or ItemTouchHelper.DOWN, 0)
 
         override fun onMove(
             recyclerView: RecyclerView,
@@ -133,7 +127,6 @@ class NoteToolsFragment : BaseFragment() {
             holder.row.icon.setImageResource(tool.icon)
             holder.row.title.setText(tool.label)
             holder.row.toggle.isChecked = enabled
-            holder.row.handle.isInvisible = tool == NoteTool.UNDO
         }
 
         private fun addMoveAction(holder: ToolHolder, label: Int, step: Int) {

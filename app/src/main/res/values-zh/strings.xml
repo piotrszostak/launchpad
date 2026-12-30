@@ -176,6 +176,7 @@
     <string name="accent_default">默认</string>
     <string name="scratchpad_accent_preview">便签中的一个链接</string>
     <string name="format_clear_done">清除 ✓</string>
+    <string name="format_close">关闭键盘</string>
     <string name="format_undo">撤消</string>
     <string name="format_checkbox">复选框</string>
     <string name="format_bullet">项目符号列表</string>

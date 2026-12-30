@@ -30,6 +30,7 @@
     <string name="accent_default">Standard</string>
     <string name="scratchpad_accent_preview">En lenke i notatet ditt</string>
     <string name="format_clear_done">Tøm ✓</string>
+    <string name="format_close">Lukk tastaturet</string>
     <string name="format_undo">Angre</string>
     <string name="format_checkbox">Avmerkingsboks</string>
     <string name="format_bullet">Punktliste</string>

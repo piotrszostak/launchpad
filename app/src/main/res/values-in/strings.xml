@@ -173,6 +173,7 @@
     <string name="accent_default">Default</string>
     <string name="scratchpad_accent_preview">Tautan di catatan Anda</string>
     <string name="format_clear_done">Bersihkan ✓</string>
+    <string name="format_close">Tutup keyboard</string>
     <string name="format_undo">Urungkan</string>
     <string name="format_checkbox">Kotak centang</string>
     <string name="format_bullet">Daftar berpoin</string>

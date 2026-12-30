@@ -30,6 +30,7 @@
     <string name="accent_default">ค่าเริ่มต้น</string>
     <string name="scratchpad_accent_preview">ลิงก์ในบันทึกของคุณ</string>
     <string name="format_clear_done">ล้าง ✓</string>
+    <string name="format_close">ปิดแป้นพิมพ์</string>
     <string name="format_undo">เลิกทำ</string>
     <string name="format_checkbox">ช่องทำเครื่องหมาย</string>
     <string name="format_bullet">รายการสัญลักษณ์</string>

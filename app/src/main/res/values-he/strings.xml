@@ -171,6 +171,7 @@
     <string name="accent_default">ברירת מחדל</string>
     <string name="scratchpad_accent_preview">קישור בהערה שלך</string>
     <string name="format_clear_done">ניקוי ✓</string>
+    <string name="format_close">סגירת המקלדת</string>
     <string name="format_undo">ביטול</string>
     <string name="format_checkbox">תיבת סימון</string>
     <string name="format_bullet">רשימת תבליטים</string>

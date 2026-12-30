@@ -175,6 +175,7 @@
     <string name="accent_default">Predefinito</string>
     <string name="scratchpad_accent_preview">Un link nella tua nota</string>
     <string name="format_clear_done">Cancella ✓</string>
+    <string name="format_close">Chiudi tastiera</string>
     <string name="format_undo">Annulla</string>
     <string name="format_checkbox">Casella di controllo</string>
     <string name="format_bullet">Elenco puntato</string>

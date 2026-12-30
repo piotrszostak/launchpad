@@ -30,6 +30,7 @@
     <string name="accent_default">Standard</string>
     <string name="scratchpad_accent_preview">Et link i din note</string>
     <string name="format_clear_done">Ryd ✓</string>
+    <string name="format_close">Luk tastaturet</string>
     <string name="format_undo">Fortryd</string>
     <string name="format_checkbox">Afkrydsningsfelt</string>
     <string name="format_bullet">Punktopstilling</string>

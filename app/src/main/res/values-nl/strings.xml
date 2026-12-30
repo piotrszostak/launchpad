@@ -175,6 +175,7 @@
     <string name="accent_default">Standaard</string>
     <string name="scratchpad_accent_preview">Een link in je notitie</string>
     <string name="format_clear_done">Wissen ✓</string>
+    <string name="format_close">Toetsenbord sluiten</string>
     <string name="format_undo">Ongedaan maken</string>
     <string name="format_checkbox">Selectievakje</string>
     <string name="format_bullet">Lijst met opsommingstekens</string>

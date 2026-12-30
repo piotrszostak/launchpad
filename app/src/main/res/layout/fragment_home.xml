@@ -284,7 +284,7 @@
 </LinearLayout>
 
     <!-- On by default (Settings > Formatting toolbar); shown only while the keyboard is up.
-         Undo stays put, the other buttons scroll; HomeFragment adds them in the user's order. -->
+         The buttons scroll; HomeFragment adds them in the user's order. -->
     <LinearLayout
         android:id="@+id/formatToolbar"
         android:layout_width="match_parent"
@@ -297,19 +297,6 @@
         android:importantForAccessibility="no"
         android:orientation="horizontal"
         android:visibility="gone">
-
-        <ImageButton
-            android:id="@+id/formatUndo"
-            style="@style/ScratchpadTool"
-            android:layout_marginStart="8dp"
-            android:contentDescription="@string/format_undo"
-            android:src="@drawable/ic_format_undo" />
-
-        <View
-            android:id="@+id/formatDivider"
-            android:layout_width="1dp"
-            android:layout_height="24dp"
-            android:layout_marginStart="8dp" />
 
         <HorizontalScrollView
             android:layout_width="0dp"

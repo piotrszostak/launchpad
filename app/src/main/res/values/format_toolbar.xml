@@ -15,6 +15,7 @@
     <string name="accent_default">Default</string>
     <string name="scratchpad_accent_preview">A link in your note</string>
     <string name="format_clear_done">Clear ✓</string>
+    <string name="format_close">Close keyboard</string>
     <string name="format_undo">Undo</string>
     <string name="format_checkbox">Checkbox</string>
     <string name="format_bullet">Bulleted list</string>

@@ -175,6 +175,7 @@
     <string name="accent_default">Standard</string>
     <string name="scratchpad_accent_preview">Ein Link in deiner Notiz</string>
     <string name="format_clear_done">Leeren ✓</string>
+    <string name="format_close">Tastatur schließen</string>
     <string name="format_undo">Rückgängig</string>
     <string name="format_checkbox">Kontrollkästchen</string>
     <string name="format_bullet">Aufzählung</string>

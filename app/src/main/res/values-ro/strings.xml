@@ -30,6 +30,7 @@
     <string name="accent_default">Prestabilit</string>
     <string name="scratchpad_accent_preview">Un link din notița ta</string>
     <string name="format_clear_done">Șterge ✓</string>
+    <string name="format_close">Închide tastatura</string>
     <string name="format_undo">Anulează</string>
     <string name="format_checkbox">Casetă de selectare</string>
     <string name="format_bullet">Listă cu marcatori</string>

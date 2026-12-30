@@ -30,6 +30,7 @@
     <string name="accent_default">기본값</string>
     <string name="scratchpad_accent_preview">메모 속 링크</string>
     <string name="format_clear_done">지우기 ✓</string>
+    <string name="format_close">키보드 닫기</string>
     <string name="format_undo">실행취소</string>
     <string name="format_checkbox">체크박스</string>
     <string name="format_bullet">글머리기호 목록</string>

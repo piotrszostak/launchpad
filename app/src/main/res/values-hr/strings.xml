@@ -173,6 +173,7 @@
     <string name="accent_default">Zadano</string>
     <string name="scratchpad_accent_preview">Poveznica u vašoj bilješci</string>
     <string name="format_clear_done">Očisti ✓</string>
+    <string name="format_close">Zatvori tipkovnicu</string>
     <string name="format_undo">Poništi</string>
     <string name="format_checkbox">Potvrdni okvir</string>
     <string name="format_bullet">Popis s oznakama</string>

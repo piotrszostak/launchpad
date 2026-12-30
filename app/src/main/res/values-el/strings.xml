@@ -30,6 +30,7 @@
     <string name="accent_default">Προεπιλογή</string>
     <string name="scratchpad_accent_preview">Ένας σύνδεσμος στη σημείωσή σας</string>
     <string name="format_clear_done">Εκκαθάριση ✓</string>
+    <string name="format_close">Κλείσιμο πληκτρολογίου</string>
     <string name="format_undo">Αναίρεση</string>
     <string name="format_checkbox">Πλαίσιο ελέγχου</string>
     <string name="format_bullet">Λίστα με κουκκίδες</string>

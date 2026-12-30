@@ -30,6 +30,7 @@
     <string name="accent_default">डिफ़ॉल्ट</string>
     <string name="scratchpad_accent_preview">आपके नोट में एक लिंक</string>
     <string name="format_clear_done">साफ़ करें ✓</string>
+    <string name="format_close">कीबोर्ड बंद करें</string>
     <string name="format_undo">पहले जैसा करें</string>
     <string name="format_checkbox">चेकबॉक्स</string>
     <string name="format_bullet">बुलेट सूची</string>
