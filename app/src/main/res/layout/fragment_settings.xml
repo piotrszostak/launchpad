@@ -119,6 +119,7 @@
                 <app.olauncher.ui.StepperRow
                     android:id="@+id/homeBottomMargin"
                     style="@style/SettingsStepperRow"
+                    app:resettable="true"
                     app:title="@string/home_bottom_margin" />
 
                 <LinearLayout style="@style/SettingsSwitchRow">
@@ -230,6 +231,7 @@
                 <app.olauncher.ui.StepperRow
                     android:id="@+id/scratchpadLineSpacing"
                     style="@style/SettingsStepperRow"
+                    app:resettable="true"
                     app:title="@string/scratchpad_line_height" />
 
                 <LinearLayout style="@style/SettingsRow">

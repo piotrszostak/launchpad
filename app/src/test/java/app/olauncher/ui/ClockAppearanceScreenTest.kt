@@ -104,12 +104,8 @@ class ClockAppearanceScreenTest {
     }
 
     @Test
-    fun rowResetReturnsToZero() {
-        assertTrue(part(R.id.clockSize, R.id.stepperReset).isVisible)
-        tap(R.id.clockSize, R.id.stepperReset)
-        assertEquals(0, prefs.clockSizeOffset)
-        assertEquals("+0 sp", valueOf(R.id.clockSize))
-        assertFalse(part(R.id.clockSize, R.id.stepperReset).isVisible)
+    fun changedRowsHaveNoResetOfTheirOwn() {
+        rows.forEach { assertFalse(part(it, R.id.stepperReset).isVisible) }
     }
 
     @Test
@@ -138,7 +134,6 @@ class ClockAppearanceScreenTest {
             "0 dp"
         )
         assertEquals(zeros, rows.map { valueOf(it) })
-        rows.forEach { assertFalse(part(it, R.id.stepperReset).isVisible) }
         tap(R.id.clockSize, R.id.stepperPlus)
         assertEquals(1, prefs.clockSizeOffset)
     }

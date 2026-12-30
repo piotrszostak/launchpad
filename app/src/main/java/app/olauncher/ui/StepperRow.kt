@@ -7,19 +7,24 @@ import android.view.View
 import android.widget.LinearLayout
 import androidx.core.content.withStyledAttributes
 import androidx.core.view.isInvisible
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import app.olauncher.R
 import app.olauncher.databinding.StepperRowBinding
 import app.olauncher.helper.Steps
 
-/** A settings row for a number: reset (only when changed), minus, the value (tap to type it), plus. */
+/** A settings row for a number: reset (if resettable and changed), minus, the value (tap to type it), plus. */
 class StepperRow(context: Context, attrs: AttributeSet?) : LinearLayout(context, attrs) {
     private val binding = StepperRowBinding.inflate(LayoutInflater.from(context), this)
+
+    private var resettable = false
 
     init {
         context.withStyledAttributes(attrs, R.styleable.StepperRow) {
             binding.stepperTitle.text = getText(R.styleable.StepperRow_title)
+            resettable = getBoolean(R.styleable.StepperRow_resettable, false)
         }
+        binding.stepperReset.isVisible = resettable
         val title = binding.stepperTitle.text
         fun describe(button: View, action: Int) {
             button.contentDescription = "$title, ${context.getString(action)}"
@@ -34,7 +39,7 @@ class StepperRow(context: Context, attrs: AttributeSet?) : LinearLayout(context,
         var value = saved
         fun show() {
             binding.stepperValue.text = steps.label(value)
-            binding.stepperReset.isInvisible = value == steps.default
+            if (resettable) binding.stepperReset.isInvisible = value == steps.default
             enable(binding.stepperMinus, value > steps.min)
             enable(binding.stepperPlus, value < steps.range.last)
         }

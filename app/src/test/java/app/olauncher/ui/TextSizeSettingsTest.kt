@@ -86,7 +86,7 @@ class TextSizeSettingsTest {
         assertFalse(part(row, R.id.stepperReset).isVisible)
         tap(row, R.id.stepperPlus)
         assertEquals(1.4f, prefs.scratchpadLineSpacing)
-        assertEquals(1.4f, valueOf(row).replace(',', '.').toFloat())
+        assertEquals("140%", valueOf(row))
         assertTrue(part(row, R.id.stepperReset).isVisible)
         tap(row, R.id.stepperMinus)
         tap(row, R.id.stepperMinus)
@@ -94,6 +94,37 @@ class TextSizeSettingsTest {
         tap(row, R.id.stepperReset)
         assertEquals(1.3f, prefs.scratchpadLineSpacing)
         assertFalse(part(row, R.id.stepperReset).isVisible)
+    }
+
+    @Test
+    fun onlyRowsWithoutAnObviousDefaultCanBeReset() {
+        val rows = listOf(
+            R.id.homeAppsNum,
+            R.id.homeColumns,
+            R.id.appTextScale,
+            R.id.appSpacing,
+            R.id.homeZone,
+            R.id.homeBottomMargin,
+            R.id.scratchpadSize,
+            R.id.scratchpadLineSpacing,
+            R.id.textSize
+        )
+        rows.forEach {
+            tap(
+                it,
+                if (it ==
+                    R.id.homeColumns
+                ) {
+                    R.id.stepperMinus
+                } else {
+                    R.id.stepperPlus
+                }
+            )
+        }
+        assertEquals(
+            listOf(R.id.homeBottomMargin, R.id.scratchpadLineSpacing),
+            rows.filter { part(it, R.id.stepperReset).isVisible }
+        )
     }
 
     @Test
@@ -110,8 +141,9 @@ class TextSizeSettingsTest {
         assertFalse(type(R.id.appTextScale, "137").isShowing)
         assertEquals(1.37f, prefs.appTextScale)
         assertEquals("137%", valueOf(R.id.appTextScale))
-        type(R.id.appSpacing, "1,4")
-        assertEquals(1.4f, prefs.appSpacing)
+        type(R.id.appSpacing, "145")
+        assertEquals(1.45f, prefs.appSpacing)
+        assertEquals("145%", valueOf(R.id.appSpacing))
     }
 
     @Test

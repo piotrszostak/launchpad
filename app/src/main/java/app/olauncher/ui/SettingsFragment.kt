@@ -650,14 +650,16 @@ class SettingsFragment :
             Steps(0..320, 8, 56, suffix = " dp"),
             prefs.homeBottomMargin
         ) { prefs.homeBottomMargin = it }
-        binding.appSpacing.bind(this, Steps(5..20, 1, 10, 1), Math.round(prefs.appSpacing * 10)) {
-            prefs.appSpacing = it / 10f
-        }
+        binding.appSpacing.bind(
+            this,
+            Steps(50..200, 10, 100, suffix = "%"),
+            scalePercent(prefs.appSpacing)
+        ) { prefs.appSpacing = it / 100f }
         binding.scratchpadLineSpacing.bind(
             this,
-            Steps(10..20, 1, 13, 1),
-            Math.round(prefs.scratchpadLineSpacing * 10)
-        ) { prefs.scratchpadLineSpacing = it / 10f }
+            Steps(100..200, 10, 130, suffix = "%"),
+            scalePercent(prefs.scratchpadLineSpacing)
+        ) { prefs.scratchpadLineSpacing = it / 100f }
         val names = textSizes(scalePercent(MAX_TEXT_SCALE))
         binding.appTextScale.bind(this, names, scalePercent(prefs.appTextScale)) {
             prefs.appTextScale = it / 100f

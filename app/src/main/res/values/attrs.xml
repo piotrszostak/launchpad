@@ -14,5 +14,7 @@
 
     <declare-styleable name="StepperRow">
         <attr name="title" />
+        <!-- Shows ↺ next to a changed value; for rows whose default is not obvious. -->
+        <attr name="resettable" format="boolean" />
     </declare-styleable>
 </resources>
