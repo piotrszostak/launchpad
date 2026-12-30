@@ -174,13 +174,17 @@ class CheckboxSpan(val checked: Boolean, private val color: Int) :
     MarkdownSpan {
     private val bounds = Rect()
 
+    /** Same rule as the note's shadow (HomeFragment): dark around a light colour, light around a dark one. */
+    private val contrast =
+        if (ColorUtils.calculateLuminance(color) < 0.5) Color.WHITE else Color.BLACK
+
     override fun getSize(
         paint: Paint,
         text: CharSequence,
         start: Int,
         end: Int,
         fm: Paint.FontMetricsInt?
-    ): Int = (paint.textSize * 1.2f).toInt()
+    ): Int = (paint.textSize * (GAP_BEFORE + BOX + GAP_AFTER)).toInt()
 
     override fun draw(
         canvas: Canvas,
@@ -193,36 +197,63 @@ class CheckboxSpan(val checked: Boolean, private val color: Int) :
         bottom: Int,
         paint: Paint
     ) {
-        val boxSize = paint.textSize * 0.75f
-        val boxLeft = x + paint.textSize * 0.1f
+        val boxSize = paint.textSize * BOX
+        val boxLeft = x + paint.textSize * GAP_BEFORE
         paint.getTextBounds("H", 0, 1, bounds)
         val boxTop = y + bounds.exactCenterY() - boxSize / 2f
         val rect = RectF(boxLeft, boxTop, boxLeft + boxSize, boxTop + boxSize)
-        val cornerRadius = boxSize * 0.2f
+        val outline = paint.textSize * OUTLINE
+        val frame = boxSize * FRAME
 
-        val boxPaint = Paint(paint).apply {
-            isAntiAlias = true
-            style = if (checked) Paint.Style.FILL else Paint.Style.STROKE
-            strokeWidth = boxSize * 0.08f
-            color = this@CheckboxSpan.color
-        }
-        canvas.drawRoundRect(rect, cornerRadius, cornerRadius, boxPaint)
-
+        // A new paint, not a copy of the note's: that one carries the text shadow.
+        val pen = Paint(Paint.ANTI_ALIAS_FLAG)
         if (checked) {
-            val checkPaint = Paint(paint).apply {
-                isAntiAlias = true
-                style = Paint.Style.STROKE
-                strokeWidth = boxSize * 0.12f
-                strokeCap = Paint.Cap.ROUND
-                color = Color.WHITE
-            }
+            pen.color = contrast
+            drawBox(canvas, rect, -outline, pen)
+            pen.color = color
+            drawBox(canvas, rect, 0f, pen)
+
+            pen.color = contrast
+            pen.style = Paint.Style.STROKE
+            pen.strokeWidth = boxSize * TICK
+            pen.strokeCap = Paint.Cap.ROUND
             val path = Path().apply {
                 moveTo(rect.left + boxSize * 0.22f, rect.top + boxSize * 0.55f)
                 lineTo(rect.left + boxSize * 0.42f, rect.top + boxSize * 0.75f)
                 lineTo(rect.left + boxSize * 0.8f, rect.top + boxSize * 0.28f)
             }
-            canvas.drawPath(path, checkPaint)
+            canvas.drawPath(path, pen)
+        } else {
+            // The frame lies inside the box, so both states are equally big; outlined on both sides.
+            pen.style = Paint.Style.STROKE
+            pen.color = contrast
+            pen.strokeWidth = frame + 2 * outline
+            drawBox(canvas, rect, frame / 2f, pen)
+            pen.color = color
+            pen.strokeWidth = frame
+            drawBox(canvas, rect, frame / 2f, pen)
         }
+    }
+
+    /** The box shrunk by [inset] on every side (grown when negative), its corners following along. */
+    private fun drawBox(canvas: Canvas, box: RectF, inset: Float, pen: Paint) {
+        val rect = RectF(box).apply { inset(inset, inset) }
+        val radius = box.width() * CORNER - inset
+        canvas.drawRoundRect(rect, radius, radius, pen)
+    }
+
+    private companion object {
+        // Parts of the text size. A bigger BOX would make the outlines of two boxes meet at 100% line
+        // spacing.
+        const val BOX = 1f
+        const val OUTLINE = 0.05f
+        const val GAP_BEFORE = 0.1f + OUTLINE
+        const val GAP_AFTER = 0.35f + OUTLINE
+
+        // Parts of the box.
+        const val CORNER = 0.2f
+        const val FRAME = 0.12f
+        const val TICK = 0.16f
     }
 }
 
