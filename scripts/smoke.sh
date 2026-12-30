@@ -52,6 +52,8 @@ check_home() {
 }
 
 $A install -r "$APK"
+# Start w trakcie podmiany APK daje awarię z kodu Androida (GraphicsEnvironment), nie forka.
+sleep 5
 $A logcat -c
 $A shell am start -W -n "$PKG/app.olauncher.MainActivity" >/dev/null
 check_home "start"
