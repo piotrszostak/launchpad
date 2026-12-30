@@ -22,6 +22,7 @@
     <string name="scratchpad_font">แบบอักษรกระดาษทด</string>
     <string name="scratchpad">กระดาษทด</string>
     <string name="format_toolbar">แถบเครื่องมือจัดรูปแบบ</string>
+    <string name="font_same_as_app">เหมือนในแอป</string>
     <string name="font_sans">Sans</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Mono</string>

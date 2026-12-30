@@ -167,6 +167,7 @@
     <string name="scratchpad_font">Шрифт блокнота</string>
     <string name="scratchpad">Блокнот</string>
     <string name="format_toolbar">Панель форматирования</string>
+    <string name="font_same_as_app">Как в приложении</string>
     <string name="font_sans">Sans</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Mono</string>

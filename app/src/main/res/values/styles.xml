@@ -51,13 +51,42 @@
         <item name="android:textColor">?attr/primaryColor</item>
         <item name="android:editTextColor">?attr/primaryColor</item>
         <item name="android:textColorHint">?attr/primaryColor</item>
-        <item name="android:fontFamily">sans-serif</item>
         <item name="android:inputType">textCapSentences|textNoSuggestions</item>
         <item name="android:cursorVisible">false</item>
     </style>
 
-    <!-- Fonts: system sans-serif (Roboto on Pixel, OEM font elsewhere), regular weight; clock/date medium.
-         Deliberately not bundling Roboto (~150KB/weight) — revisit if cross-device consistency matters. -->
+    <!-- The font of the whole app, laid over AppTheme (NoteFont.overlay). Sans needs none: it is the
+         system's own. A fontFamily set in a style or layout would win over the user's choice. -->
+    <style name="AppFontSerif">
+        <item name="android:fontFamily">serif</item>
+        <item name="fontFamily">serif</item>
+    </style>
+
+    <style name="AppFontMono">
+        <item name="android:fontFamily">monospace</item>
+        <item name="fontFamily">monospace</item>
+    </style>
+
+    <style name="AppFontSpaceGrotesk">
+        <item name="android:fontFamily">@font/note_space_grotesk</item>
+        <item name="fontFamily">@font/note_space_grotesk</item>
+    </style>
+
+    <style name="AppFontInter">
+        <item name="android:fontFamily">@font/note_inter</item>
+        <item name="fontFamily">@font/note_inter</item>
+    </style>
+
+    <style name="AppFontJetBrainsMono">
+        <item name="android:fontFamily">@font/note_jetbrains_mono</item>
+        <item name="fontFamily">@font/note_jetbrains_mono</item>
+    </style>
+
+    <style name="AppFontAtkinsonHyperlegible">
+        <item name="android:fontFamily">@font/note_atkinson_hyperlegible</item>
+        <item name="fontFamily">@font/note_atkinson_hyperlegible</item>
+    </style>
+
     <style name="TextDefault" parent="@android:style/TextAppearance.Large">
         <item name="android:textColor">@drawable/text_colors_default</item>
         <item name="android:textColorHint">?attr/primaryColorTrans80</item>
@@ -68,7 +97,6 @@
     </style>
 
     <style name="TextLarge" parent="TextDefault">
-        <item name="android:fontFamily">sans-serif</item>
         <item name="android:textSize">@dimen/text_large</item>
     </style>
 
@@ -93,7 +121,7 @@
     <style name="SettingsHeader" parent="TextDefault">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textFontWeight" tools:targetApi="p">500</item>
         <item name="android:textSize">14sp</item>
         <item name="android:textColor">?attr/primaryColorTrans80</item>
         <item name="android:paddingStart">32dp</item>

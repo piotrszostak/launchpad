@@ -9,8 +9,10 @@ import android.widget.SeekBar
 import android.widget.TextView
 import app.olauncher.R
 import app.olauncher.data.Prefs
+import app.olauncher.data.SAME_AS_APP_FONT
 import app.olauncher.databinding.FragmentClockAppearanceBinding
 import app.olauncher.helper.ClockAppearance
+import app.olauncher.helper.NoteFont
 
 /** Edits clock/date look; every change is written to [Prefs] immediately and the preview re-applied. */
 class ClockAppearanceFragment : BaseFragment() {
@@ -36,13 +38,12 @@ class ClockAppearanceFragment : BaseFragment() {
         // Same alignment as the home screen.
         binding.preview.gravity = prefs.homeAlignment or Gravity.CENTER_VERTICAL
 
-        binding.clockFont.bind(R.string.font, ClockAppearance.fonts, { prefs.clockFont }) {
-            prefs.clockFont =
-                it
+        val fonts = NoteFont.entries.map { it.sample(requireContext()) to it }
+        binding.clockFont.bind(R.string.font, fonts, { NoteFont.of(prefs.clockFont) }) {
+            prefs.clockFont = it.key
         }
-        binding.dateFont.bind(R.string.font, ClockAppearance.fonts, { prefs.dateFont }) {
-            prefs.dateFont =
-                it
+        binding.dateFont.bind(R.string.font, fonts, { NoteFont.of(prefs.dateFont) }) {
+            prefs.dateFont = it.key
         }
         binding.clockWeight.bind(R.string.weight, ClockAppearance.weights, { prefs.clockWeight }) {
             prefs.clockWeight =
@@ -103,8 +104,8 @@ class ClockAppearanceFragment : BaseFragment() {
         }
 
         binding.reset.setOnClickListener {
-            prefs.clockFont = "sans"
-            prefs.dateFont = "sans"
+            prefs.clockFont = SAME_AS_APP_FONT
+            prefs.dateFont = SAME_AS_APP_FONT
             prefs.clockWeight = 500
             prefs.dateWeight = 500
             prefs.clockSizeOffset = 0
@@ -140,11 +141,11 @@ class ClockAppearanceFragment : BaseFragment() {
     /** A settings row: [this] is its summary, the row opens a single-choice dialog. */
     private fun <T> TextView.bind(
         title: Int,
-        options: List<Pair<String, T>>,
+        options: List<Pair<CharSequence, T>>,
         current: () -> T,
         save: (T) -> Unit
     ) {
-        refreshers += { text = options.firstOrNull { it.second == current() }?.first }
+        refreshers += { text = options.firstOrNull { it.second == current() }?.first?.toString() }
         (parent as View).setOnClickListener {
             showChoices(getString(title), options, current()) {
                 save(it)

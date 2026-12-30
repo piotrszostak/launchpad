@@ -167,6 +167,7 @@
     <string name="scratchpad_font">Fonte do bloco de notas</string>
     <string name="scratchpad">Bloco de notas</string>
     <string name="format_toolbar">Barra de formatação</string>
+    <string name="font_same_as_app">Igual ao app</string>
     <string name="font_sans">Sans</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Mono</string>

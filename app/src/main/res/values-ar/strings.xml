@@ -164,6 +164,7 @@
     <string name="scratchpad_font">خط المفكرة</string>
     <string name="scratchpad">المفكرة</string>
     <string name="format_toolbar">شريط التنسيق</string>
+    <string name="font_same_as_app">مثل التطبيق</string>
     <string name="font_sans">Sans</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Mono</string>

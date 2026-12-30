@@ -100,6 +100,7 @@ class SettingsFragment :
         populateKeyboardText()
         populateScratchpadOptions()
         populateTextColour()
+        populateAppFont()
         binding.appIcons.isChecked = prefs.showAppIcons
         populateLockSettings()
         populateLayoutSettings()
@@ -229,6 +230,16 @@ class SettingsFragment :
             ) {
                 prefs.scratchpadFont = it.key
                 populateScratchpadOptions()
+            }
+
+            R.id.appFont -> pick(
+                R.string.font,
+                NoteFont.forApp.map { it.sample(requireContext()) to it },
+                NoteFont.ofApp(prefs)
+            ) {
+                prefs.appFont = it.key
+                populateAppFont()
+                rebuildSoon()
             }
 
             R.id.scratchpadAccent -> {
@@ -372,7 +383,7 @@ class SettingsFragment :
             binding.scratchpadAccent, binding.formatToolbarToggle,
             binding.toggleLock, binding.alignment, binding.statusBar,
             binding.dateTime, binding.swipeLeftApp, binding.swipeRightApp, binding.swipeDownAction,
-            binding.textColour, binding.appIcons,
+            binding.textColour, binding.appIcons, binding.appFont,
             binding.dateTimeTop, binding.syncFolder
         ).forEach { v -> (v.parent as View).setOnClickListener { onClick(v) } }
         listOf(
@@ -660,16 +671,16 @@ class SettingsFragment :
             scalePercent(prefs.textSizeScale)
         ) {
             prefs.textSizeScale = it / 100f
-            resizeSoon()
+            rebuildSoon()
         }
     }
 
     private fun textSizes(max: Int) = Steps(50..max, 5, 100, suffix = "%")
 
-    // The new overall size needs a rebuilt screen; waiting lets several taps in a row count as one.
+    // The new overall size or font needs a rebuilt screen; waiting lets several taps in a row count as one.
     private var resize: Job? = null
 
-    private fun resizeSoon() {
+    private fun rebuildSoon() {
         resize?.cancel()
         resize = viewLifecycleOwner.lifecycleScope.launch {
             // A dialog on top, e.g. for typing a number, would be closed by the rebuild.
@@ -695,6 +706,10 @@ class SettingsFragment :
         binding.scratchpadAccent.setTextColor(prefs.scratchpadAccent)
         binding.formatToolbarToggle.isChecked = prefs.formatToolbar
         binding.toolbarButtons.isVisible = prefs.formatToolbar
+    }
+
+    private fun populateAppFont() {
+        binding.appFont.text = NoteFont.ofApp(prefs).name(requireContext())
     }
 
     private fun populateTextColour() {

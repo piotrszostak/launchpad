@@ -65,7 +65,7 @@ class SettingsGroupsTest {
             ),
             groups["Ekran główny"]
         )
-        assertEquals(listOf("Rozmiar całego tekstu"), groups["Tekst w całej aplikacji"])
+        assertEquals(listOf("Czcionka", "Rozmiar całego tekstu"), groups["Tekst w całej aplikacji"])
     }
 
     /** The first text of every row is its title. */

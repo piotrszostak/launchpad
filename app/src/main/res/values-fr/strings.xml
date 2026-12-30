@@ -166,6 +166,7 @@
     <string name="scratchpad_font">Police du bloc-notes</string>
     <string name="scratchpad">Bloc-notes</string>
     <string name="format_toolbar">Barre de mise en forme</string>
+    <string name="font_same_as_app">Comme dans l\'application</string>
     <string name="font_sans">Sans</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Mono</string>

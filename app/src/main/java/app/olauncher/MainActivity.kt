@@ -22,6 +22,7 @@ import androidx.navigation.findNavController
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.ActivityMainBinding
+import app.olauncher.helper.NoteFont
 import app.olauncher.helper.collectWhileStarted
 import app.olauncher.helper.hasBeenHours
 import app.olauncher.helper.hideKeyboard
@@ -59,6 +60,7 @@ class MainActivity : AppCompatActivity() {
         // The only theme is dark; this keeps system dialogs and widgets dark too.
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         super.onCreate(savedInstanceState)
+        NoteFont.ofApp(prefs).overlay.let { if (it != 0) theme.applyStyle(it, true) }
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

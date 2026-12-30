@@ -165,6 +165,7 @@
     <string name="scratchpad_font">Font catatan</string>
     <string name="scratchpad">Catatan</string>
     <string name="format_toolbar">Bilah format</string>
+    <string name="font_same_as_app">Sama dengan aplikasi</string>
     <string name="font_sans">Sans</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Mono</string>

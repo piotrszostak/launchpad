@@ -166,6 +166,7 @@
     <string name="scratchpad_font">Czcionka notatnika</string>
     <string name="scratchpad">Notatnik</string>
     <string name="format_toolbar">Pasek formatowania</string>
+    <string name="font_same_as_app">Jak w aplikacji</string>
     <string name="font_sans">Sans</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Mono</string>

@@ -167,6 +167,7 @@
     <string name="scratchpad_font">Schriftart des Notizblocks</string>
     <string name="scratchpad">Notizblock</string>
     <string name="format_toolbar">Formatierungsleiste</string>
+    <string name="font_same_as_app">Wie in der App</string>
     <string name="font_sans">Sans</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Mono</string>

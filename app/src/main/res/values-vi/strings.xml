@@ -22,6 +22,7 @@
     <string name="scratchpad_font">Phông chữ sổ nháp</string>
     <string name="scratchpad">Sổ nháp</string>
     <string name="format_toolbar">Thanh định dạng</string>
+    <string name="font_same_as_app">Giống ứng dụng</string>
     <string name="font_sans">Sans</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Mono</string>

@@ -165,6 +165,7 @@
     <string name="scratchpad_font">Typsnitt för anteckningsblocket</string>
     <string name="scratchpad">Anteckningsblock</string>
     <string name="format_toolbar">Formateringsfält</string>
+    <string name="font_same_as_app">Samma som i appen</string>
     <string name="font_sans">Sans</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Mono</string>

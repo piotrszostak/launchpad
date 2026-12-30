@@ -22,6 +22,7 @@
     <string name="scratchpad_font">Muistion fontti</string>
     <string name="scratchpad">Muistio</string>
     <string name="format_toolbar">Muotoilupalkki</string>
+    <string name="font_same_as_app">Sama kuin sovelluksessa</string>
     <string name="font_sans">Sans</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Mono</string>

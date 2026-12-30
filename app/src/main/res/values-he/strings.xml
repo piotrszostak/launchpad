@@ -163,6 +163,7 @@
     <string name="scratchpad_font">גופן הפנקס</string>
     <string name="scratchpad">פנקס</string>
     <string name="format_toolbar">סרגל עיצוב</string>
+    <string name="font_same_as_app">כמו באפליקציה</string>
     <string name="font_sans">Sans</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Mono</string>

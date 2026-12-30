@@ -171,11 +171,11 @@ class Prefs(context: Context) {
         set(value) = prefs.edit { putInt(CLOCK_HOUR_FORMAT, value).apply() }
 
     var clockFont: String
-        get() = prefs.getString(CLOCK_FONT, "sans") ?: "sans"
+        get() = prefs.getString(CLOCK_FONT, null) ?: SAME_AS_APP_FONT
         set(value) = prefs.edit { putString(CLOCK_FONT, value).apply() }
 
     var dateFont: String
-        get() = prefs.getString(DATE_FONT, "sans") ?: "sans"
+        get() = prefs.getString(DATE_FONT, null) ?: SAME_AS_APP_FONT
         set(value) = prefs.edit { putString(DATE_FONT, value).apply() }
 
     var clockWeight: Int
@@ -220,7 +220,7 @@ class Prefs(context: Context) {
         set(value) = prefs.edit { putInt(CLOCK_DATE_GAP, value).apply() }
 
     var scratchpadFont: String
-        get() = prefs.getString(SCRATCHPAD_FONT, "sans-serif") ?: "sans-serif"
+        get() = prefs.getString(SCRATCHPAD_FONT, null) ?: SAME_AS_APP_FONT
         set(value) = prefs.edit { putString(SCRATCHPAD_FONT, value).apply() }
 
     /** Link colour in the scratchpad. */
@@ -459,6 +459,11 @@ class Prefs(context: Context) {
         get() = prefs.getString("NOTE_TOOLS", "").toString()
         set(value) = prefs.edit { putString("NOTE_TOOLS", value) }
 
+    /** The font of the whole app, see [app.olauncher.helper.NoteFont]. */
+    var appFont: String
+        get() = prefs.getString("APP_FONT", null) ?: "sans-serif"
+        set(value) = prefs.edit { putString("APP_FONT", value) }
+
     /** Everything except the note and sync folder, which live in their own prefs file. */
     val allSettings: Map<String, *> get() = prefs.all
 
@@ -476,6 +481,9 @@ class Prefs(context: Context) {
         }
     }
 }
+
+/** Saved as the font of the note, the clock or the date when it follows [Prefs.appFont]. */
+const val SAME_AS_APP_FONT = "app"
 
 /** Most apps the home screen shows; the saved slots go up to [Constants.HOME_SLOTS]. */
 const val MAX_HOME_APPS = 14

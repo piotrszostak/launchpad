@@ -268,6 +268,17 @@
 
             <LinearLayout style="@style/SettingsCard">
 
+                <LinearLayout style="@style/SettingsRow">
+
+                    <TextView
+                        style="@style/SettingsTitle"
+                        android:text="@string/font" />
+
+                    <TextView
+                        android:id="@+id/appFont"
+                        style="@style/SettingsSummary" />
+                </LinearLayout>
+
                 <app.olauncher.ui.StepperRow
                     android:id="@+id/textSize"
                     style="@style/SettingsStepperRow"

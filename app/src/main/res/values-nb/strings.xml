@@ -22,6 +22,7 @@
     <string name="scratchpad_font">Skrifttype i kladdeblokken</string>
     <string name="scratchpad">Kladdeblokk</string>
     <string name="format_toolbar">Formateringslinje</string>
+    <string name="font_same_as_app">Som i appen</string>
     <string name="font_sans">Sans</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Mono</string>

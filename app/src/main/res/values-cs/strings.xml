@@ -22,6 +22,7 @@
     <string name="scratchpad_font">Písmo zápisníku</string>
     <string name="scratchpad">Zápisník</string>
     <string name="format_toolbar">Panel formátování</string>
+    <string name="font_same_as_app">Jako v aplikaci</string>
     <string name="font_sans">Sans</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Mono</string>

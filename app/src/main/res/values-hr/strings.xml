@@ -165,6 +165,7 @@
     <string name="scratchpad_font">Font bilježnice</string>
     <string name="scratchpad">Bilježnica</string>
     <string name="format_toolbar">Alatna traka za oblikovanje</string>
+    <string name="font_same_as_app">Kao u aplikaciji</string>
     <string name="font_sans">Sans</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Mono</string>

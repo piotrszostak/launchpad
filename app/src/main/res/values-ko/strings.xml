@@ -22,6 +22,7 @@
     <string name="scratchpad_font">메모장 글꼴</string>
     <string name="scratchpad">메모장</string>
     <string name="format_toolbar">서식 도구 모음</string>
+    <string name="font_same_as_app">앱과 동일</string>
     <string name="font_sans">Sans</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Mono</string>

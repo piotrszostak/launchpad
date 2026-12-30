@@ -167,6 +167,7 @@
     <string name="scratchpad_font">Not defteri yazı tipi</string>
     <string name="scratchpad">Not defteri</string>
     <string name="format_toolbar">Biçimlendirme araç çubuğu</string>
+    <string name="font_same_as_app">Uygulamadaki gibi</string>
     <string name="font_sans">Sans</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Mono</string>

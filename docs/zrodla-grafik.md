@@ -13,7 +13,7 @@
 | `app/src/main/res/drawable/ic_remove.xml` | [Material Icons, `remove`](https://github.com/google/material-design-icons/blob/master/src/content/remove/materialicons/24px.svg), kształt porównany z oryginałem 2026-12-30, zmieniony kolor | Apache 2.0 |
 | `app/src/main/res/drawable/ic_reset.xml` | [Material Icons, `replay`](https://github.com/google/material-design-icons/blob/master/src/av/replay/materialicons/24px.svg), kształt porównany z oryginałem 2026-12-30, zmieniony kolor | Apache 2.0 |
 
-# Źródła czcionek notatki
+# Źródła czcionek
 
 Pobrane 2026-12-29 bez zmian w środku, zmienione tylko nazwy plików (`app/src/main/res/font/`).
 

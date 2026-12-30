@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.pm.LauncherApps
 import android.content.res.Configuration
 import android.graphics.Color
-import android.graphics.Typeface
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
@@ -794,20 +793,8 @@ class HomeFragment :
         val pad = binding.scratchpad
         val small = scale < 1f
         pad.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f * scale / prefs.textSizeScale)
-        val font = NoteFont.of(prefs.scratchpadFont)
-        val base = font.typeface(requireContext())
-        pad.typeface = when {
-            !small -> base
-
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.P -> Typeface.create(base, 500, false)
-
-            font == NoteFont.SANS -> Typeface.create(
-                "sans-serif-medium",
-                Typeface.NORMAL
-            )
-
-            else -> base
-        }
+        pad.typeface = NoteFont.of(prefs.scratchpadFont)
+            .typeface(requireContext(), if (small) 500 else 400)
         pad.letterSpacing = if (small) 0.02f else 0f
         pad.setLineSpacing(0f, prefs.scratchpadLineSpacing)
         // Halo scales with the glyphs. Strong, so the note stays readable on a wallpaper close to its

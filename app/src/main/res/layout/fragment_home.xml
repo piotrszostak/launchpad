@@ -95,7 +95,6 @@
                     style="@style/TextDefault"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
                     android:format12Hour="h:mm"
                     android:paddingTop="@dimen/home_app_padding_vertical"
                     android:textSize="@dimen/time_size"
@@ -106,7 +105,6 @@
                     style="@style/TextDefault"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
                     android:format12Hour="EEE, dd MMM"
                     android:format24Hour="EEE, dd MMM"
                     android:paddingBottom="@dimen/home_app_padding_vertical"
@@ -135,7 +133,6 @@
                         <TextView
                             android:id="@+id/homeApp1"
                             style="@style/TextLarge"
-                            android:fontFamily="sans-serif"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:ellipsize="end"
@@ -150,7 +147,6 @@
                         <TextView
                             android:id="@+id/homeApp2"
                             style="@style/TextLarge"
-                            android:fontFamily="sans-serif"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:ellipsize="end"
@@ -165,7 +161,6 @@
                         <TextView
                             android:id="@+id/homeApp3"
                             style="@style/TextLarge"
-                            android:fontFamily="sans-serif"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:ellipsize="end"
@@ -180,7 +175,6 @@
                         <TextView
                             android:id="@+id/homeApp4"
                             style="@style/TextLarge"
-                            android:fontFamily="sans-serif"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:ellipsize="end"
@@ -203,7 +197,6 @@
                         <TextView
                             android:id="@+id/homeApp5"
                             style="@style/TextLarge"
-                            android:fontFamily="sans-serif"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:ellipsize="end"
@@ -218,7 +211,6 @@
                         <TextView
                             android:id="@+id/homeApp6"
                             style="@style/TextLarge"
-                            android:fontFamily="sans-serif"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:ellipsize="end"
@@ -233,7 +225,6 @@
                         <TextView
                             android:id="@+id/homeApp7"
                             style="@style/TextLarge"
-                            android:fontFamily="sans-serif"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:ellipsize="end"
@@ -248,7 +239,6 @@
                         <TextView
                             android:id="@+id/homeApp8"
                             style="@style/TextLarge"
-                            android:fontFamily="sans-serif"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:ellipsize="end"

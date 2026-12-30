@@ -168,6 +168,7 @@
     <string name="scratchpad_font">便签字体</string>
     <string name="scratchpad">便签</string>
     <string name="format_toolbar">格式工具栏</string>
+    <string name="font_same_as_app">与应用相同</string>
     <string name="font_sans">Sans</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Mono</string>

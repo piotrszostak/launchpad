@@ -3,12 +3,11 @@
     <string name="scratchpad_font">Scratchpad font</string>
     <string name="scratchpad">Scratchpad</string>
     <string name="format_toolbar">Formatting toolbar</string>
+    <string name="font_same_as_app">Same as app</string>
     <string name="font_sans">Sans</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Mono</string>
     <string name="font_space_grotesk" translatable="false">Space Grotesk</string>
-    <string name="font_fraunces" translatable="false">Fraunces</string>
-    <string name="font_caveat" translatable="false">Caveat</string>
     <string name="font_inter" translatable="false">Inter</string>
     <string name="font_jetbrains_mono" translatable="false">JetBrains Mono</string>
     <string name="font_atkinson_hyperlegible" translatable="false">Atkinson Hyperlegible</string>

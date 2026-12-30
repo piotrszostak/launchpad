@@ -2,7 +2,6 @@
 <!-- Home slots 9-14, added in code; matches homeApp1-8 in fragment_home.xml -->
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/TextLarge"
-    android:fontFamily="sans-serif"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:ellipsize="end"
