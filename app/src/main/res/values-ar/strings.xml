@@ -74,7 +74,7 @@
     <string name="status_bar">أظهر شريط الحالة</string>
     <string name="rename">إعادة تسمية</string>
     <string name="show_date_time">إظهار التاريخ والوقت</string>
-    <string name="appearance">المظهر</string>
+    <string name="settings_all_text">النص في التطبيق بالكامل</string>
     <string name="gestures">إيماءات</string>
     <string name="welcome_to_olauncher_settings">مرحبًا بك في الإعدادات!\n\nتذكر، إذا كان لديك أي سؤال، فإن صفحة "حول" لدينا تحتوي على الإجابة.</string>
     <string name="keyboard_message">مرحبًا ، لوحة المفاتيح هي أسرع طريقة للعثور على التطبيقات وتشغيلها في launchpad. هل يمكننا أن نطلب منك الاحتفاظ بهذا الأمر لبضعة أيام أخرى ثم اتخاذ القرار؟ الاختيار دائما لك.</string>
@@ -155,8 +155,8 @@
     <string name="number_out_of_range">أدخل رقمًا من %1$s إلى %2$s</string>
     <string name="decrease">تقليل</string>
     <string name="increase">زيادة</string>
-    <string name="home_bottom_margin">المسافة أسفل تطبيقات الشاشة الرئيسية</string>
-    <string name="home_columns">أعمدة تطبيقات الشاشة الرئيسية</string>
+    <string name="home_bottom_margin">المسافة أسفل التطبيقات</string>
+    <string name="home_columns">الأعمدة</string>
     <string name="date_time_top">الساعة في الأعلى</string>
     <string name="sink">إنزال</string>
     <string name="raise">رفع</string>

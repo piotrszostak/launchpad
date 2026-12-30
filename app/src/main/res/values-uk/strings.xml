@@ -44,7 +44,7 @@
     <string name="status_bar">Показувати рядок стану</string>
     <string name="rename">Перенайменувати</string>
     <string name="show_date_time">Показувати дату та час</string>
-    <string name="appearance">Поява</string>
+    <string name="settings_all_text">Текст у всьому додатку</string>
     <string name="gestures">Жести</string>
     <string name="welcome_to_olauncher_settings">Ласкаво просимо до налаштувань!
         \n\nПам\'ятайте, якщо у вас є питання, на нашій сторінці «Про нас» є відповідь.</string>
@@ -158,8 +158,8 @@
     <string name="number_out_of_range">Введіть число від %1$s до %2$s</string>
     <string name="decrease">Зменшити</string>
     <string name="increase">Збільшити</string>
-    <string name="home_bottom_margin">Відступ під додатками головного екрана</string>
-    <string name="home_columns">Колонки додатків головного екрана</string>
+    <string name="home_bottom_margin">Відступ під додатками</string>
+    <string name="home_columns">Колонки</string>
     <string name="date_time_top">Годинник угорі</string>
     <string name="sink">Донизу</string>
     <string name="raise">Догори</string>

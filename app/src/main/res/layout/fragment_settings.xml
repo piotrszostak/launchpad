@@ -66,9 +66,38 @@
                     app:title="@string/home_columns" />
 
                 <app.olauncher.ui.StepperRow
-                    android:id="@+id/homeZone"
+                    android:id="@+id/appTextScale"
                     style="@style/SettingsStepperRow"
-                    app:title="@string/home_zone_height" />
+                    app:title="@string/app_text_size" />
+
+                <app.olauncher.ui.StepperRow
+                    android:id="@+id/appSpacing"
+                    style="@style/SettingsStepperRow"
+                    app:title="@string/app_spacing" />
+
+                <LinearLayout style="@style/SettingsSwitchRow">
+
+                    <TextView
+                        style="@style/SettingsTitle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="@string/app_icons" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/appIcons"
+                        style="@style/SettingsSwitch" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/SettingsRow">
+
+                    <TextView
+                        style="@style/SettingsTitle"
+                        android:text="@string/text_colour" />
+
+                    <TextView
+                        android:id="@+id/textColour"
+                        style="@style/SettingsSummary" />
+                </LinearLayout>
 
                 <LinearLayout style="@style/SettingsRow">
 
@@ -81,6 +110,11 @@
                         style="@style/SettingsSummary"
                         android:text="@string/left" />
                 </LinearLayout>
+
+                <app.olauncher.ui.StepperRow
+                    android:id="@+id/homeZone"
+                    style="@style/SettingsStepperRow"
+                    app:title="@string/home_zone_height" />
 
                 <app.olauncher.ui.StepperRow
                     android:id="@+id/homeBottomMargin"
@@ -97,39 +131,6 @@
 
                     <androidx.appcompat.widget.SwitchCompat
                         android:id="@+id/statusBar"
-                        style="@style/SettingsSwitch" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <TextView
-                style="@style/SettingsHeader"
-                android:text="@string/settings_app_list" />
-
-            <LinearLayout style="@style/SettingsCard">
-
-                <LinearLayout style="@style/SettingsSwitchRow">
-
-                    <TextView
-                        style="@style/SettingsTitle"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:text="@string/auto_show_keyboard" />
-
-                    <androidx.appcompat.widget.SwitchCompat
-                        android:id="@+id/autoShowKeyboard"
-                        style="@style/SettingsSwitch" />
-                </LinearLayout>
-
-                <LinearLayout style="@style/SettingsSwitchRow">
-
-                    <TextView
-                        style="@style/SettingsTitle"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:text="@string/auto_launch_single" />
-
-                    <androidx.appcompat.widget.SwitchCompat
-                        android:id="@+id/autoLaunchSingle"
                         style="@style/SettingsSwitch" />
                 </LinearLayout>
             </LinearLayout>
@@ -169,6 +170,39 @@
                     android:id="@+id/clockAppearance"
                     style="@style/SettingsAction"
                     android:text="@string/clock_appearance" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/SettingsHeader"
+                android:text="@string/settings_app_list" />
+
+            <LinearLayout style="@style/SettingsCard">
+
+                <LinearLayout style="@style/SettingsSwitchRow">
+
+                    <TextView
+                        style="@style/SettingsTitle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="@string/auto_show_keyboard" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/autoShowKeyboard"
+                        style="@style/SettingsSwitch" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/SettingsSwitchRow">
+
+                    <TextView
+                        style="@style/SettingsTitle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="@string/auto_launch_single" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/autoLaunchSingle"
+                        style="@style/SettingsSwitch" />
+                </LinearLayout>
             </LinearLayout>
 
             <TextView
@@ -230,48 +264,14 @@
 
             <TextView
                 style="@style/SettingsHeader"
-                android:text="@string/appearance" />
+                android:text="@string/settings_all_text" />
 
             <LinearLayout style="@style/SettingsCard">
-
-                <LinearLayout style="@style/SettingsRow">
-
-                    <TextView
-                        style="@style/SettingsTitle"
-                        android:text="@string/text_colour" />
-
-                    <TextView
-                        android:id="@+id/textColour"
-                        style="@style/SettingsSummary" />
-                </LinearLayout>
 
                 <app.olauncher.ui.StepperRow
                     android:id="@+id/textSize"
                     style="@style/SettingsStepperRow"
                     app:title="@string/text_size" />
-
-                <app.olauncher.ui.StepperRow
-                    android:id="@+id/appTextScale"
-                    style="@style/SettingsStepperRow"
-                    app:title="@string/app_text_size" />
-
-                <LinearLayout style="@style/SettingsSwitchRow">
-
-                    <TextView
-                        style="@style/SettingsTitle"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:text="@string/app_icons" />
-
-                    <androidx.appcompat.widget.SwitchCompat
-                        android:id="@+id/appIcons"
-                        style="@style/SettingsSwitch" />
-                </LinearLayout>
-
-                <app.olauncher.ui.StepperRow
-                    android:id="@+id/appSpacing"
-                    style="@style/SettingsStepperRow"
-                    app:title="@string/app_spacing" />
             </LinearLayout>
 
             <TextView

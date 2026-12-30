@@ -110,7 +110,7 @@
     <string name="status_bar">Stavový řádek nahoře</string>
     <string name="rename">Přejmenovat</string>
     <string name="show_date_time">Zobrazit datum a čas</string>
-    <string name="appearance">Vzhled</string>
+    <string name="settings_all_text">Text v celé aplikaci</string>
     <string name="gestures">Gesta</string>
     <string name="welcome_to_olauncher_settings">Vítejte v nastavení!
         \n\nPamatujte, pokud máte jakékoli otázky, na stránce O aplikaci najdete odpovědi.</string>
@@ -181,8 +181,8 @@
     <string name="number_out_of_range">Zadejte číslo od %1$s do %2$s</string>
     <string name="decrease">Snížit</string>
     <string name="increase">Zvýšit</string>
-    <string name="home_bottom_margin">Místo pod aplikacemi na ploše</string>
-    <string name="home_columns">Sloupce aplikací na ploše</string>
+    <string name="home_bottom_margin">Místo pod aplikacemi</string>
+    <string name="home_columns">Sloupce</string>
     <string name="date_time_top">Hodiny nahoře</string>
     <string name="sink">Dolů</string>
     <string name="raise">Nahoru</string>

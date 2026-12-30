@@ -110,7 +110,7 @@
     <string name="status_bar">Statuslinje øverst</string>
     <string name="rename">Endre navn</string>
     <string name="show_date_time">Vis dato og klokkeslett</string>
-    <string name="appearance">Utseende</string>
+    <string name="settings_all_text">Tekst i hele appen</string>
     <string name="gestures">Bevegelser</string>
     <string name="welcome_to_olauncher_settings">Velkommen til innstillingene!
         \n\nHusk at hvis du har spørsmål, finner du svar på vår Om-side.</string>
@@ -180,8 +180,8 @@
     <string name="number_out_of_range">Skriv inn et tall fra %1$s til %2$s</string>
     <string name="decrease">Reduser</string>
     <string name="increase">Øk</string>
-    <string name="home_bottom_margin">Plass under startappene</string>
-    <string name="home_columns">Kolonner for startapper</string>
+    <string name="home_bottom_margin">Plass under appene</string>
+    <string name="home_columns">Kolonner</string>
     <string name="date_time_top">Klokke øverst</string>
     <string name="sink">Ned</string>
     <string name="raise">Opp</string>

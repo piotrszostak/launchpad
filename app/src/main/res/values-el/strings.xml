@@ -110,7 +110,7 @@
     <string name="status_bar">Γραμμή κατάστασης επάνω</string>
     <string name="rename">Μετονομασία</string>
     <string name="show_date_time">Εμφάνιση ημερομηνίας/ώρας</string>
-    <string name="appearance">Εμφάνιση</string>
+    <string name="settings_all_text">Κείμενο σε όλη την εφαρμογή</string>
     <string name="gestures">Χειρονομίες</string>
     <string name="welcome_to_olauncher_settings">Καλώς ήρθατε στις ρυθμίσεις!
         \n\nΘυμηθείτε, αν έχετε οποιεσδήποτε ερωτήσεις, η σελίδα Σχετικά έχει την απάντηση.</string>
@@ -181,8 +181,8 @@
     <string name="number_out_of_range">Εισαγάγετε αριθμό από %1$s έως %2$s</string>
     <string name="decrease">Μείωση</string>
     <string name="increase">Αύξηση</string>
-    <string name="home_bottom_margin">Χώρος κάτω από τις εφαρμογές αρχικής οθόνης</string>
-    <string name="home_columns">Στήλες εφαρμογών αρχικής οθόνης</string>
+    <string name="home_bottom_margin">Χώρος κάτω από τις εφαρμογές</string>
+    <string name="home_columns">Στήλες</string>
     <string name="date_time_top">Ρολόι επάνω</string>
     <string name="sink">Κάτω</string>
     <string name="raise">Πάνω</string>

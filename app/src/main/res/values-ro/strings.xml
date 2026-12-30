@@ -110,7 +110,7 @@
     <string name="status_bar">Bară de stare sus</string>
     <string name="rename">Redenumește</string>
     <string name="show_date_time">Afișează data și ora</string>
-    <string name="appearance">Aspect</string>
+    <string name="settings_all_text">Textul din toată aplicația</string>
     <string name="gestures">Gesturi</string>
     <string name="welcome_to_olauncher_settings">Bine ai venit în setări!
         \n\nȚine minte, dacă ai întrebări, pagina Despre are răspunsul.</string>
@@ -181,8 +181,8 @@
     <string name="number_out_of_range">Introdu un număr de la %1$s la %2$s</string>
     <string name="decrease">Micșorează</string>
     <string name="increase">Mărește</string>
-    <string name="home_bottom_margin">Spațiu sub aplicațiile de pe ecranul de pornire</string>
-    <string name="home_columns">Coloane pentru aplicațiile de pe ecranul de pornire</string>
+    <string name="home_bottom_margin">Spațiu sub aplicații</string>
+    <string name="home_columns">Coloane</string>
     <string name="date_time_top">Ceasul sus</string>
     <string name="sink">Coboară</string>
     <string name="raise">Ridică</string>

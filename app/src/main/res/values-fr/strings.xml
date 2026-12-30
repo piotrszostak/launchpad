@@ -44,7 +44,7 @@
     <string name="status_bar">Afficher la barre d\'état</string>
     <string name="rename">Renommer</string>
     <string name="show_date_time">Afficher la date et l\'heure</string>
-    <string name="appearance">Apparence</string>
+    <string name="settings_all_text">Texte dans toute l\'application</string>
     <string name="gestures">Gestes</string>
     <string name="welcome_to_olauncher_settings">Bienvenue dans les paramètres !
         \n\nN\'oubliez pas, si vous avez des questions, notre page À propos a la réponse.</string>
@@ -157,8 +157,8 @@
     <string name="number_out_of_range">Saisissez un nombre de %1$s à %2$s</string>
     <string name="decrease">Diminuer</string>
     <string name="increase">Augmenter</string>
-    <string name="home_bottom_margin">Espace sous les applis d\'accueil</string>
-    <string name="home_columns">Colonnes des applis d\'accueil</string>
+    <string name="home_bottom_margin">Espace sous les applis</string>
+    <string name="home_columns">Colonnes</string>
     <string name="date_time_top">Horloge en haut</string>
     <string name="sink">Descendre</string>
     <string name="raise">Remonter</string>

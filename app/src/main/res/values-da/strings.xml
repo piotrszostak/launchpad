@@ -110,7 +110,7 @@
     <string name="status_bar">Statusbjælke øverst</string>
     <string name="rename">Omdøb</string>
     <string name="show_date_time">Vis dato og klokkeslæt</string>
-    <string name="appearance">Udseende</string>
+    <string name="settings_all_text">Tekst i hele appen</string>
     <string name="gestures">Bevægelser</string>
     <string name="welcome_to_olauncher_settings">Velkommen til indstillingerne!
         \n\nHusk, hvis du har spørgsmål, kan du finde svar på vores Om-side.</string>
@@ -180,8 +180,8 @@
     <string name="number_out_of_range">Indtast et tal fra %1$s til %2$s</string>
     <string name="decrease">Formindsk</string>
     <string name="increase">Forøg</string>
-    <string name="home_bottom_margin">Plads under startapps</string>
-    <string name="home_columns">Kolonner for startapps</string>
+    <string name="home_bottom_margin">Plads under apps</string>
+    <string name="home_columns">Kolonner</string>
     <string name="date_time_top">Ur øverst</string>
     <string name="sink">Ned</string>
     <string name="raise">Op</string>

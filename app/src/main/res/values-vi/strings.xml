@@ -110,7 +110,7 @@
     <string name="status_bar">Thanh trạng thái ở trên</string>
     <string name="rename">Đổi tên</string>
     <string name="show_date_time">Hiện ngày giờ</string>
-    <string name="appearance">Giao diện</string>
+    <string name="settings_all_text">Chữ trong toàn ứng dụng</string>
     <string name="gestures">Cử chỉ</string>
     <string name="welcome_to_olauncher_settings">Chào mừng bạn đến với phần cài đặt!
         \n\nHãy nhớ rằng, nếu bạn có bất kỳ câu hỏi nào, trang Giới thiệu sẽ có câu trả lời.</string>
@@ -181,8 +181,8 @@
     <string name="number_out_of_range">Nhập một số từ %1$s đến %2$s</string>
     <string name="decrease">Giảm</string>
     <string name="increase">Tăng</string>
-    <string name="home_bottom_margin">Khoảng trống dưới ứng dụng màn hình chính</string>
-    <string name="home_columns">Số cột ứng dụng màn hình chính</string>
+    <string name="home_bottom_margin">Khoảng trống dưới ứng dụng</string>
+    <string name="home_columns">Số cột</string>
     <string name="date_time_top">Đồng hồ ở trên cùng</string>
     <string name="sink">Hạ xuống</string>
     <string name="raise">Đưa lên</string>

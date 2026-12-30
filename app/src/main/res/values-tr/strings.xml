@@ -73,7 +73,7 @@
     <string name="status_bar">Durum çubuğunu göster</string>
     <string name="rename">Yeniden isimlendir</string>
     <string name="show_date_time">Tarih ve saati göster</string>
-    <string name="appearance">Görünüm</string>
+    <string name="settings_all_text">Tüm uygulamadaki metin</string>
     <string name="gestures">Hareket</string>
     <string name="welcome_to_olauncher_settings">Ayarlar sayfasına hoş geldiniz!
         \n\nUnutmayın, herhangi bir sorunuz olursa "Hakkında" sayfamıza danışabilirsiniz.</string>
@@ -158,8 +158,8 @@
     <string name="number_out_of_range">%1$s ile %2$s arasında bir sayı girin</string>
     <string name="decrease">Azalt</string>
     <string name="increase">Artır</string>
-    <string name="home_bottom_margin">Ana ekran uygulamalarının altındaki boşluk</string>
-    <string name="home_columns">Ana ekran uygulama sütunları</string>
+    <string name="home_bottom_margin">Uygulamaların altındaki boşluk</string>
+    <string name="home_columns">Sütunlar</string>
     <string name="date_time_top">Saat üstte</string>
     <string name="sink">Aşağı al</string>
     <string name="raise">Yukarı al</string>

@@ -71,7 +71,7 @@
     <string name="status_bar">Status bar on top</string>
     <string name="rename">Rename</string>
     <string name="show_date_time">Show date time</string>
-    <string name="appearance">Appearance</string>
+    <string name="settings_all_text">Text throughout the app</string>
     <string name="gestures">Gestures</string>
     <string name="welcome_to_olauncher_settings">Welcome to the settings!
         \n\nRemember, if you have any questions, our About page has the answer.</string>
@@ -141,8 +141,8 @@
     <string name="number_out_of_range">Enter a number from %1$s to %2$s</string>
     <string name="decrease">Decrease</string>
     <string name="increase">Increase</string>
-    <string name="home_bottom_margin">Space below home apps</string>
-    <string name="home_columns">Home app columns</string>
+    <string name="home_bottom_margin">Space below apps</string>
+    <string name="home_columns">Columns</string>
     <string name="date_time_top">Clock at top</string>
     <string name="sink">Sink</string>
     <string name="raise">Raise</string>

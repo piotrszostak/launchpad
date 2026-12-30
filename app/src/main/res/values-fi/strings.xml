@@ -110,7 +110,7 @@
     <string name="status_bar">Tilapalkki ylhäällä</string>
     <string name="rename">Nimeä uudelleen</string>
     <string name="show_date_time">Näytä päivämäärä ja kellonaika</string>
-    <string name="appearance">Ulkoasu</string>
+    <string name="settings_all_text">Teksti koko sovelluksessa</string>
     <string name="gestures">Eleet</string>
     <string name="welcome_to_olauncher_settings">Tervetuloa asetuksiin!
         \n\nMuista, että jos sinulla on kysyttävää, Tietoja-sivulta löytyy vastaus.</string>
@@ -180,8 +180,8 @@
     <string name="number_out_of_range">Anna luku väliltä %1$s–%2$s</string>
     <string name="decrease">Pienennä</string>
     <string name="increase">Suurenna</string>
-    <string name="home_bottom_margin">Tila aloitusnäytön sovellusten alla</string>
-    <string name="home_columns">Aloitusnäytön sovellusten sarakkeet</string>
+    <string name="home_bottom_margin">Tila sovellusten alla</string>
+    <string name="home_columns">Sarakkeet</string>
     <string name="date_time_top">Kello ylhäällä</string>
     <string name="sink">Alas</string>
     <string name="raise">Ylös</string>

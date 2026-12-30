@@ -73,7 +73,7 @@
     <string name="status_bar">Pokaż pasek stanu</string>
     <string name="rename">Zmień nazwę</string>
     <string name="show_date_time">Pokaż datę i godzinę</string>
-    <string name="appearance">Wygląd</string>
+    <string name="settings_all_text">Tekst w całej aplikacji</string>
     <string name="gestures">Gesty</string>
     <string name="welcome_to_olauncher_settings">Witamy w ustawieniach!
         \n\nPamiętaj, jeśli masz jakiekolwiek pytania, nasza strona „O nas” ma odpowiedź.</string>
@@ -157,8 +157,8 @@
     <string name="number_out_of_range">Wpisz liczbę od %1$s do %2$s</string>
     <string name="decrease">Zmniejsz</string>
     <string name="increase">Zwiększ</string>
-    <string name="home_bottom_margin">Odstęp pod aplikacjami ekranu głównego</string>
-    <string name="home_columns">Kolumny aplikacji ekranu głównego</string>
+    <string name="home_bottom_margin">Odstęp pod aplikacjami</string>
+    <string name="home_columns">Kolumny</string>
     <string name="date_time_top">Zegar na górze</string>
     <string name="sink">W dół</string>
     <string name="raise">W górę</string>

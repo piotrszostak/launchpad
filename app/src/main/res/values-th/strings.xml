@@ -110,7 +110,7 @@
     <string name="status_bar">แถบสถานะด้านบน</string>
     <string name="rename">เปลี่ยนชื่อ</string>
     <string name="show_date_time">แสดงวันที่และเวลา</string>
-    <string name="appearance">รูปลักษณ์</string>
+    <string name="settings_all_text">ข้อความทั้งแอป</string>
     <string name="gestures">ท่าทาง</string>
     <string name="welcome_to_olauncher_settings">ยินดีต้อนรับสู่การตั้งค่า!
         \n\nโปรดจำไว้ว่าหากคุณมีคำถามใดๆ หน้าเกี่ยวกับเรามีคำตอบให้คุณ</string>
@@ -181,8 +181,8 @@
     <string name="number_out_of_range">ป้อนตัวเลขตั้งแต่ %1$s ถึง %2$s</string>
     <string name="decrease">ลด</string>
     <string name="increase">เพิ่ม</string>
-    <string name="home_bottom_margin">พื้นที่ใต้แอปหน้าจอหลัก</string>
-    <string name="home_columns">จำนวนคอลัมน์แอปหน้าจอหลัก</string>
+    <string name="home_bottom_margin">พื้นที่ใต้แอป</string>
+    <string name="home_columns">จำนวนคอลัมน์</string>
     <string name="date_time_top">นาฬิกาด้านบน</string>
     <string name="sink">เลื่อนลง</string>
     <string name="raise">เลื่อนขึ้น</string>

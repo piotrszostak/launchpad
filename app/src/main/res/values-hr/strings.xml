@@ -43,7 +43,7 @@
     <string name="status_bar">Prikaži statusnu traku</string>
     <string name="rename">Preimenuj</string>
     <string name="show_date_time">Prikaži datum i vrijeme</string>
-    <string name="appearance">Izgled</string>
+    <string name="settings_all_text">Tekst u cijeloj aplikaciji</string>
     <string name="gestures">Geste</string>
     <string name="welcome_to_olauncher_settings">Dobrodošli u postavke!
         \n\nZapamtite, ako imate bilo kakvih pitanja, naša stranica O nama ima odgovor.</string>
@@ -156,8 +156,8 @@
     <string name="number_out_of_range">Unesite broj od %1$s do %2$s</string>
     <string name="decrease">Smanji</string>
     <string name="increase">Povećaj</string>
-    <string name="home_bottom_margin">Prostor ispod početnih aplikacija</string>
-    <string name="home_columns">Stupci početnih aplikacija</string>
+    <string name="home_bottom_margin">Prostor ispod aplikacija</string>
+    <string name="home_columns">Stupci</string>
     <string name="date_time_top">Sat na vrhu</string>
     <string name="sink">Spusti</string>
     <string name="raise">Podigni</string>

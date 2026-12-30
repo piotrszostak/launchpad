@@ -43,7 +43,7 @@
     <string name="status_bar">Statusfält överst</string>
     <string name="rename">Byt namn</string>
     <string name="show_date_time">Visa datum och tid</string>
-    <string name="appearance">Utseende</string>
+    <string name="settings_all_text">Text i hela appen</string>
     <string name="gestures">Gester</string>
     <string name="welcome_to_olauncher_settings">Välkommen till inställningarna!
         \n\nKom ihåg, om du har några frågor har vår sida Om oss svaret.</string>
@@ -156,8 +156,8 @@
     <string name="number_out_of_range">Ange ett tal från %1$s till %2$s</string>
     <string name="decrease">Minska</string>
     <string name="increase">Öka</string>
-    <string name="home_bottom_margin">Utrymme under startapparna</string>
-    <string name="home_columns">Kolumner för startappar</string>
+    <string name="home_bottom_margin">Utrymme under apparna</string>
+    <string name="home_columns">Kolumner</string>
     <string name="date_time_top">Klocka överst</string>
     <string name="sink">Sänk</string>
     <string name="raise">Höj</string>

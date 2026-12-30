@@ -43,7 +43,7 @@
     <string name="status_bar">Állapotsor megjelenítése fent</string>
     <string name="rename">Átnevezés</string>
     <string name="show_date_time">Dátum és idő megjelenítése</string>
-    <string name="appearance">Megjelenés</string>
+    <string name="settings_all_text">Szöveg az egész alkalmazásban</string>
     <string name="gestures">Mozdulatok</string>
     <string name="welcome_to_olauncher_settings">Üdvözöljük a beállításokban!
         \n\nNe feledje, ha bármilyen kérdése van, az „Rólunk” oldalunk tartalmazza a választ.</string>
@@ -159,8 +159,8 @@
     <string name="number_out_of_range">Adjon meg egy számot %1$s és %2$s között</string>
     <string name="decrease">Csökkentés</string>
     <string name="increase">Növelés</string>
-    <string name="home_bottom_margin">Hely a kezdőképernyő alkalmazásai alatt</string>
-    <string name="home_columns">Kezdőképernyő-alkalmazások oszlopai</string>
+    <string name="home_bottom_margin">Hely az alkalmazások alatt</string>
+    <string name="home_columns">Oszlopok</string>
     <string name="date_time_top">Óra felül</string>
     <string name="sink">Le</string>
     <string name="raise">Fel</string>

@@ -42,7 +42,7 @@
     <string name="status_bar">הצגת שורת המצב</string>
     <string name="rename">שינוי שם</string>
     <string name="show_date_time">Show date time</string>
-    <string name="appearance">מראה</string>
+    <string name="settings_all_text">טקסט בכל האפליקציה</string>
     <string name="gestures">מחוות</string>
     <string name="welcome_to_olauncher_settings">למטה מופיע קישור לעמוד "מידע כללי", ובו אפשר למצוא תשובות לכל השאלות. לא לשכוח :)
         \n\nThank you.</string>
@@ -154,8 +154,8 @@
     <string name="number_out_of_range">יש להזין מספר מ-%1$s עד %2$s</string>
     <string name="decrease">הקטנה</string>
     <string name="increase">הגדלה</string>
-    <string name="home_bottom_margin">רווח מתחת לאפליקציות מסך הבית</string>
-    <string name="home_columns">עמודות של אפליקציות מסך הבית</string>
+    <string name="home_bottom_margin">רווח מתחת לאפליקציות</string>
+    <string name="home_columns">עמודות</string>
     <string name="date_time_top">שעון למעלה</string>
     <string name="sink">הורדה</string>
     <string name="raise">העלאה</string>

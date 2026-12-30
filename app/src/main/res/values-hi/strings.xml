@@ -110,7 +110,7 @@
     <string name="status_bar">स्टेटस बार ऊपर</string>
     <string name="rename">नाम बदलें</string>
     <string name="show_date_time">दिनांक और समय दिखाएं</string>
-    <string name="appearance">दिखावट</string>
+    <string name="settings_all_text">पूरे ऐप का टेक्स्ट</string>
     <string name="gestures">जेस्चर</string>
     <string name="welcome_to_olauncher_settings">सेटिंग्स में आपका स्वागत है!
         \n\nयाद रखें, अगर आपके कोई सवाल हैं, तो हमारे About पेज पर जवाब मिलेगा।</string>
@@ -181,8 +181,8 @@
     <string name="number_out_of_range">%1$s से %2$s तक की संख्या डालें</string>
     <string name="decrease">घटाएँ</string>
     <string name="increase">बढ़ाएँ</string>
-    <string name="home_bottom_margin">होम ऐप के नीचे जगह</string>
-    <string name="home_columns">होम ऐप के कॉलम</string>
+    <string name="home_bottom_margin">ऐप के नीचे जगह</string>
+    <string name="home_columns">कॉलम</string>
     <string name="date_time_top">घड़ी ऊपर</string>
     <string name="sink">नीचे करें</string>
     <string name="raise">ऊपर करें</string>

@@ -44,7 +44,7 @@
     <string name="status_bar">Показывать строку состояния</string>
     <string name="rename">Переименовать</string>
     <string name="show_date_time">Показывать дату и время</string>
-    <string name="appearance">Оформление</string>
+    <string name="settings_all_text">Текст во всём приложении</string>
     <string name="gestures">Жесты</string>
     <string name="welcome_to_olauncher_settings">Добро пожаловать в настройки!
         \n\nПомните, если у вас есть вопросы, на нашей странице «О нас» есть ответ.</string>
@@ -158,8 +158,8 @@
     <string name="number_out_of_range">Введите число от %1$s до %2$s</string>
     <string name="decrease">Уменьшить</string>
     <string name="increase">Увеличить</string>
-    <string name="home_bottom_margin">Отступ под приложениями главного экрана</string>
-    <string name="home_columns">Колонки приложений главного экрана</string>
+    <string name="home_bottom_margin">Отступ под приложениями</string>
+    <string name="home_columns">Колонки</string>
     <string name="date_time_top">Часы сверху</string>
     <string name="sink">Вниз</string>
     <string name="raise">Вверх</string>
