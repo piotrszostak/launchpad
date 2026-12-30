@@ -142,10 +142,10 @@
     <string name="date_format">Формат дати</string>
     <string name="reset">Скинути</string>
     <string name="done">Готово</string>
-    <string name="size_offset_sp">Розмір · %1$+d sp</string>
-    <string name="letter_spacing_em">Міжлітерний інтервал · %1$+.2f em</string>
-    <string name="margin_dp">Відступ від краю · %1$d dp</string>
-    <string name="gap_dp">Проміжок годинник/дата · %1$d dp</string>
+    <string name="clock_text_size">Розмір</string>
+    <string name="letter_spacing">Міжлітерний інтервал</string>
+    <string name="edge_margin">Відступ від краю</string>
+    <string name="clock_date_gap">Проміжок годинник/дата</string>
     <string name="backup_scratchpad">Зберегти копію</string>
     <string name="restore_scratchpad">Відновити</string>
     <string name="restore_confirmation">Замінити поточний блокнот цим файлом?</string>

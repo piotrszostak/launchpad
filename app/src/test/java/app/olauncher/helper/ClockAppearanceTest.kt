@@ -14,7 +14,7 @@ class ClockAppearanceTest {
 
     @Test
     fun `size offsets bracket zero and weights include medium default`() {
-        assertTrue(ClockAppearance.MIN_OFFSET < 0 && ClockAppearance.MAX_OFFSET > 0)
+        assertTrue(ClockAppearance.sizeOffsets.first < 0 && ClockAppearance.sizeOffsets.last > 0)
         assertTrue(500 in ClockAppearance.weights.map { it.second })
     }
 }

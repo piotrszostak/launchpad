@@ -15,7 +15,8 @@ class Steps(
     val default: Int,
     val decimals: Int = 0,
     val suffix: String = "",
-    private val auto: String? = null
+    private val auto: String? = null,
+    private val signed: Boolean = false
 ) {
     val min = if (auto == null) range.first else 0
 
@@ -31,8 +32,11 @@ class Steps(
         ((-Math.floorDiv(-value, step) - 1) * step).coerceIn(range)
     }
 
-    fun label(value: Int) =
-        if (auto != null && value < range.first) auto else number(value) + suffix
+    fun label(value: Int): String {
+        if (auto != null && value < range.first) return auto
+        val plus = if (signed && value >= 0) "+" else ""
+        return plus + number(value) + suffix
+    }
 
     fun number(value: Int): String =
         if (decimals == 0) "$value" else String.format("%.${decimals}f", unscaled(value))

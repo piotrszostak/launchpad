@@ -15,10 +15,10 @@
     <string name="date_format">Datoformat</string>
     <string name="reset">Tilbakestill</string>
     <string name="done">Ferdig</string>
-    <string name="size_offset_sp">Størrelse · %1$+d sp</string>
-    <string name="letter_spacing_em">Bokstavavstand · %1$+.2f em</string>
-    <string name="margin_dp">Kantmarg · %1$d dp</string>
-    <string name="gap_dp">Avstand klokke/dato · %1$d dp</string>
+    <string name="clock_text_size">Størrelse</string>
+    <string name="letter_spacing">Bokstavavstand</string>
+    <string name="edge_margin">Kantmarg</string>
+    <string name="clock_date_gap">Avstand klokke/dato</string>
     <string name="scratchpad_font">Skrifttype i kladdeblokken</string>
     <string name="scratchpad">Kladdeblokk</string>
     <string name="format_toolbar">Formateringslinje</string>

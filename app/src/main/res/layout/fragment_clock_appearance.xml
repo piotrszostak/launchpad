@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/primaryShadeDarkColor"
@@ -93,44 +94,20 @@
                         style="@style/SettingsSummary" />
                 </LinearLayout>
 
-                <LinearLayout style="@style/SettingsRow">
+                <app.olauncher.ui.StepperRow
+                    android:id="@+id/clockSize"
+                    style="@style/SettingsStepperRow"
+                    app:title="@string/clock_text_size" />
 
-                    <TextView
-                        android:id="@+id/clockSizeValue"
-                        style="@style/SettingsTitle"
-                        android:labelFor="@id/clockSize" />
+                <app.olauncher.ui.StepperRow
+                    android:id="@+id/clockSpacing"
+                    style="@style/SettingsStepperRow"
+                    app:title="@string/letter_spacing" />
 
-                    <SeekBar
-                        android:id="@+id/clockSize"
-                        android:layout_width="match_parent"
-                        android:layout_height="40dp" />
-                </LinearLayout>
-
-                <LinearLayout style="@style/SettingsRow">
-
-                    <TextView
-                        android:id="@+id/clockSpacingValue"
-                        style="@style/SettingsTitle"
-                        android:labelFor="@id/clockSpacing" />
-
-                    <SeekBar
-                        android:id="@+id/clockSpacing"
-                        android:layout_width="match_parent"
-                        android:layout_height="40dp" />
-                </LinearLayout>
-
-                <LinearLayout style="@style/SettingsRow">
-
-                    <TextView
-                        android:id="@+id/clockMarginValue"
-                        style="@style/SettingsTitle"
-                        android:labelFor="@id/clockMargin" />
-
-                    <SeekBar
-                        android:id="@+id/clockMargin"
-                        android:layout_width="match_parent"
-                        android:layout_height="40dp" />
-                </LinearLayout>
+                <app.olauncher.ui.StepperRow
+                    android:id="@+id/clockMargin"
+                    style="@style/SettingsStepperRow"
+                    app:title="@string/edge_margin" />
 
             </LinearLayout>
 
@@ -173,57 +150,25 @@
                         style="@style/SettingsSummary" />
                 </LinearLayout>
 
-                <LinearLayout style="@style/SettingsRow">
+                <app.olauncher.ui.StepperRow
+                    android:id="@+id/dateSize"
+                    style="@style/SettingsStepperRow"
+                    app:title="@string/clock_text_size" />
 
-                    <TextView
-                        android:id="@+id/dateSizeValue"
-                        style="@style/SettingsTitle"
-                        android:labelFor="@id/dateSize" />
+                <app.olauncher.ui.StepperRow
+                    android:id="@+id/dateSpacing"
+                    style="@style/SettingsStepperRow"
+                    app:title="@string/letter_spacing" />
 
-                    <SeekBar
-                        android:id="@+id/dateSize"
-                        android:layout_width="match_parent"
-                        android:layout_height="40dp" />
-                </LinearLayout>
+                <app.olauncher.ui.StepperRow
+                    android:id="@+id/dateMargin"
+                    style="@style/SettingsStepperRow"
+                    app:title="@string/edge_margin" />
 
-                <LinearLayout style="@style/SettingsRow">
-
-                    <TextView
-                        android:id="@+id/dateSpacingValue"
-                        style="@style/SettingsTitle"
-                        android:labelFor="@id/dateSpacing" />
-
-                    <SeekBar
-                        android:id="@+id/dateSpacing"
-                        android:layout_width="match_parent"
-                        android:layout_height="40dp" />
-                </LinearLayout>
-
-                <LinearLayout style="@style/SettingsRow">
-
-                    <TextView
-                        android:id="@+id/dateMarginValue"
-                        style="@style/SettingsTitle"
-                        android:labelFor="@id/dateMargin" />
-
-                    <SeekBar
-                        android:id="@+id/dateMargin"
-                        android:layout_width="match_parent"
-                        android:layout_height="40dp" />
-                </LinearLayout>
-
-                <LinearLayout style="@style/SettingsRow">
-
-                    <TextView
-                        android:id="@+id/lineGapValue"
-                        style="@style/SettingsTitle"
-                        android:labelFor="@id/lineGap" />
-
-                    <SeekBar
-                        android:id="@+id/lineGap"
-                        android:layout_width="match_parent"
-                        android:layout_height="40dp" />
-                </LinearLayout>
+                <app.olauncher.ui.StepperRow
+                    android:id="@+id/lineGap"
+                    style="@style/SettingsStepperRow"
+                    app:title="@string/clock_date_gap" />
 
             </LinearLayout>
 

@@ -140,10 +140,10 @@
     <string name="date_format">Format datuma</string>
     <string name="reset">Vrati zadano</string>
     <string name="done">Gotovo</string>
-    <string name="size_offset_sp">Veličina · %1$+d sp</string>
-    <string name="letter_spacing_em">Razmak slova · %1$+.2f em</string>
-    <string name="margin_dp">Rubna margina · %1$d dp</string>
-    <string name="gap_dp">Razmak sat/datum · %1$d dp</string>
+    <string name="clock_text_size">Veličina</string>
+    <string name="letter_spacing">Razmak slova</string>
+    <string name="edge_margin">Rubna margina</string>
+    <string name="clock_date_gap">Razmak sat/datum</string>
     <string name="backup_scratchpad">Sigurnosna kopija</string>
     <string name="restore_scratchpad">Vrati</string>
     <string name="restore_confirmation">Zamijeniti trenutnu bilježnicu ovom datotekom?</string>

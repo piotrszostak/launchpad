@@ -15,10 +15,10 @@
     <string name="date_format">Μορφή ημερομηνίας</string>
     <string name="reset">Επαναφορά</string>
     <string name="done">Τέλος</string>
-    <string name="size_offset_sp">Μέγεθος · %1$+d sp</string>
-    <string name="letter_spacing_em">Απόσταση γραμμάτων · %1$+.2f em</string>
-    <string name="margin_dp">Περιθώριο άκρης · %1$d dp</string>
-    <string name="gap_dp">Κενό ρολογιού/ημερομηνίας · %1$d dp</string>
+    <string name="clock_text_size">Μέγεθος</string>
+    <string name="letter_spacing">Απόσταση γραμμάτων</string>
+    <string name="edge_margin">Περιθώριο άκρης</string>
+    <string name="clock_date_gap">Κενό ρολογιού/ημερομηνίας</string>
     <string name="scratchpad_font">Γραμματοσειρά σημειωματάριου</string>
     <string name="scratchpad">Σημειωματάριο</string>
     <string name="format_toolbar">Γραμμή μορφοποίησης</string>

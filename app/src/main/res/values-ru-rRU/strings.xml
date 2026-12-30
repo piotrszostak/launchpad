@@ -142,10 +142,10 @@
     <string name="date_format">Формат даты</string>
     <string name="reset">Сбросить</string>
     <string name="done">Готово</string>
-    <string name="size_offset_sp">Размер · %1$+d sp</string>
-    <string name="letter_spacing_em">Межбуквенный интервал · %1$+.2f em</string>
-    <string name="margin_dp">Отступ от края · %1$d dp</string>
-    <string name="gap_dp">Зазор часы/дата · %1$d dp</string>
+    <string name="clock_text_size">Размер</string>
+    <string name="letter_spacing">Межбуквенный интервал</string>
+    <string name="edge_margin">Отступ от края</string>
+    <string name="clock_date_gap">Зазор часы/дата</string>
     <string name="backup_scratchpad">Сохранить копию</string>
     <string name="restore_scratchpad">Восстановить</string>
     <string name="restore_confirmation">Заменить текущий блокнот этим файлом?</string>

@@ -63,6 +63,27 @@ class StepsTest {
         for (value in margin.range) assertEquals(value, margin.parse(margin.number(value)))
     }
 
+    @Test fun signedLabelShowsPlusButNumberDoesNot() {
+        val size = Steps(-20..40, step = 1, default = 0, suffix = " sp", signed = true)
+        assertEquals("+4 sp", size.label(4))
+        assertEquals("+0 sp", size.label(0))
+        assertEquals("-3 sp", size.label(-3))
+        assertEquals("4", size.number(4))
+        assertEquals(4, size.parse("+4"))
+        assertEquals(4, size.parse("+4 sp"))
+    }
+
+    @Test fun signedDecimalsUseThePhoneSeparator() {
+        val spacing = Steps(-5..20, 1, 0, decimals = 2, suffix = " em", signed = true)
+        assertEquals("+" + String.format("%.2f", 0.05) + " em", spacing.label(5))
+        assertEquals(String.format("%.2f", -0.05) + " em", spacing.label(-5))
+        assertEquals(-5, spacing.parse("-0,05"))
+        for (value in spacing.range) {
+            assertEquals(value, spacing.parse(spacing.number(value)))
+            assertEquals(value, spacing.parse(spacing.label(value)))
+        }
+    }
+
     @Test fun savedScalesShowAsPercent() {
         assertEquals(110, scalePercent(1.1f))
         assertEquals(50, scalePercent(0.5f))

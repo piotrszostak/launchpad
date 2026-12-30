@@ -142,10 +142,10 @@
     <string name="date_format">Tarih biçimi</string>
     <string name="reset">Sıfırla</string>
     <string name="done">Bitti</string>
-    <string name="size_offset_sp">Boyut · %1$+d sp</string>
-    <string name="letter_spacing_em">Harf aralığı · %1$+.2f em</string>
-    <string name="margin_dp">Kenar boşluğu · %1$d dp</string>
-    <string name="gap_dp">Saat/tarih aralığı · %1$d dp</string>
+    <string name="clock_text_size">Boyut</string>
+    <string name="letter_spacing">Harf aralığı</string>
+    <string name="edge_margin">Kenar boşluğu</string>
+    <string name="clock_date_gap">Saat/tarih aralığı</string>
     <string name="backup_scratchpad">Yedekle</string>
     <string name="restore_scratchpad">Geri yükle</string>
     <string name="restore_confirmation">Mevcut not defteri bu dosyayla değiştirilsin mi?</string>

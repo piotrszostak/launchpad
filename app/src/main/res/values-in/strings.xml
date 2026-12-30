@@ -140,10 +140,10 @@
     <string name="date_format">Format tanggal</string>
     <string name="reset">Setel ulang</string>
     <string name="done">Selesai</string>
-    <string name="size_offset_sp">Ukuran · %1$+d sp</string>
-    <string name="letter_spacing_em">Jarak huruf · %1$+.2f em</string>
-    <string name="margin_dp">Margin tepi · %1$d dp</string>
-    <string name="gap_dp">Jarak jam/tanggal · %1$d dp</string>
+    <string name="clock_text_size">Ukuran</string>
+    <string name="letter_spacing">Jarak huruf</string>
+    <string name="edge_margin">Margin tepi</string>
+    <string name="clock_date_gap">Jarak jam/tanggal</string>
     <string name="backup_scratchpad">Cadangkan</string>
     <string name="restore_scratchpad">Pulihkan</string>
     <string name="restore_confirmation">Ganti catatan saat ini dengan file ini?</string>

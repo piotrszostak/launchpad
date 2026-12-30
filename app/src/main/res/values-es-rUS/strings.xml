@@ -140,10 +140,10 @@
     <string name="date_format">Formato de fecha</string>
     <string name="reset">Restablecer</string>
     <string name="done">Listo</string>
-    <string name="size_offset_sp">Tamaño · %1$+d sp</string>
-    <string name="letter_spacing_em">Espaciado de letras · %1$+.2f em</string>
-    <string name="margin_dp">Margen lateral · %1$d dp</string>
-    <string name="gap_dp">Separación reloj/fecha · %1$d dp</string>
+    <string name="clock_text_size">Tamaño</string>
+    <string name="letter_spacing">Espaciado de letras</string>
+    <string name="edge_margin">Margen lateral</string>
+    <string name="clock_date_gap">Separación reloj/fecha</string>
     <string name="backup_scratchpad">Respaldar</string>
     <string name="restore_scratchpad">Restaurar</string>
     <string name="restore_confirmation">¿Reemplazar el bloc de notas actual con este archivo?</string>

@@ -30,7 +30,7 @@ fun Fragment.showNumberInput(
             (if (steps.decimals > 0) InputType.TYPE_NUMBER_FLAG_DECIMAL else 0) or
             (if (steps.range.first < 0) InputType.TYPE_NUMBER_FLAG_SIGNED else 0)
         imeOptions = EditorInfo.IME_ACTION_DONE
-        filters = arrayOf(InputFilter.LengthFilter(4))
+        filters = arrayOf(InputFilter.LengthFilter(6))
         gravity = Gravity.CENTER
         minWidth = (96 * dp).toInt()
         contentDescription = title

@@ -15,10 +15,10 @@
     <string name="date_format">तारीख का प्रारूप</string>
     <string name="reset">रीसेट करें</string>
     <string name="done">हो गया</string>
-    <string name="size_offset_sp">आकार · %1$+d sp</string>
-    <string name="letter_spacing_em">अक्षर अंतर · %1$+.2f em</string>
-    <string name="margin_dp">किनारे का मार्जिन · %1$d dp</string>
-    <string name="gap_dp">घड़ी/तारीख का अंतर · %1$d dp</string>
+    <string name="clock_text_size">आकार</string>
+    <string name="letter_spacing">अक्षर अंतर</string>
+    <string name="edge_margin">किनारे का मार्जिन</string>
+    <string name="clock_date_gap">घड़ी/तारीख का अंतर</string>
     <string name="scratchpad_font">नोटपैड का फ़ॉन्ट</string>
     <string name="scratchpad">नोटपैड</string>
     <string name="format_toolbar">फ़ॉर्मेटिंग टूलबार</string>

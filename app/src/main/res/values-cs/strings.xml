@@ -15,10 +15,10 @@
     <string name="date_format">Formát data</string>
     <string name="reset">Obnovit výchozí</string>
     <string name="done">Hotovo</string>
-    <string name="size_offset_sp">Velikost · %1$+d sp</string>
-    <string name="letter_spacing_em">Rozestup písmen · %1$+.2f em</string>
-    <string name="margin_dp">Okraj · %1$d dp</string>
-    <string name="gap_dp">Mezera hodiny/datum · %1$d dp</string>
+    <string name="clock_text_size">Velikost</string>
+    <string name="letter_spacing">Rozestup písmen</string>
+    <string name="edge_margin">Okraj</string>
+    <string name="clock_date_gap">Mezera hodiny/datum</string>
     <string name="scratchpad_font">Písmo zápisníku</string>
     <string name="scratchpad">Zápisník</string>
     <string name="format_toolbar">Panel formátování</string>

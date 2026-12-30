@@ -139,10 +139,10 @@
     <string name="date_format">تنسيق التاريخ</string>
     <string name="reset">إعادة ضبط</string>
     <string name="done">تم</string>
-    <string name="size_offset_sp">الحجم · %1$+d sp</string>
-    <string name="letter_spacing_em">تباعد الأحرف · %1$+.2f em</string>
-    <string name="margin_dp">هامش الحافة · %1$d dp</string>
-    <string name="gap_dp">المسافة بين الساعة والتاريخ · %1$d dp</string>
+    <string name="clock_text_size">الحجم</string>
+    <string name="letter_spacing">تباعد الأحرف</string>
+    <string name="edge_margin">هامش الحافة</string>
+    <string name="clock_date_gap">المسافة بين الساعة والتاريخ</string>
     <string name="backup_scratchpad">نسخ احتياطي</string>
     <string name="restore_scratchpad">استعادة</string>
     <string name="restore_confirmation">هل تريد استبدال المفكرة الحالية بهذا الملف؟</string>

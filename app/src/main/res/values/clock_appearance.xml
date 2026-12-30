@@ -8,8 +8,8 @@
     <string name="date_format">Date format</string>
     <string name="reset">Reset</string>
     <string name="done">Done</string>
-    <string name="size_offset_sp">Size · %1$+d sp</string>
-    <string name="letter_spacing_em">Letter spacing · %1$+.2f em</string>
-    <string name="margin_dp">Edge margin · %1$d dp</string>
-    <string name="gap_dp">Clock/date gap · %1$d dp</string>
+    <string name="clock_text_size">Size</string>
+    <string name="letter_spacing">Letter spacing</string>
+    <string name="edge_margin">Edge margin</string>
+    <string name="clock_date_gap">Clock/date gap</string>
 </resources>

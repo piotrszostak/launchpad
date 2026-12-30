@@ -138,10 +138,10 @@
     <string name="date_format">Datumnotatie</string>
     <string name="reset">Herstellen</string>
     <string name="done">Klaar</string>
-    <string name="size_offset_sp">Grootte · %1$+d sp</string>
-    <string name="letter_spacing_em">Letterafstand · %1$+.2f em</string>
-    <string name="margin_dp">Zijmarge · %1$d dp</string>
-    <string name="gap_dp">Afstand klok/datum · %1$d dp</string>
+    <string name="clock_text_size">Grootte</string>
+    <string name="letter_spacing">Letterafstand</string>
+    <string name="edge_margin">Zijmarge</string>
+    <string name="clock_date_gap">Afstand klok/datum</string>
     <string name="backup_scratchpad">Back-up maken</string>
     <string name="restore_scratchpad">Terugzetten</string>
     <string name="restore_confirmation">Het huidige kladblok vervangen door dit bestand?</string>

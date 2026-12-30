@@ -15,10 +15,10 @@
     <string name="date_format">Päivämäärän muoto</string>
     <string name="reset">Palauta oletus</string>
     <string name="done">Valmis</string>
-    <string name="size_offset_sp">Koko · %1$+d sp</string>
-    <string name="letter_spacing_em">Merkkiväli · %1$+.2f em</string>
-    <string name="margin_dp">Reunamarginaali · %1$d dp</string>
-    <string name="gap_dp">Väli kello/päivämäärä · %1$d dp</string>
+    <string name="clock_text_size">Koko</string>
+    <string name="letter_spacing">Merkkiväli</string>
+    <string name="edge_margin">Reunamarginaali</string>
+    <string name="clock_date_gap">Väli kello/päivämäärä</string>
     <string name="scratchpad_font">Muistion fontti</string>
     <string name="scratchpad">Muistio</string>
     <string name="format_toolbar">Muotoilupalkki</string>

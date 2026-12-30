@@ -15,10 +15,10 @@
     <string name="date_format">Formatul datei</string>
     <string name="reset">Resetează</string>
     <string name="done">Gata</string>
-    <string name="size_offset_sp">Mărime · %1$+d sp</string>
-    <string name="letter_spacing_em">Spațiere litere · %1$+.2f em</string>
-    <string name="margin_dp">Margine laterală · %1$d dp</string>
-    <string name="gap_dp">Distanță ceas/dată · %1$d dp</string>
+    <string name="clock_text_size">Mărime</string>
+    <string name="letter_spacing">Spațiere litere</string>
+    <string name="edge_margin">Margine laterală</string>
+    <string name="clock_date_gap">Distanță ceas/dată</string>
     <string name="scratchpad_font">Fontul carnețelului</string>
     <string name="scratchpad">Carnețel</string>
     <string name="format_toolbar">Bară de formatare</string>

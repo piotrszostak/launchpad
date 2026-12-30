@@ -141,10 +141,10 @@
     <string name="date_format">Format daty</string>
     <string name="reset">Resetuj</string>
     <string name="done">Gotowe</string>
-    <string name="size_offset_sp">Rozmiar · %1$+d sp</string>
-    <string name="letter_spacing_em">Odstęp liter · %1$+.2f em</string>
-    <string name="margin_dp">Margines boczny · %1$d dp</string>
-    <string name="gap_dp">Odstęp zegar/data · %1$d dp</string>
+    <string name="clock_text_size">Rozmiar</string>
+    <string name="letter_spacing">Odstęp liter</string>
+    <string name="edge_margin">Margines boczny</string>
+    <string name="clock_date_gap">Odstęp zegar/data</string>
     <string name="backup_scratchpad">Utwórz kopię</string>
     <string name="restore_scratchpad">Przywróć</string>
     <string name="restore_confirmation">Zastąpić bieżący notatnik tym plikiem?</string>

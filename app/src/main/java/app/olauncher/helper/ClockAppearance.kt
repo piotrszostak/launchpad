@@ -23,16 +23,12 @@ object ClockAppearance {
         "Oct 1" to "MMM d",
         "2026-10-01" to "yyyy-MM-dd"
     )
-    const val MIN_OFFSET = -20
-    const val MAX_OFFSET = 40
+    val sizeOffsets = -20..40
 
     /** Letter spacing is stored in hundredths of an em. */
-    const val MIN_SPACING = -5
-    const val MAX_SPACING = 20
-    const val MIN_GAP = -16
-    const val MAX_GAP = 24
-    const val MIN_MARGIN = -16
-    const val MAX_MARGIN = 64
+    val letterSpacings = -5..20
+    val gaps = -16..24
+    val margins = -16..64
 
     fun apply(context: Context, clock: FittingTextClock, date: TextView, prefs: Prefs) {
         clock.typeface = NoteFont.of(prefs.clockFont).typeface(context, prefs.clockWeight)

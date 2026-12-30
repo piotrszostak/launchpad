@@ -15,10 +15,10 @@
     <string name="date_format">Định dạng ngày</string>
     <string name="reset">Đặt lại</string>
     <string name="done">Xong</string>
-    <string name="size_offset_sp">Kích thước · %1$+d sp</string>
-    <string name="letter_spacing_em">Khoảng cách chữ · %1$+.2f em</string>
-    <string name="margin_dp">Lề cạnh · %1$d dp</string>
-    <string name="gap_dp">Khoảng cách đồng hồ/ngày · %1$d dp</string>
+    <string name="clock_text_size">Kích thước</string>
+    <string name="letter_spacing">Khoảng cách chữ</string>
+    <string name="edge_margin">Lề cạnh</string>
+    <string name="clock_date_gap">Khoảng cách đồng hồ/ngày</string>
     <string name="scratchpad_font">Phông chữ sổ nháp</string>
     <string name="scratchpad">Sổ nháp</string>
     <string name="format_toolbar">Thanh định dạng</string>

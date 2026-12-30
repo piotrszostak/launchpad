@@ -142,10 +142,10 @@
     <string name="date_format">Formato data</string>
     <string name="reset">Ripristina</string>
     <string name="done">Fatto</string>
-    <string name="size_offset_sp">Dimensione · %1$+d sp</string>
-    <string name="letter_spacing_em">Spaziatura lettere · %1$+.2f em</string>
-    <string name="margin_dp">Margine laterale · %1$d dp</string>
-    <string name="gap_dp">Distanza orologio/data · %1$d dp</string>
+    <string name="clock_text_size">Dimensione</string>
+    <string name="letter_spacing">Spaziatura lettere</string>
+    <string name="edge_margin">Margine laterale</string>
+    <string name="clock_date_gap">Distanza orologio/data</string>
     <string name="backup_scratchpad">Esegui backup</string>
     <string name="restore_scratchpad">Ripristina</string>
     <string name="restore_confirmation">Sostituire il blocco note attuale con questo file?</string>

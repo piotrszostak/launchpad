@@ -138,10 +138,10 @@
     <string name="date_format">תבנית תאריך</string>
     <string name="reset">איפוס</string>
     <string name="done">סיום</string>
-    <string name="size_offset_sp">גודל · %1$+d sp</string>
-    <string name="letter_spacing_em">ריווח אותיות · %1$+.2f em</string>
-    <string name="margin_dp">שוליים בקצה · %1$d dp</string>
-    <string name="gap_dp">מרווח שעון/תאריך · %1$d dp</string>
+    <string name="clock_text_size">גודל</string>
+    <string name="letter_spacing">ריווח אותיות</string>
+    <string name="edge_margin">שוליים בקצה</string>
+    <string name="clock_date_gap">מרווח שעון/תאריך</string>
     <string name="backup_scratchpad">גיבוי</string>
     <string name="restore_scratchpad">שחזור</string>
     <string name="restore_confirmation">להחליף את הפנקס הנוכחי בקובץ הזה?</string>

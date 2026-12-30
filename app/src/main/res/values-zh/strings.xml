@@ -143,10 +143,10 @@
     <string name="date_format">日期格式</string>
     <string name="reset">重置</string>
     <string name="done">完成</string>
-    <string name="size_offset_sp">大小 · %1$+d sp</string>
-    <string name="letter_spacing_em">字间距 · %1$+.2f em</string>
-    <string name="margin_dp">边缘边距 · %1$d dp</string>
-    <string name="gap_dp">时钟/日期间距 · %1$d dp</string>
+    <string name="clock_text_size">大小</string>
+    <string name="letter_spacing">字间距</string>
+    <string name="edge_margin">边缘边距</string>
+    <string name="clock_date_gap">时钟/日期间距</string>
     <string name="backup_scratchpad">备份</string>
     <string name="restore_scratchpad">恢复</string>
     <string name="restore_confirmation">用此文件替换当前便签？</string>

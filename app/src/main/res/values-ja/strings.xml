@@ -142,10 +142,10 @@
     <string name="date_format">日付の形式</string>
     <string name="reset">リセット</string>
     <string name="done">完了</string>
-    <string name="size_offset_sp">サイズ · %1$+d sp</string>
-    <string name="letter_spacing_em">文字間隔 · %1$+.2f em</string>
-    <string name="margin_dp">端の余白 · %1$d dp</string>
-    <string name="gap_dp">時計と日付の間隔 · %1$d dp</string>
+    <string name="clock_text_size">サイズ</string>
+    <string name="letter_spacing">文字間隔</string>
+    <string name="edge_margin">端の余白</string>
+    <string name="clock_date_gap">時計と日付の間隔</string>
     <string name="backup_scratchpad">バックアップ</string>
     <string name="restore_scratchpad">復元</string>
     <string name="restore_confirmation">現在のメモをこのファイルで置き換えますか？</string>

@@ -143,10 +143,10 @@
     <string name="date_format">Dátumformátum</string>
     <string name="reset">Visszaállítás</string>
     <string name="done">Kész</string>
-    <string name="size_offset_sp">Méret · %1$+d sp</string>
-    <string name="letter_spacing_em">Betűköz · %1$+.2f em</string>
-    <string name="margin_dp">Szélső margó · %1$d dp</string>
-    <string name="gap_dp">Óra–dátum távolság · %1$d dp</string>
+    <string name="clock_text_size">Méret</string>
+    <string name="letter_spacing">Betűköz</string>
+    <string name="edge_margin">Szélső margó</string>
+    <string name="clock_date_gap">Óra–dátum távolság</string>
     <string name="backup_scratchpad">Biztonsági mentés</string>
     <string name="restore_scratchpad">Visszaállítás</string>
     <string name="restore_confirmation">Lecseréled a jelenlegi jegyzettömböt erre a fájlra?</string>

@@ -140,10 +140,10 @@
     <string name="date_format">Datumformat</string>
     <string name="reset">Återställ</string>
     <string name="done">Klar</string>
-    <string name="size_offset_sp">Storlek · %1$+d sp</string>
-    <string name="letter_spacing_em">Teckenavstånd · %1$+.2f em</string>
-    <string name="margin_dp">Kantmarginal · %1$d dp</string>
-    <string name="gap_dp">Avstånd klocka/datum · %1$d dp</string>
+    <string name="clock_text_size">Storlek</string>
+    <string name="letter_spacing">Teckenavstånd</string>
+    <string name="edge_margin">Kantmarginal</string>
+    <string name="clock_date_gap">Avstånd klocka/datum</string>
     <string name="backup_scratchpad">Säkerhetskopiera</string>
     <string name="restore_scratchpad">Återställ</string>
     <string name="restore_confirmation">Ersätta det aktuella anteckningsblocket med den här filen?</string>

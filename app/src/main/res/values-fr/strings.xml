@@ -141,10 +141,10 @@
     <string name="date_format">Format de la date</string>
     <string name="reset">Réinitialiser</string>
     <string name="done">OK</string>
-    <string name="size_offset_sp">Taille · %1$+d sp</string>
-    <string name="letter_spacing_em">Espacement des lettres · %1$+.2f em</string>
-    <string name="margin_dp">Marge latérale · %1$d dp</string>
-    <string name="gap_dp">Écart horloge/date · %1$d dp</string>
+    <string name="clock_text_size">Taille</string>
+    <string name="letter_spacing">Espacement des lettres</string>
+    <string name="edge_margin">Marge latérale</string>
+    <string name="clock_date_gap">Écart horloge/date</string>
     <string name="backup_scratchpad">Sauvegarder</string>
     <string name="restore_scratchpad">Restaurer</string>
     <string name="restore_confirmation">Remplacer le bloc-notes actuel par ce fichier ?</string>

@@ -5,7 +5,6 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.SeekBar
 import android.widget.TextView
 import app.olauncher.R
 import app.olauncher.data.Prefs
@@ -13,6 +12,7 @@ import app.olauncher.data.SAME_AS_APP_FONT
 import app.olauncher.databinding.FragmentClockAppearanceBinding
 import app.olauncher.helper.ClockAppearance
 import app.olauncher.helper.NoteFont
+import app.olauncher.helper.Steps
 
 /** Edits clock/date look; every change is written to [Prefs] immediately and the preview re-applied. */
 class ClockAppearanceFragment : BaseFragment() {
@@ -70,38 +70,22 @@ class ClockAppearanceFragment : BaseFragment() {
             },
             { prefs.dateFormat }
         ) { prefs.dateFormat = it }
-        binding.clockSize.bind({ prefs.clockSizeOffset }) { prefs.clockSizeOffset = it }
-        binding.dateSize.bind({ prefs.dateSizeOffset }) { prefs.dateSizeOffset = it }
-        binding.clockSpacing.bind({
-            prefs.clockLetterSpacing
-        }, ClockAppearance.MIN_SPACING, ClockAppearance.MAX_SPACING) {
-            prefs.clockLetterSpacing =
-                it
+        val size = Steps(ClockAppearance.sizeOffsets, 1, 0, suffix = " sp", signed = true)
+        val spacing =
+            Steps(ClockAppearance.letterSpacings, 1, 0, decimals = 2, signed = true)
+        val margin = Steps(ClockAppearance.margins, 4, 0, suffix = " dp")
+        val gap = Steps(ClockAppearance.gaps, 2, 0, suffix = " dp")
+        binding.clockSize.bind(size, { prefs.clockSizeOffset }) { prefs.clockSizeOffset = it }
+        binding.dateSize.bind(size, { prefs.dateSizeOffset }) { prefs.dateSizeOffset = it }
+        binding.clockSpacing.bind(spacing, { prefs.clockLetterSpacing }) {
+            prefs.clockLetterSpacing = it
         }
-        binding.dateSpacing.bind({
-            prefs.dateLetterSpacing
-        }, ClockAppearance.MIN_SPACING, ClockAppearance.MAX_SPACING) {
-            prefs.dateLetterSpacing =
-                it
+        binding.dateSpacing.bind(spacing, { prefs.dateLetterSpacing }) {
+            prefs.dateLetterSpacing = it
         }
-        binding.clockMargin.bind({
-            prefs.clockMargin
-        }, ClockAppearance.MIN_MARGIN, ClockAppearance.MAX_MARGIN) {
-            prefs.clockMargin =
-                it
-        }
-        binding.dateMargin.bind({
-            prefs.dateMargin
-        }, ClockAppearance.MIN_MARGIN, ClockAppearance.MAX_MARGIN) {
-            prefs.dateMargin =
-                it
-        }
-        binding.lineGap.bind({
-            prefs.clockDateGap
-        }, ClockAppearance.MIN_GAP, ClockAppearance.MAX_GAP) {
-            prefs.clockDateGap =
-                it
-        }
+        binding.clockMargin.bind(margin, { prefs.clockMargin }) { prefs.clockMargin = it }
+        binding.dateMargin.bind(margin, { prefs.dateMargin }) { prefs.dateMargin = it }
+        binding.lineGap.bind(gap, { prefs.clockDateGap }) { prefs.clockDateGap = it }
 
         binding.reset.setOnClickListener {
             prefs.clockFont = SAME_AS_APP_FONT
@@ -122,19 +106,10 @@ class ClockAppearanceFragment : BaseFragment() {
         refresh()
     }
 
-    /** Re-reads every value from [Prefs] into the preview, summaries and sliders. */
+    /** Re-reads every value from [Prefs] into the preview, summaries and number rows. */
     private fun refresh() {
         ClockAppearance.apply(requireContext(), binding.previewClock, binding.previewDate, prefs)
         binding.previewDate.text = ClockAppearance.formatDate(prefs)
-        binding.clockSizeValue.text = getString(R.string.size_offset_sp, prefs.clockSizeOffset)
-        binding.dateSizeValue.text = getString(R.string.size_offset_sp, prefs.dateSizeOffset)
-        binding.clockSpacingValue.text =
-            getString(R.string.letter_spacing_em, prefs.clockLetterSpacing / 100f)
-        binding.dateSpacingValue.text =
-            getString(R.string.letter_spacing_em, prefs.dateLetterSpacing / 100f)
-        binding.clockMarginValue.text = getString(R.string.margin_dp, prefs.clockMargin)
-        binding.dateMarginValue.text = getString(R.string.margin_dp, prefs.dateMargin)
-        binding.lineGapValue.text = getString(R.string.gap_dp, prefs.clockDateGap)
         refreshers.forEach { it() }
     }
 
@@ -154,23 +129,13 @@ class ClockAppearanceFragment : BaseFragment() {
         }
     }
 
-    private fun SeekBar.bind(
-        current: () -> Int,
-        min: Int = ClockAppearance.MIN_OFFSET,
-        maxValue: Int = ClockAppearance.MAX_OFFSET,
-        save: (Int) -> Unit
-    ) {
-        max = maxValue - min
-        refreshers += { progress = current() - min }
-        setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(bar: SeekBar?, value: Int, fromUser: Boolean) {
-                if (!fromUser) return
-                save(value + min)
+    private fun StepperRow.bind(steps: Steps, current: () -> Int, save: (Int) -> Unit) {
+        refreshers += {
+            bind(this@ClockAppearanceFragment, steps, current()) {
+                save(it)
                 refresh()
             }
-            override fun onStartTrackingTouch(bar: SeekBar?) = Unit
-            override fun onStopTrackingTouch(bar: SeekBar?) = Unit
-        })
+        }
     }
 
     override fun onDestroyView() {
