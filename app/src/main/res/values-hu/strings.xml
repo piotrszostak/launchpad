@@ -156,7 +156,9 @@
     <string name="restore_failed">Nem szöveges fájl, vagy nagyobb mint 1 MB</string>
     <string name="app_spacing">Alkalmazások távolsága</string>
     <string name="app_text_size">Alkalmazásnevek mérete</string>
-    <string name="percent_out_of_range">Adjon meg egy számot %1$d és %2$d között</string>
+    <string name="number_out_of_range">Adjon meg egy számot %1$s és %2$s között</string>
+    <string name="decrease">Csökkentés</string>
+    <string name="increase">Növelés</string>
     <string name="home_bottom_margin">Hely a kezdőképernyő alkalmazásai alatt</string>
     <string name="home_columns">Kezdőképernyő-alkalmazások oszlopai</string>
     <string name="date_time_top">Óra felül</string>

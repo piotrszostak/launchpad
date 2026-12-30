@@ -153,7 +153,9 @@
     <string name="restore_failed">Nije tekstualna datoteka ili je veća od 1 MB</string>
     <string name="app_spacing">Razmak aplikacija</string>
     <string name="app_text_size">Veličina naziva aplikacija</string>
-    <string name="percent_out_of_range">Unesite broj od %1$d do %2$d</string>
+    <string name="number_out_of_range">Unesite broj od %1$s do %2$s</string>
+    <string name="decrease">Smanji</string>
+    <string name="increase">Povećaj</string>
     <string name="home_bottom_margin">Prostor ispod početnih aplikacija</string>
     <string name="home_columns">Stupci početnih aplikacija</string>
     <string name="date_time_top">Sat na vrhu</string>

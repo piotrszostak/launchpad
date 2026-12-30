@@ -14,8 +14,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
-import android.widget.SeekBar
-import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.net.toUri
@@ -40,27 +38,25 @@ import app.olauncher.data.MAX_TEXT_SCALE
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.FragmentSettingsBinding
 import app.olauncher.helper.Backup
-import app.olauncher.helper.HOME_ZONE_STEPS
+import app.olauncher.helper.HOME_ZONE_MAX_PERCENT
+import app.olauncher.helper.HOME_ZONE_MIN_PERCENT
 import app.olauncher.helper.NoteFont
+import app.olauncher.helper.Steps
 import app.olauncher.helper.SyncError
 import app.olauncher.helper.collectWhileStarted
 import app.olauncher.helper.getColorFromAttr
-import app.olauncher.helper.homeZonePercent
-import app.olauncher.helper.homeZoneStep
 import app.olauncher.helper.isAccessServiceEnabled
 import app.olauncher.helper.isTablet
 import app.olauncher.helper.openAppInfo
 import app.olauncher.helper.openUrl
-import app.olauncher.helper.percentStep
-import app.olauncher.helper.percentSteps
 import app.olauncher.helper.rateApp
 import app.olauncher.helper.scalePercent
 import app.olauncher.helper.shareApp
 import app.olauncher.helper.showToast
-import app.olauncher.helper.stepPercent
 import app.olauncher.helper.syncFolderName
 import app.olauncher.listener.DeviceAdmin
 import java.util.Date
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -100,32 +96,12 @@ class SettingsFragment :
         componentName = ComponentName(requireContext(), DeviceAdmin::class.java)
         checkAdminPermission()
 
-        binding.homeAppsNumBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(bar: SeekBar?, value: Int, fromUser: Boolean) {
-                if (fromUser && value != prefs.homeAppsNum) updateHomeAppsNum(value)
-            }
-            override fun onStartTrackingTouch(bar: SeekBar?) = Unit
-            override fun onStopTrackingTouch(bar: SeekBar?) = Unit
-        })
-        updateHomeAppsNum(prefs.homeAppsNum, save = false)
-        binding.homeZoneBar.max = HOME_ZONE_STEPS
-        binding.homeZoneBar.progress = homeZoneStep(prefs.homeZonePercent)
-        binding.homeZoneBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(bar: SeekBar?, value: Int, fromUser: Boolean) {
-                if (!fromUser) return
-                prefs.homeZonePercent = homeZonePercent(value)
-                populateLayoutSettings()
-            }
-            override fun onStartTrackingTouch(bar: SeekBar?) = Unit
-            override fun onStopTrackingTouch(bar: SeekBar?) = Unit
-        })
+        initNumbers()
         populateKeyboardText()
         populateScratchpadOptions()
         populateTextColour()
         binding.appIcons.isChecked = prefs.showAppIcons
         populateLockSettings()
-        initTextSizes()
-        populateScratchpadSize()
         populateLayoutSettings()
         populateAlignment()
         populateStatusBar()
@@ -319,50 +295,6 @@ class SettingsFragment :
                 R.id.action_settingsFragment_to_noteToolsFragment
             )
 
-            R.id.scratchpadLineSpacing -> pick(
-                R.string.scratchpad_line_height,
-                (10..20).map {
-                    String.format(
-                        "%.1f",
-                        it / 10f
-                    ) to
-                        it / 10f
-                },
-                prefs.scratchpadLineSpacing
-            ) {
-                prefs.scratchpadLineSpacing = it
-                populateScratchpadSize()
-            }
-
-            R.id.appSpacingValue -> pick(R.string.app_spacing, scales(2.0f), prefs.appSpacing) {
-                prefs.appSpacing =
-                    it
-                populateLayoutSettings()
-            }
-
-            R.id.homeBottomMarginValue -> pick(
-                R.string.home_bottom_margin,
-                listOf(320, 240, 160, 120, 80, 56, 40, 24, 12, 0).map {
-                    "$it dp" to
-                        it
-                },
-                prefs.homeBottomMargin
-            ) {
-                prefs.homeBottomMargin = it
-                populateLayoutSettings()
-            }
-
-            R.id.homeColumnsValue -> pick(
-                R.string.home_columns,
-                (1..2).map {
-                    "$it" to it
-                },
-                prefs.homeColumns
-            ) {
-                prefs.homeColumns = it
-                populateLayoutSettings()
-            }
-
             R.id.dateTimeTop -> {
                 prefs.dateTimeTop = !prefs.dateTimeTop
                 populateLayoutSettings()
@@ -440,10 +372,8 @@ class SettingsFragment :
             binding.scratchpadAccent, binding.formatToolbarToggle,
             binding.toggleLock, binding.alignment, binding.statusBar,
             binding.dateTime, binding.swipeLeftApp, binding.swipeRightApp, binding.swipeDownAction,
-            binding.scratchpadLineSpacing,
-            binding.textColour, binding.appIcons, binding.appSpacingValue,
-            binding.homeBottomMarginValue,
-            binding.homeColumnsValue, binding.dateTimeTop, binding.syncFolder
+            binding.textColour, binding.appIcons,
+            binding.dateTimeTop, binding.syncFolder
         ).forEach { v -> (v.parent as View).setOnClickListener { onClick(v) } }
         listOf(
             binding.alignment,
@@ -665,14 +595,6 @@ class SettingsFragment :
         }
     }
 
-    private fun updateHomeAppsNum(num: Int, save: Boolean = true) {
-        binding.homeAppsNum.text = num.coerceAtMost(MAX_HOME_APPS).toString()
-        binding.homeAppsNumBar.max = MAX_HOME_APPS
-        binding.homeAppsNumBar.progress = num
-        if (!save) return
-        prefs.homeAppsNum = num
-    }
-
     private fun <T> pick(
         title: Int,
         options: List<Pair<CharSequence, T>>,
@@ -680,19 +602,7 @@ class SettingsFragment :
         onPick: (T) -> Unit
     ) = showChoices(getString(title), options, current, onPick)
 
-    /** 0.5 up to [max] in 0.1 steps, labelled like the row summary. */
-    private fun scales(max: Float) = (5..Math.round(max * 10)).map {
-        String.format("%.1f", it / 10f) to
-            it / 10f
-    }
-
     private fun populateLayoutSettings() {
-        binding.appSpacingValue.text = String.format("%.1f", prefs.appSpacing)
-        binding.homeBottomMarginValue.text = "${prefs.homeBottomMargin} dp"
-        binding.homeZoneValue.text = prefs.homeZonePercent.let {
-            if (it == 0) getString(R.string.home_zone_auto) else "$it%"
-        }
-        binding.homeColumnsValue.text = "${prefs.homeColumns}"
         binding.dateTimeTop.isChecked = prefs.dateTimeTop
     }
 
@@ -706,88 +616,77 @@ class SettingsFragment :
         }
     }
 
-    private fun populateScratchpadSize() {
-        binding.scratchpadLineSpacing.text = String.format("%.1f", prefs.scratchpadLineSpacing)
+    private fun initNumbers() {
+        binding.homeAppsNum.bind(this, Steps(0..MAX_HOME_APPS, 1, 3), prefs.homeAppsNum) {
+            prefs.homeAppsNum = it
+        }
+        binding.homeColumns.bind(this, Steps(1..2, 1, 2), prefs.homeColumns) {
+            prefs.homeColumns = it
+        }
+        binding.homeZone.bind(
+            this,
+            Steps(
+                HOME_ZONE_MIN_PERCENT..HOME_ZONE_MAX_PERCENT,
+                5,
+                0,
+                suffix = "%",
+                auto = getString(R.string.home_zone_auto)
+            ),
+            prefs.homeZonePercent
+        ) { prefs.homeZonePercent = it }
+        binding.homeBottomMargin.bind(
+            this,
+            Steps(0..320, 8, 56, suffix = " dp"),
+            prefs.homeBottomMargin
+        ) { prefs.homeBottomMargin = it }
+        binding.appSpacing.bind(this, Steps(5..20, 1, 10, 1), Math.round(prefs.appSpacing * 10)) {
+            prefs.appSpacing = it / 10f
+        }
+        binding.scratchpadLineSpacing.bind(
+            this,
+            Steps(10..20, 1, 13, 1),
+            Math.round(prefs.scratchpadLineSpacing * 10)
+        ) { prefs.scratchpadLineSpacing = it / 10f }
+        val names = textSizes(scalePercent(MAX_TEXT_SCALE))
+        binding.appTextScale.bind(this, names, scalePercent(prefs.appTextScale)) {
+            prefs.appTextScale = it / 100f
+        }
+        binding.scratchpadSize.bind(this, names, scalePercent(prefs.scratchpadTextScale)) {
+            prefs.scratchpadTextScale = it / 100f
+        }
+        binding.textSize.bind(
+            this,
+            textSizes(if (isTablet(requireContext())) 200 else 150),
+            scalePercent(prefs.textSizeScale)
+        ) {
+            prefs.textSizeScale = it / 100f
+            resizeSoon()
+        }
     }
 
-    private fun initTextSizes() {
-        bindTextSize(
-            binding.textSizeValue,
-            binding.textSizeBar,
-            R.string.text_size,
-            50..if (isTablet(requireContext())) 200 else 150,
-            prefs.textSizeScale
-        ) {
-            prefs.textSizeScale = it
+    private fun textSizes(max: Int) = Steps(50..max, 5, 100, suffix = "%")
+
+    // The new overall size needs a rebuilt screen; waiting lets several taps in a row count as one.
+    private var resize: Job? = null
+
+    private fun resizeSoon() {
+        resize?.cancel()
+        resize = viewLifecycleOwner.lifecycleScope.launch {
+            // A dialog on top, e.g. for typing a number, would be closed by the rebuild.
+            do delay(RESIZE_DELAY_MILLIS) while (!requireView().hasWindowFocus())
+            resize = null
             viewModel.isResizingText = true
             requireActivity().recreate()
         }
-        // These two apply when the home view is rebuilt on return, so no activity recreate needed.
-        bindTextSize(
-            binding.appTextScaleValue,
-            binding.appTextScaleBar,
-            R.string.app_text_size,
-            50..scalePercent(MAX_TEXT_SCALE),
-            prefs.appTextScale
-        ) { prefs.appTextScale = it }
-        bindTextSize(
-            binding.scratchpadSizeValue,
-            binding.scratchpadSizeBar,
-            R.string.scratchpad_text_size,
-            50..scalePercent(MAX_TEXT_SCALE),
-            prefs.scratchpadTextScale
-        ) { prefs.scratchpadTextScale = it }
     }
 
-    /** A slider in coarse steps; tapping the row types an exact percent. */
-    private fun bindTextSize(
-        value: TextView,
-        bar: SeekBar,
-        title: Int,
-        range: IntRange,
-        scale: Float,
-        save: (Float) -> Unit
-    ) {
-        var percent = scalePercent(scale)
-        fun commit(picked: Int) {
-            value.text = "$picked%"
-            if (picked == percent) return
-            percent = picked
-            save(picked / 100f)
-        }
-        // A rebuilt screen would otherwise get the old bar position back over the saved size.
-        bar.isSaveEnabled = false
-        value.text = "$percent%"
-        bar.max = percentSteps(range)
-        bar.progress = percentStep(percent, range)
-        bar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            private var dragging = false
-            private var moved = false
-
-            override fun onProgressChanged(bar: SeekBar, step: Int, fromUser: Boolean) {
-                if (!fromUser) return
-                val picked = stepPercent(step, range)
-                // Keys and screen readers move the bar without a drag, so nothing would save it later.
-                if (!dragging) return commit(picked)
-                moved = true
-                value.text = "$picked%"
-            }
-            override fun onStartTrackingTouch(bar: SeekBar) {
-                dragging = true
-                moved = false
-            }
-            override fun onStopTrackingTouch(bar: SeekBar) {
-                dragging = false
-                // An untouched bar keeps a typed size that falls between two steps.
-                if (moved) commit(stepPercent(bar.progress, range))
-            }
-        })
-        (value.parent as View).setOnClickListener {
-            showPercentInput(getString(title), percent, range) {
-                bar.progress = percentStep(it, range)
-                commit(it)
-            }
-        }
+    /** Left before the rebuild: do it now, on whatever screen comes next. */
+    private fun finishResize() {
+        if (resize == null) return
+        resize = null
+        val activity = requireActivity()
+        if (activity.isChangingConfigurations || activity.isFinishing) return
+        activity.window.decorView.post { if (!activity.isDestroyed) activity.recreate() }
     }
 
     private fun populateScratchpadOptions() {
@@ -909,6 +808,7 @@ class SettingsFragment :
 
     override fun onDestroyView() {
         restoreDialog?.dismiss()
+        finishResize()
         super.onDestroyView()
         _binding = null
     }
@@ -918,6 +818,7 @@ class SettingsFragment :
         super.onDestroy()
     }
 }
+private const val RESIZE_DELAY_MILLIS = 800L
 private const val MAX_RESTORE_BYTES = 1024 * 1024
 
 private fun SyncError.label() = when (this) {

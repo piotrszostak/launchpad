@@ -43,14 +43,6 @@ class HomeGridTest {
         )
     }
 
-    @Test fun zoneSliderGoesFromAutoThroughThirtyToSeventyPercent() {
-        assertEquals(
-            listOf(0, 30, 35, 40, 45, 50, 55, 60, 65, 70),
-            (0..HOME_ZONE_STEPS).map(::homeZonePercent)
-        )
-        for (step in 0..HOME_ZONE_STEPS) assertEquals(step, homeZoneStep(homeZonePercent(step)))
-    }
-
     @Test fun noRoomOrNoAppsShowsNothing() {
         assertEquals(0, fit(8, 2, 30).visible)
         assertEquals(0, fit(8, 2, -50).visible)

@@ -178,7 +178,9 @@
     <string name="private_space">प्राइवेट स्पेस</string>
     <string name="app_spacing">ऐप के बीच अंतर</string>
     <string name="app_text_size">ऐप के नामों का आकार</string>
-    <string name="percent_out_of_range">%1$d से %2$d तक की संख्या डालें</string>
+    <string name="number_out_of_range">%1$s से %2$s तक की संख्या डालें</string>
+    <string name="decrease">घटाएँ</string>
+    <string name="increase">बढ़ाएँ</string>
     <string name="home_bottom_margin">होम ऐप के नीचे जगह</string>
     <string name="home_columns">होम ऐप के कॉलम</string>
     <string name="date_time_top">घड़ी ऊपर</string>

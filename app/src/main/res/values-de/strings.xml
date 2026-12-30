@@ -155,7 +155,9 @@
     <string name="restore_failed">Keine Textdatei oder größer als 1 MB</string>
     <string name="app_spacing">App-Abstand</string>
     <string name="app_text_size">Größe der App-Namen</string>
-    <string name="percent_out_of_range">Zahl von %1$d bis %2$d eingeben</string>
+    <string name="number_out_of_range">Zahl von %1$s bis %2$s eingeben</string>
+    <string name="decrease">Verringern</string>
+    <string name="increase">Erhöhen</string>
     <string name="home_bottom_margin">Abstand unter den Start-Apps</string>
     <string name="home_columns">Spalten der Start-Apps</string>
     <string name="date_time_top">Uhr oben</string>

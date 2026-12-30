@@ -138,7 +138,9 @@
     <string name="private_space">Private space</string>
     <string name="app_spacing">App spacing</string>
     <string name="app_text_size">App name size</string>
-    <string name="percent_out_of_range">Enter a number from %1$d to %2$d</string>
+    <string name="number_out_of_range">Enter a number from %1$s to %2$s</string>
+    <string name="decrease">Decrease</string>
+    <string name="increase">Increase</string>
     <string name="home_bottom_margin">Space below home apps</string>
     <string name="home_columns">Home app columns</string>
     <string name="date_time_top">Clock at top</string>

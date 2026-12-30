@@ -177,7 +177,9 @@
     <string name="private_space">Privat område</string>
     <string name="app_spacing">Appafstand</string>
     <string name="app_text_size">Størrelse på appnavne</string>
-    <string name="percent_out_of_range">Indtast et tal fra %1$d til %2$d</string>
+    <string name="number_out_of_range">Indtast et tal fra %1$s til %2$s</string>
+    <string name="decrease">Formindsk</string>
+    <string name="increase">Forøg</string>
     <string name="home_bottom_margin">Plads under startapps</string>
     <string name="home_columns">Kolonner for startapps</string>
     <string name="date_time_top">Ur øverst</string>

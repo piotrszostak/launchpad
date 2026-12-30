@@ -481,4 +481,4 @@ class Prefs(context: Context) {
 const val MAX_HOME_APPS = 14
 
 /** Largest app names and note text; bigger sizes saved earlier are read as this. */
-const val MAX_TEXT_SCALE = 2f
+const val MAX_TEXT_SCALE = 1.5f

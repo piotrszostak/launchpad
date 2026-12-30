@@ -178,7 +178,9 @@
     <string name="private_space">Spațiu privat</string>
     <string name="app_spacing">Spațiere aplicații</string>
     <string name="app_text_size">Dimensiunea numelor aplicațiilor</string>
-    <string name="percent_out_of_range">Introdu un număr de la %1$d la %2$d</string>
+    <string name="number_out_of_range">Introdu un număr de la %1$s la %2$s</string>
+    <string name="decrease">Micșorează</string>
+    <string name="increase">Mărește</string>
     <string name="home_bottom_margin">Spațiu sub aplicațiile de pe ecranul de pornire</string>
     <string name="home_columns">Coloane pentru aplicațiile de pe ecranul de pornire</string>
     <string name="date_time_top">Ceasul sus</string>

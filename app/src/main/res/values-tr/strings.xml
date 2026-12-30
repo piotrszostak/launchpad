@@ -155,7 +155,9 @@
     <string name="restore_failed">Metin dosyası değil veya 1 MB\'tan büyük</string>
     <string name="app_spacing">Uygulama aralığı</string>
     <string name="app_text_size">Uygulama adlarının boyutu</string>
-    <string name="percent_out_of_range">%1$d ile %2$d arasında bir sayı girin</string>
+    <string name="number_out_of_range">%1$s ile %2$s arasında bir sayı girin</string>
+    <string name="decrease">Azalt</string>
+    <string name="increase">Artır</string>
     <string name="home_bottom_margin">Ana ekran uygulamalarının altındaki boşluk</string>
     <string name="home_columns">Ana ekran uygulama sütunları</string>
     <string name="date_time_top">Saat üstte</string>

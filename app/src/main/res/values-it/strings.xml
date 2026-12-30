@@ -155,7 +155,9 @@
     <string name="restore_failed">Non è un file di testo o supera 1 MB</string>
     <string name="app_spacing">Spaziatura delle app</string>
     <string name="app_text_size">Dimensione dei nomi delle app</string>
-    <string name="percent_out_of_range">Inserisci un numero da %1$d a %2$d</string>
+    <string name="number_out_of_range">Inserisci un numero da %1$s a %2$s</string>
+    <string name="decrease">Riduci</string>
+    <string name="increase">Aumenta</string>
     <string name="home_bottom_margin">Spazio sotto le app della Home</string>
     <string name="home_columns">Colonne delle app della Home</string>
     <string name="date_time_top">Orologio in alto</string>

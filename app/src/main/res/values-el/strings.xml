@@ -178,7 +178,9 @@
     <string name="private_space">Ιδιωτικός χώρος</string>
     <string name="app_spacing">Απόσταση εφαρμογών</string>
     <string name="app_text_size">Μέγεθος ονομάτων εφαρμογών</string>
-    <string name="percent_out_of_range">Εισαγάγετε αριθμό από %1$d έως %2$d</string>
+    <string name="number_out_of_range">Εισαγάγετε αριθμό από %1$s έως %2$s</string>
+    <string name="decrease">Μείωση</string>
+    <string name="increase">Αύξηση</string>
     <string name="home_bottom_margin">Χώρος κάτω από τις εφαρμογές αρχικής οθόνης</string>
     <string name="home_columns">Στήλες εφαρμογών αρχικής οθόνης</string>
     <string name="date_time_top">Ρολόι επάνω</string>

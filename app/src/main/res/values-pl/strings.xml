@@ -154,7 +154,9 @@
     <string name="restore_failed">To nie jest plik tekstowy lub jest większy niż 1 MB</string>
     <string name="app_spacing">Odstęp aplikacji</string>
     <string name="app_text_size">Rozmiar nazw aplikacji</string>
-    <string name="percent_out_of_range">Wpisz liczbę od %1$d do %2$d</string>
+    <string name="number_out_of_range">Wpisz liczbę od %1$s do %2$s</string>
+    <string name="decrease">Zmniejsz</string>
+    <string name="increase">Zwiększ</string>
     <string name="home_bottom_margin">Odstęp pod aplikacjami ekranu głównego</string>
     <string name="home_columns">Kolumny aplikacji ekranu głównego</string>
     <string name="date_time_top">Zegar na górze</string>

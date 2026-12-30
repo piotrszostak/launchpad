@@ -13,31 +13,33 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import app.olauncher.R
-import app.olauncher.helper.parsePercent
+import app.olauncher.helper.Steps
 
-/** Asks for a percent within [range]; a wrong number keeps the dialog open with an error at the field. */
-fun Fragment.showPercentInput(
+/** Asks for a number within the range of [steps]; a wrong number keeps the dialog open with an error at the field. */
+fun Fragment.showNumberInput(
     title: CharSequence,
     current: Int,
-    range: IntRange,
+    steps: Steps,
     onPick: (Int) -> Unit
 ) {
     val context = requireContext()
     val dp = context.resources.displayMetrics.density
     val field = EditText(context).apply {
-        id = R.id.percentField
-        inputType = InputType.TYPE_CLASS_NUMBER
+        id = R.id.numberField
+        inputType = InputType.TYPE_CLASS_NUMBER or
+            (if (steps.decimals > 0) InputType.TYPE_NUMBER_FLAG_DECIMAL else 0) or
+            (if (steps.range.first < 0) InputType.TYPE_NUMBER_FLAG_SIGNED else 0)
         imeOptions = EditorInfo.IME_ACTION_DONE
-        filters = arrayOf(InputFilter.LengthFilter(3))
+        filters = arrayOf(InputFilter.LengthFilter(4))
         gravity = Gravity.CENTER
         minWidth = (96 * dp).toInt()
         contentDescription = title
         setSelectAllOnFocus(true)
-        setText("$current")
+        setText(steps.number(current.coerceIn(steps.range)))
     }
     // A line of its own: the field's built-in error bubble ends up under the keyboard.
     val error = TextView(context).apply {
-        id = R.id.percentError
+        id = R.id.numberError
         gravity = Gravity.CENTER
         setPadding(0, (8 * dp).toInt(), 0, 0)
         accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
@@ -50,7 +52,7 @@ fun Fragment.showPercentInput(
             LinearLayout(context).apply {
                 gravity = Gravity.CENTER
                 addView(field)
-                addView(TextView(context).apply { text = "%" })
+                addView(TextView(context).apply { text = steps.suffix })
             }
         )
         addView(error)
@@ -63,15 +65,19 @@ fun Fragment.showPercentInput(
         .create()
 
     fun submit() {
-        val percent = parsePercent(field.text.toString(), range)
-        if (percent == null) {
-            error.text = getString(R.string.percent_out_of_range, range.first, range.last)
+        val number = steps.parse(field.text.toString())
+        if (number == null) {
+            error.text = getString(
+                R.string.number_out_of_range,
+                steps.number(steps.range.first),
+                steps.number(steps.range.last)
+            )
             error.isVisible = true
             field.selectAll()
             return
         }
         dialog.dismiss()
-        if (percent != current) onPick(percent)
+        if (number != current) onPick(number)
     }
     field.setOnEditorActionListener { _, action, _ ->
         (action == EditorInfo.IME_ACTION_DONE).also { if (it) submit() }

@@ -155,7 +155,9 @@
     <string name="restore_failed">Не текстовий файл або більше 1 МБ</string>
     <string name="app_spacing">Відступи додатків</string>
     <string name="app_text_size">Розмір назв додатків</string>
-    <string name="percent_out_of_range">Введіть число від %1$d до %2$d</string>
+    <string name="number_out_of_range">Введіть число від %1$s до %2$s</string>
+    <string name="decrease">Зменшити</string>
+    <string name="increase">Збільшити</string>
     <string name="home_bottom_margin">Відступ під додатками головного екрана</string>
     <string name="home_columns">Колонки додатків головного екрана</string>
     <string name="date_time_top">Годинник угорі</string>

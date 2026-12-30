@@ -5,18 +5,20 @@ import android.app.Application
 import android.content.DialogInterface
 import android.os.Bundle
 import android.os.Looper
-import android.view.MotionEvent
 import android.view.View
 import android.widget.EditText
-import android.widget.SeekBar
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.isVisible
 import androidx.navigation.findNavController
 import app.olauncher.MainActivity
 import app.olauncher.R
 import app.olauncher.data.Prefs
+import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotSame
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -26,10 +28,11 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowDialog
 
-/** Any percent can be typed; app name and note sizes saved above the 200% limit are capped. */
+/** Number rows: buttons, reset and typing; name and note sizes above the 150% limit are capped. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class TextSizeSettingsTest {
@@ -40,6 +43,7 @@ class TextSizeSettingsTest {
 
     /** The screen on top: changing the overall size replaces it with a new one. */
     private lateinit var activity: Activity
+    private lateinit var controller: ActivityController<MainActivity>
 
     @Before
     fun openSettings() {
@@ -60,7 +64,8 @@ class TextSizeSettingsTest {
                 override fun onActivityDestroyed(a: Activity) = Unit
             }
         )
-        Robolectric.buildActivity(MainActivity::class.java).setup()
+        controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        controller.windowFocusChanged(true)
         activity.findNavController(R.id.nav_host_fragment)
             .navigate(R.id.action_mainFragment_to_settingsFragment)
         idle()
@@ -68,88 +73,130 @@ class TextSizeSettingsTest {
 
     @Test
     fun savedSizesShowAsPercentAndStay() {
-        assertEquals("110%", textOf(R.id.appTextScaleValue))
-        assertEquals("200%", textOf(R.id.scratchpadSizeValue))
-        assertEquals(2f, prefs.scratchpadTextScale)
-        assertEquals("100%", textOf(R.id.textSizeValue))
-        assertEquals(6, activity.findViewById<SeekBar>(R.id.scratchpadSizeBar).progress)
+        assertEquals("110%", valueOf(R.id.appTextScale))
+        assertEquals("150%", valueOf(R.id.scratchpadSize))
+        assertEquals(1.5f, prefs.scratchpadTextScale)
+        assertEquals("100%", valueOf(R.id.textSize))
         assertEquals(1.1f, prefs.appTextScale)
     }
 
     @Test
-    fun typedPercentIsSaved() {
-        val dialog = type(R.id.appTextScaleValue, "135")
-        assertFalse(dialog.isShowing)
-        assertEquals(1.35f, prefs.appTextScale)
-        assertEquals("135%", textOf(R.id.appTextScaleValue))
+    fun buttonsMoveOneStepAndResetReturnsToDefault() {
+        val row = R.id.scratchpadLineSpacing
+        assertFalse(part(row, R.id.stepperReset).isVisible)
+        tap(row, R.id.stepperPlus)
+        assertEquals(1.4f, prefs.scratchpadLineSpacing)
+        assertEquals(1.4f, valueOf(row).replace(',', '.').toFloat())
+        assertTrue(part(row, R.id.stepperReset).isVisible)
+        tap(row, R.id.stepperMinus)
+        tap(row, R.id.stepperMinus)
+        assertEquals(1.2f, prefs.scratchpadLineSpacing)
+        tap(row, R.id.stepperReset)
+        assertEquals(1.3f, prefs.scratchpadLineSpacing)
+        assertFalse(part(row, R.id.stepperReset).isVisible)
     }
 
     @Test
-    fun namesAndNoteStopAtTwiceTheSize() {
-        assertTrue(type(R.id.appTextScaleValue, "201").isShowing)
+    fun buttonStopsAtTheEnd() {
+        assertFalse(part(R.id.homeColumns, R.id.stepperPlus).isEnabled)
+        tap(R.id.homeColumns, R.id.stepperMinus)
+        assertEquals(1, prefs.homeColumns)
+        assertFalse(part(R.id.homeColumns, R.id.stepperMinus).isEnabled)
+        assertTrue(part(R.id.homeColumns, R.id.stepperPlus).isEnabled)
+    }
+
+    @Test
+    fun typedNumbersAreSaved() {
+        assertFalse(type(R.id.appTextScale, "137").isShowing)
+        assertEquals(1.37f, prefs.appTextScale)
+        assertEquals("137%", valueOf(R.id.appTextScale))
+        type(R.id.appSpacing, "1,4")
+        assertEquals(1.4f, prefs.appSpacing)
+    }
+
+    @Test
+    fun namesAndNoteStopAtOneAndAHalf() {
+        assertTrue(type(R.id.appTextScale, "151").isShowing)
         assertEquals(1.1f, prefs.appTextScale)
-        assertFalse(type(R.id.appTextScaleValue, "200").isShowing)
-        assertEquals(2f, prefs.appTextScale)
+        assertFalse(type(R.id.appTextScale, "150").isShowing)
+        assertEquals(1.5f, prefs.appTextScale)
         prefs.appTextScale = 2.5f
-        assertEquals(2f, prefs.appTextScale)
+        assertEquals(1.5f, prefs.appTextScale)
     }
 
     @Test
-    fun wrongPercentKeepsDialogAndSize() {
-        val dialog = type(R.id.textSizeValue, "300")
+    fun wrongNumberKeepsDialogAndSize() {
+        val dialog = type(R.id.textSize, "300")
         assertTrue(dialog.isShowing)
         assertEquals(
-            activity.getString(R.string.percent_out_of_range, 50, 150),
-            dialog.findViewById<TextView>(R.id.percentError)!!.text
+            activity.getString(R.string.number_out_of_range, "50", "150"),
+            dialog.findViewById<TextView>(R.id.numberError)!!.text
         )
         assertEquals(1f, prefs.textSizeScale)
     }
 
     @Test
-    fun changingOverallSizeStaysInSettings() {
-        type(R.id.textSizeValue, "125")
-        assertEquals(1.25f, prefs.textSizeScale)
-        assertEquals("125%", textOf(R.id.textSizeValue))
-        assertEquals(
-            R.id.settingsFragment,
-            activity.findNavController(R.id.nav_host_fragment).currentDestination?.id
-        )
+    fun severalTapsOnOverallSizeRebuildOnceAndStayInSettings() {
+        val before = activity
+        repeat(3) { tap(R.id.textSize, R.id.stepperPlus) }
+        assertSame(before, activity)
+        assertEquals(1.15f, prefs.textSizeScale)
+        idle(2)
+        assertNotSame(before, activity)
+        assertEquals("115%", valueOf(R.id.textSize))
+        assertEquals(1.15f, activity.resources.configuration.fontScale)
+        assertEquals(R.id.settingsFragment, screen())
     }
 
     @Test
-    fun draggingAwayAndBackPicksTheStep() {
-        val bar = activity.findViewById<SeekBar>(R.id.appTextScaleBar)
-        drag(bar, 0.33f)
-        assertEquals("an untouched bar keeps the typed size", 1.1f, prefs.appTextScale)
-        drag(bar, 0.33f, 0.8f, 0.33f)
-        assertEquals(1f, prefs.appTextScale)
-        assertEquals("100%", textOf(R.id.appTextScaleValue))
+    fun leavingRightAfterATapStillAppliesTheSize() {
+        val before = activity
+        tap(R.id.textSize, R.id.stepperPlus)
+        (activity as MainActivity).onBackPressedDispatcher.onBackPressed()
+        idle(2)
+        assertNotSame(before, activity)
+        assertEquals(1.05f, activity.resources.configuration.fontScale)
+        assertEquals(R.id.mainFragment, screen())
     }
 
-    /** Touches [bar] at the given fractions of its track and lets go at the last one. */
-    private fun drag(bar: SeekBar, vararg at: Float) {
-        bar.layout(0, 0, 1000 + bar.paddingLeft + bar.paddingRight, 100)
-        fun send(action: Int, fraction: Float) {
-            val event = MotionEvent.obtain(0, 0, action, bar.paddingLeft + fraction * 1000, 50f, 0)
-            bar.onTouchEvent(event)
-            event.recycle()
-        }
-        send(MotionEvent.ACTION_DOWN, at.first())
-        at.forEach { send(MotionEvent.ACTION_MOVE, it) }
-        send(MotionEvent.ACTION_UP, at.last())
+    @Test
+    fun rebuildWaitsForAnOpenDialog() {
+        val before = activity
+        tap(R.id.textSize, R.id.stepperPlus)
+        tap(R.id.textSize, R.id.stepperValue)
+        val dialog = ShadowDialog.getLatestDialog()
+        controller.windowFocusChanged(false)
+        idle(3)
+        assertTrue(dialog.isShowing)
+        assertSame(before, activity)
+        dialog.dismiss()
+        controller.windowFocusChanged(true)
+        idle(2)
+        assertNotSame(before, activity)
+    }
+
+    private fun screen() = activity.findNavController(R.id.nav_host_fragment).currentDestination?.id
+
+    private fun part(row: Int, id: Int): View = activity.findViewById<View>(row).findViewById(id)
+
+    private fun valueOf(row: Int) = (part(row, R.id.stepperValue) as TextView).text.toString()
+
+    private fun tap(row: Int, button: Int) {
+        part(row, button).performClick()
         idle()
     }
 
-    private fun textOf(id: Int) = activity.findViewById<TextView>(id).text.toString()
-
-    private fun type(value: Int, text: String): AlertDialog {
-        (activity.findViewById<View>(value).parent as View).performClick()
+    private fun type(row: Int, text: String): AlertDialog {
+        tap(row, R.id.stepperValue)
         val dialog = ShadowDialog.getLatestDialog() as AlertDialog
-        dialog.findViewById<EditText>(R.id.percentField)!!.setText(text)
+        dialog.findViewById<EditText>(R.id.numberField)!!.setText(text)
         dialog.getButton(DialogInterface.BUTTON_POSITIVE).performClick()
         idle()
         return dialog
     }
+
+    private fun idle(seconds: Long) =
+        shadowOf(Looper.getMainLooper()).idleFor(seconds, TimeUnit.SECONDS)
 
     private fun idle() = shadowOf(Looper.getMainLooper()).idle()
 }
