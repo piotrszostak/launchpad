@@ -21,7 +21,7 @@ import org.robolectric.annotation.GraphicsMode
 class MarkdownMarkersTest {
 
     @Test
-    fun markersAreBoldAndInTheLinkColourWhileEditing() {
+    fun markersAreBoldAndDimmedWhileEditing() {
         // Text to the positions of its marker characters.
         val notes = mapOf(
             "# a" to listOf(0),
@@ -43,7 +43,7 @@ class MarkdownMarkersTest {
             val note = style(text, editing = true)
             for (at in markers) {
                 val paint = note.paintAt(at)
-                assertEquals("colour of $at in $text", LINK, paint.color)
+                assertEquals("colour of $at in $text", DIM, paint.color)
                 assertTrue("bold $at in $text", paint.isBold())
             }
         }

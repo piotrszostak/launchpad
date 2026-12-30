@@ -281,9 +281,8 @@ object MarkdownStyler {
                 editable.removeSpan(it)
             }
 
-            val haloColor = ColorUtils.setAlphaComponent(accentColor, 0x80)
             fun marker(range: TextRange) = if (editing) {
-                emphasize(editable, range, linkColor, haloColor)
+                emphasize(editable, range, dimColor)
             } else {
                 hide(editable, range)
             }
@@ -350,7 +349,7 @@ object MarkdownStyler {
                             FLAG
                         )
                         editable.setSpan(
-                            MarkdownLinkHaloSpan(haloColor),
+                            MarkdownLinkHaloSpan(ColorUtils.setAlphaComponent(accentColor, 0x80)),
                             match.content.start,
                             match.content.end,
                             FLAG
@@ -358,7 +357,7 @@ object MarkdownStyler {
                         marker(match.openMarker)
                         val close = match.closeMarker
                         if (editing && close.start != close.end) {
-                            // `](address)`: only the brackets stand out, a long address would shout.
+                            // `](address)`: only the brackets are bold, a long address would shout.
                             marker(TextRange(close.start, close.start + 2))
                             dim(editable, TextRange(close.start + 2, close.end - 1), dimColor)
                             marker(TextRange(close.end - 1, close.end))
@@ -468,16 +467,11 @@ object MarkdownStyler {
         editable.setSpan(MarkdownColorSpan(dimColor), range.start, range.end, FLAG)
     }
 
-    /** A raw marker while editing: bold, in the colour and halo of the links, as big as the text. */
-    private fun emphasize(editable: Editable, range: TextRange, color: Int, haloColor: Int) {
+    /** A raw marker while editing: dimmed but bold, as big as the text next to it. */
+    private fun emphasize(editable: Editable, range: TextRange, dimColor: Int) {
         if (range.start == range.end) return
-        for (span in listOf(
-            MarkdownStyleSpan(Typeface.BOLD),
-            MarkdownColorSpan(color),
-            MarkdownLinkHaloSpan(haloColor)
-        )) {
-            editable.setSpan(span, range.start, range.end, FLAG)
-        }
+        dim(editable, range, dimColor)
+        editable.setSpan(MarkdownStyleSpan(Typeface.BOLD), range.start, range.end, FLAG)
     }
 
     private fun hide(editable: Editable, range: TextRange) {
